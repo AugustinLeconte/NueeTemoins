@@ -8,6 +8,7 @@ import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.compon
 import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 import { TutorialService } from '../../tutorial/tutorial.service';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { EventsSectionComponent } from '../../events/events-section/events-section.component';
 
 @Component({
   selector: 'app-home',
@@ -27,6 +28,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
     IonButton,
     IonIcon,
     TranslocoPipe,
+    EventsSectionComponent,
   ],
 })
 export class HomePage implements OnInit {

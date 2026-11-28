@@ -1,0 +1,55 @@
+.thumb {
+  width: 72px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.section-title {
+  margin: 16px 0 8px;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 3 / 2;
+  border: 2px dashed var(--ion-color-medium);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--ion-color-medium);
+  overflow: hidden;
+
+  ion-icon {
+    font-size: 40px;
+  }
+  &.has-image {
+    border-style: solid;
+    border-color: transparent;
+  }
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .change {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    padding: 4px 10px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 13px;
+  }
+}
+.actions {
+  margin-top: 8px;
+}

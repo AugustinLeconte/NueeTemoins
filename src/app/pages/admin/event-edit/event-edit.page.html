@@ -1,0 +1,106 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <ion-list>
+      <ion-list-header><ion-label>Général</ion-label></ion-list-header>
+      <ion-item>
+        <ion-input label="Code" labelPlacement="stacked" formControlName="code" placeholder="advent-2026"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-select label="Type" labelPlacement="stacked" formControlName="kind">
+          @for (k of kinds; track k) { <ion-select-option [value]="k">{{ k }}</ion-select-option> }
+        </ion-select>
+      </ion-item>
+      <ion-item><ion-toggle formControlName="enabled">Activé</ion-toggle></ion-item>
+    </ion-list>
+
+    <ion-list-header><ion-label>Titres et descriptions</ion-label></ion-list-header>
+    <app-lang-tabs [(active)]="activeLangs" (removed)="clearLang($event)">
+      <ng-template let-code>
+        <div formGroupName="translations">
+          <div [formGroupName]="code">
+            <ion-item><ion-input label="Titre" labelPlacement="stacked" formControlName="title"></ion-input></ion-item>
+            <ion-item
+              ><ion-textarea
+                label="Description"
+                labelPlacement="stacked"
+                formControlName="description"
+                [autoGrow]="true"
+              ></ion-textarea
+            ></ion-item>
+          </div>
+        </div>
+      </ng-template>
+    </app-lang-tabs>
+
+    <ion-list formGroupName="countries">
+      <ion-list-header><ion-label>Disponibilité (date du jour 1)</ion-label></ion-list-header>
+      @for (c of countries; track c.code) {
+      <ion-item>
+        <ion-input [label]="c.label" labelPlacement="stacked" type="date" [formControlName]="c.code"></ion-input>
+      </ion-item>
+      }
+      <ion-note class="ion-padding">Un pays sans date n'a pas l'évènement.</ion-note>
+    </ion-list>
+
+    <ion-list-header><ion-label>Jours ({{ days.length }})</ion-label></ion-list-header>
+    <div class="generate">
+      <ion-input
+        type="number"
+        label="Nombre de jours"
+        labelPlacement="stacked"
+        [(ngModel)]="daysToGenerate"
+        [ngModelOptions]="{ standalone: true }"
+      ></ion-input>
+      <ion-button type="button" fill="outline" (click)="generateDays()">Générer</ion-button>
+      <ion-button type="button" fill="outline" color="danger" (click)="removeLastDay()" [disabled]="!days.length"
+        >Retirer le dernier</ion-button
+      >
+    </div>
+
+    <div formArrayName="days">
+      @for (d of days.controls; track $index; let i = $index) {
+      <ion-card [formGroupName]="i">
+        <ion-card-content>
+          <h3>Jour {{ d.value.day }} <small>{{ previewDate(d.value.day) }}</small></h3>
+
+          <div class="rewards">
+            <ion-input type="number" min="0" label="XP" labelPlacement="stacked" formControlName="xp"></ion-input>
+            <ion-input type="number" min="0" label="Or" labelPlacement="stacked" formControlName="coins"></ion-input>
+            <ion-input type="number" min="0" label="Packs" labelPlacement="stacked" formControlName="packs"></ion-input>
+          </div>
+
+          <div class="rewards">
+            <ion-select label="Fresque" labelPlacement="stacked" formControlName="frescoId" (ionChange)="clearPiece(d)">
+              <ion-select-option [value]="null">Aucune</ion-select-option>
+              @for (f of frescos(); track f.id) {
+              <ion-select-option [value]="f.id">{{ f.titles['fr'] || f.id }}</ion-select-option>
+              }
+            </ion-select>
+            <ion-select
+              label="Pièce"
+              labelPlacement="stacked"
+              formControlName="frescoPiece"
+              [disabled]="!d.value.frescoId"
+            >
+              @for (p of pieces; track p) { <ion-select-option [value]="p">{{ p }}</ion-select-option> }
+            </ion-select>
+          </div>
+
+          <div formGroupName="challenge">
+            @for (l of languages; track l.code) { @if (activeLangs().includes(l.code)) {
+            <ion-textarea
+              [label]="'Défi (' + l.label + ')'"
+              labelPlacement="stacked"
+              [formControlName]="l.code"
+              [autoGrow]="true"
+            ></ion-textarea>
+            } }
+          </div>
+        </ion-card-content>
+      </ion-card>
+      }
+    </div>
+
+    <ion-button expand="block" type="submit" [disabled]="saving()">Enregistrer</ion-button>
+  </form>
+</ion-content>

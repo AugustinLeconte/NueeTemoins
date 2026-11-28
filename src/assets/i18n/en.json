@@ -533,5 +533,16 @@
   "common": {
     "nextPackResetAt": "New pack at {{time}} (local time)",
     "nextResetAt": "New opportunity at {{time}} (local time)"
+  },
+  "frescos": {
+    "title": "My frescos",
+    "empty": "You don't have any fresco pieces yet. Complete event challenges to earn some!",
+    "progress": "{{count}} / 6 pieces"
+  },
+  "events": {
+    "comingSoon": "Coming soon: {{title}} starting {{date}}",
+    "ended": "Ended",
+    "markDone": "Mark as done",
+    "fresco": "Fresco"
   }
 }

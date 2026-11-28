@@ -1,0 +1,27 @@
+<ion-segment [value]="current()" (ionChange)="current.set($any($event.detail.value))" [scrollable]="true">
+  @for (l of tabs(); track l.code) {
+    <ion-segment-button [value]="l.code">
+      <ion-label>{{ l.code.toUpperCase() }}</ion-label>
+    </ion-segment-button>
+  }
+</ion-segment>
+
+<div class="panel">
+  <ng-container *ngTemplateOutlet="tpl; context: { $implicit: current() }"></ng-container>
+</div>
+
+@if (current() === 'fr') {
+  <ion-note class="hint">La version française est obligatoire (langue par défaut).</ion-note>
+} @else {
+  <ion-button fill="clear" color="danger" size="small" (click)="remove(current())">
+    <ion-icon slot="start" name="trash-outline"></ion-icon>
+    Retirer cette langue
+  </ion-button>
+}
+
+@if (remaining().length) {
+  <ion-button class="add" fill="outline" size="small" (click)="add()">
+    <ion-icon slot="start" name="add"></ion-icon>
+    Ajouter une langue
+  </ion-button>
+}

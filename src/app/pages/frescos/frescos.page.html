@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ 'frescos.title' | transloco }}</ion-title>
+    <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (loaded() && !frescos().length) {
+  <div class="empty">
+    <div class="empty-icon">🧩</div>
+    <p>{{ 'frescos.empty' | transloco }}</p>
+  </div>
+  } @for (f of sorted(); track f.id) {
+  <section class="fresco-card" [class.complete]="f.complete">
+    <h3>{{ f.title }} @if (f.complete) { <span class="sparkle">✨</span> }</h3>
+
+    <div class="fresco" [class.complete]="f.complete" [style.--img]="'url(' + f.imageUrl + ')'" (click)="open(f)">
+      @for (p of slots; track p) {
+      <div class="piece" [class.owned]="f.pieces.includes(p)" [style.background-position]="pos(p)">
+        @if (!f.pieces.includes(p)) { <span class="num">{{ p }}</span> }
+      </div>
+      }
+    </div>
+
+    <div class="progress">
+      <ion-progress-bar [value]="f.pieces.length / 6"></ion-progress-bar>
+      <span>{{ 'frescos.progress' | transloco: { count: f.pieces.length } }}</span>
+    </div>
+  </section>
+  }
+
+  <ion-modal [isOpen]="!!zoomed()" (didDismiss)="zoomed.set(null)">
+    <ng-template>
+      @if (zoomed(); as z) {
+      <ion-content class="zoom" (click)="zoomed.set(null)">
+        <div class="zoom-inner">
+          <img [src]="z.imageUrl" [alt]="z.title" />
+          <h2>{{ z.title }}</h2>
+        </div>
+      </ion-content>
+      }
+    </ng-template>
+  </ion-modal>
+</ion-content>
+
+<app-navbar></app-navbar>

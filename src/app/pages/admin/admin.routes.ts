@@ -35,6 +35,13 @@ export const ADMIN_ROUTES: Routes = [
         canActivate: [roleGuard('ADMIN')],
         loadComponent: () => import('./player-admin/player-admin.page').then((m) => m.PlayerAdminPage),
       },
+      { path: 'events', loadComponent: () => import('./event-admin/event-admin.page').then((m) => m.EventAdminPage) },
+      { path: 'events/new', loadComponent: () => import('./event-edit/event-edit.page').then((m) => m.EventEditPage) },
+      { path: 'events/:id', loadComponent: () => import('./event-edit/event-edit.page').then((m) => m.EventEditPage) },
+      {
+        path: 'frescos',
+        loadComponent: () => import('./fresco-admin/fresco-admin.page').then((m) => m.FrescoAdminPage),
+      },
     ],
   },
 ];

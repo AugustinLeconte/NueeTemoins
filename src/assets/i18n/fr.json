@@ -578,5 +578,16 @@
   "common": {
     "nextPackResetAt": "Nouveau pack à {{time}} (heure locale)",
     "nextResetAt": "Nouvelle opportunité à {{time}} (heure locale)"
+  },
+  "frescos": {
+    "title": "Mes fresques",
+    "empty": "Tu n'as pas encore de pièce de fresque. Valide des défis d'évènement pour en gagner !",
+    "progress": "{{count}} / 6 pièces"
+  },
+  "events": {
+    "comingSoon": "Prochainement : {{title}} dès le {{date}}",
+    "ended": "Terminé",
+    "markDone": "Marquer comme terminé",
+    "fresco": "Fresque"
   }
 }

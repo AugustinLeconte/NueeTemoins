@@ -1,0 +1,19 @@
+.generate {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  padding: 0 16px 8px;
+}
+.rewards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.rewards:nth-of-type(2) {
+  grid-template-columns: 2fr 1fr;
+}
+h3 small {
+  font-weight: 400;
+  color: var(--ion-color-medium);
+  margin-left: 8px;
+}

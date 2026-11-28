@@ -1,0 +1,53 @@
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <h2 class="section-title">{{ editingId() ? 'Modifier la fresque' : 'Nouvelle fresque' }}</h2>
+
+    <label class="dropzone" [class.has-image]="imageUrl()">
+      @if (imageUrl(); as url) {
+      <img [src]="url" (load)="checkRatio($any($event.target))" alt="" />
+      <span class="change"><ion-icon name="swap-horizontal-outline"></ion-icon> Changer l'image</span>
+      } @else {
+      <ion-icon name="image-outline"></ion-icon>
+      <span>Ajouter une image (ratio 3:2)</span>
+      }
+      <input type="file" accept="image/*" hidden (change)="onFile($event)" />
+    </label>
+    @if (uploading()) { <ion-note>Upload…</ion-note> } @if (ratioWarning()) {
+    <ion-note color="warning">Image hors ratio 3:2 : les pièces seront rognées.</ion-note>
+    }
+
+    <h3 class="section-title">Traductions</h3>
+    <app-lang-tabs [(active)]="activeLangs" (removed)="clearLang($event)">
+      <ng-template let-code>
+        <div formGroupName="titles">
+          <ion-item>
+            <ion-input label="Titre" labelPlacement="stacked" [formControlName]="code"></ion-input>
+          </ion-item>
+        </div>
+      </ng-template>
+    </app-lang-tabs>
+
+    <div class="actions">
+      <ion-button type="submit" [disabled]="uploading()">Enregistrer</ion-button>
+      @if (editingId()) { <ion-button type="button" fill="clear" (click)="reset()">Annuler</ion-button> }
+    </div>
+  </form>
+
+  <ion-list>
+    <ion-list-header><ion-label>Fresques existantes</ion-label></ion-list-header>
+    @for (f of frescos(); track f.id) {
+    <ion-item>
+      <img slot="start" class="thumb" [src]="f.imageUrl" alt="" />
+      <ion-label>{{ f.titles['fr'] || f.id }}</ion-label>
+      <ion-button fill="clear" (click)="edit(f)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" color="danger" (click)="remove(f)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+    } @empty {
+    <ion-item><ion-label>Aucune fresque</ion-label></ion-item>
+    }
+  </ion-list>
+</ion-content>
