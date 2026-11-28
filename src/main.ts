@@ -18,6 +18,15 @@ import {
   peopleOutline,
   albumsOutline,
   layersOutline,
+  add,
+  extensionPuzzleOutline,
+  calendarOutline,
+  trashOutline,
+  imageOutline,
+  swapHorizontalOutline,
+  createOutline,
+  lockClosedOutline,
+  checkmarkCircle,
 } from 'ionicons/icons';
 
 import { AppComponent } from './app/app.component';
@@ -43,6 +52,15 @@ addIcons({
   albumsOutline,
   peopleOutline,
   layersOutline,
+  add,
+  extensionPuzzleOutline,
+  calendarOutline,
+  trashOutline,
+  imageOutline,
+  swapHorizontalOutline,
+  createOutline,
+  lockClosedOutline,
+  checkmarkCircle,
   // Icônes custom
   'custom-collection': 'assets/icons/collection-solid-svgrepo-com.svg',
   'custom-packs': 'assets/icons/poker-cards-svgrepo-com.svg',
