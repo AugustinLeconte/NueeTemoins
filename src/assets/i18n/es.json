@@ -232,7 +232,8 @@
       "claimed": "{{label}} (niv. {{level}}): ya recogido",
       "claimedHint": "Para abrir en la pestaña Sobres",
       "buyTitle": "Comprar un paquete",
-      "buyHint": "Un paquete estándar, añadido a tu stock."
+      "buyHint": "Un paquete estándar, añadido a tu stock.",
+      "levelShort": "Niv. {{level}}"
     },
     "arts": {
       "tag": "Ilustraciones del día",

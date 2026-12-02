@@ -232,7 +232,8 @@
       "claimed": "{{label}} (lv. {{level}}): already claimed",
       "claimedHint": "To open in the Packs tab",
       "buyTitle": "Buy a pack",
-      "buyHint": "A standard pack, added to your stock."
+      "buyHint": "A standard pack, added to your stock.",
+      "levelShort": "Lvl. {{level}}"
     },
     "arts": {
       "tag": "Today's artworks",

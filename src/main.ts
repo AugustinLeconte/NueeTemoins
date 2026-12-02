@@ -28,6 +28,8 @@ import {
   lockClosedOutline,
   checkmarkCircle,
   closeCircle,
+  giftOutline,
+  lockClosed,
 } from 'ionicons/icons';
 
 import { AppComponent } from './app/app.component';
@@ -63,6 +65,8 @@ addIcons({
   lockClosedOutline,
   checkmarkCircle,
   closeCircle,
+  giftOutline,
+  lockClosed,
   // Icônes custom
   'custom-collection': 'assets/icons/mi-collection.svg',
   'custom-packs': 'assets/icons/mi-packs.svg',

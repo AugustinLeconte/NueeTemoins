@@ -275,7 +275,8 @@
       "claimed": "{{label}} (niv. {{level}}) : déjà récupéré",
       "claimedHint": "À ouvrir dans l'onglet Packs",
       "buyTitle": "Acheter un pack",
-      "buyHint": "Un pack standard, ajouté à ton stock."
+      "buyHint": "Un pack standard, ajouté à ton stock.",
+      "levelShort": "Niv. {{level}}"
     },
     "arts": {
       "tag": "Illustrations du jour",

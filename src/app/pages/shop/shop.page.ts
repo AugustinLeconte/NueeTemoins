@@ -12,6 +12,7 @@ import {
   IonBadge,
   IonSpinner,
   IonButtons,
+  IonIcon,
 } from '@ionic/angular';
 import { CardViewComponent } from '../../cards/card-view/card-view.component';
 import { PlayerService } from '../../player/player.service';
@@ -41,6 +42,7 @@ import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.com
     TranslocoPipe,
     UserAvatarComponent,
     CurrencyBarComponent,
+    IonIcon,
   ],
   templateUrl: './shop.page.html',
   styleUrls: ['./shop.page.scss'],
@@ -68,9 +70,16 @@ export class ShopPage {
 
   public isNative = Capacitor.isNativePlatform();
 
-  public claimed = computed(() => this.offers().filter((o) => o.status === 'CLAIMED'));
-  public available = computed(() => this.offers().filter((o) => o.status === 'AVAILABLE'));
-  public locked = computed(() => this.offers().filter((o) => o.status === 'LOCKED'));
+  public levelOffers = computed(() => {
+    const pending = this.offers()
+      .filter((o) => o.status !== 'CLAIMED')
+      .sort((a, b) => a.level - b.level);
+
+    const standard = pending.find((o) => o.packType !== 'PREMIUM');
+    const premium = pending.find((o) => o.packType === 'PREMIUM');
+
+    return [standard, premium].filter((o): o is PackOffer => !!o);
+  });
 
   ionViewWillEnter() {
     this.load();
