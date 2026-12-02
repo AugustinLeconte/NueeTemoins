@@ -6,7 +6,7 @@
   <div class="nav-links">
     <!-- Entrées principales (toujours visibles) -->
     <a routerLink="/home" routerLinkActive="active" class="nav-item home-btn" (click)="closeMore()">
-      <ion-icon name="home-outline"></ion-icon>
+      <ion-icon name="custom-home"></ion-icon>
       <ion-label>{{ 'nav.home' | transloco }}</ion-label>
     </a>
 
@@ -27,6 +27,8 @@
         <ion-badge color="danger">{{ notifs.friendRequests() }}</ion-badge>
       }
     </a>
+
+    <span class="nav-divider primary-divider" aria-hidden="true"></span>
 
     <!-- Bouton "Plus" (mobile uniquement) -->
     <button
@@ -73,6 +75,8 @@
         <ion-icon name="custom-guess-card"></ion-icon>
         <ion-label>{{ 'minigames.guessCard.title' | transloco }}</ion-label>
       </a>
+
+      <span class="nav-divider" aria-hidden="true"></span>
 
       <a routerLink="/shop" data-tour="shop" routerLinkActive="active" class="nav-item" (click)="closeMore()">
         <ion-icon name="custom-shop"></ion-icon>

@@ -1,6 +1,6 @@
 @import url(../private-profile/profile.page.scss);
 
-.patron {
+.patron-public {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8,8 +8,16 @@
   img {
     width: 120px;
     border-radius: 12px;
+    border: 1px solid var(--nt-outline-gold);
   }
   small {
-    color: var(--ion-color-medium);
+    color: var(--nt-muted);
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+  strong {
+    font-family: var(--nt-font-display);
+    color: var(--nt-gold);
   }
 }

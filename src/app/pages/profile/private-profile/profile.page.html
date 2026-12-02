@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>{{'profile.title' | transloco}}</ion-title>
+    <ion-title class="app-title">{{'profile.title' | transloco}}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -10,129 +10,142 @@
   } @else if (error()) {
   <p class="error">{{ error() | transloco }}</p>
   } @else {
-  <section class="card">
-    <div class="avatar-wrap">
-      <div class="avatar">
-        @if (user()?.image) {
-        <img [src]="user()!.image" alt="" referrerpolicy="no-referrer" />
-        } @else {
-        <span>{{ initial() }}</span>
-        }
-      </div>
-      @if (termsPending()) { <span class="avatar-badge"></span> }
-    </div>
-    <h2>{{ profile()?.pseudo }}</h2>
-    @if (termsPending()) {
-    <a class="terms-alert" routerLink="/legal/terms">{{ 'profile.termsPending' | transloco }}</a>
-    }
-
-    <dl>
-      <div>
-        <dt>{{'auth.email' | transloco}}</dt>
-        <dd>{{ user()?.email }}</dd>
-      </div>
-      <div>
-        <dt>{{'auth.onboarding.pseudo' | transloco}}</dt>
-        <dd>{{ user()?.name }}</dd>
-      </div>
-      <div>
-        <dt>{{'auth.onboarding.country' | transloco}}</dt>
-        <dd>{{ countryName(profile()!.country) }}</dd>
-      </div>
-      <ion-item>
-        <ion-select
-          interface="popover"
-          [label]="'settings.language.label' | transloco"
-          [value]="lang.current()"
-          (ionChange)="onLanguageChange($event.detail.value)"
-        >
-          @for (l of lang.supported; track l.code) {
-          <ion-select-option [value]="l.code">{{ l.label }}</ion-select-option>
-          }
-        </ion-select>
-      </ion-item>
-    </dl>
-  </section>
-
-  <section class="patron">
-    <app-patron-picker [current]="profile()?.patronCardId ?? null" (changed)="onPatronChanged($event)" />
-  </section>
-
-  <section class="level">@if (progress(); as p) { <app-level-bar class="grow" [progress]="p" /> }</section>
-
-  <section class="menu">
-    <ion-list [inset]="true">
-      <ion-list-header><ion-label>{{ 'settings.title' | transloco }}</ion-label></ion-list-header>
-
-      <ion-item>
-        <ion-select
-          interface="popover"
-          [label]="'settings.theme.label' | transloco"
-          [value]="theme.mode()"
-          (ionChange)="theme.set($event.detail.value)"
-        >
-          <ion-select-option value="system">{{ 'settings.theme.system' | transloco }}</ion-select-option>
-          <ion-select-option value="light">{{ 'settings.theme.light' | transloco }}</ion-select-option>
-          <ion-select-option value="dark">{{ 'settings.theme.dark' | transloco }}</ion-select-option>
-        </ion-select>
-      </ion-item>
-
-      @if (canChangePassword()) {
-      <ion-item button detail (click)="changePassword()">
-        <ion-label>{{ 'profile.password.button' | transloco }}</ion-label>
-      </ion-item>
-      }
-
-      <ion-item button detail routerLink="/legal/terms">
-        <ion-label>{{ 'legal.terms.title' | transloco }}</ion-label>
-        @if (termsPending()) { <ion-badge color="danger" slot="end">!</ion-badge> }
-      </ion-item>
-      <ion-item button detail routerLink="/legal/privacy"
-        ><ion-label>{{ 'legal.privacy.title' | transloco }}</ion-label></ion-item
-      >
-      <ion-item button detail routerLink="/legal/data-safety"
-        ><ion-label>{{ 'legal.dataSafety.title' | transloco }}</ion-label></ion-item
-      >
-      <ion-item button detail routerLink="/legal/credits"
-        ><ion-label>{{ 'legal.credits.title' | transloco }}</ion-label></ion-item
-      >
-    </ion-list>
-  </section>
-
-  <section class="achievements">
-    <h3>
-      {{ 'achievements.title' | transloco }}
-      <small>{{ unlockedCount() }}/{{ achievements().length }}</small>
-    </h3>
-    <ul>
-      @for (a of achievements(); track a.code) {
-      <li [class.locked]="!a.unlocked">
-        <span class="icon">{{ a.unlocked ? '🏆' : '🔒' }}</span>
-        <div class="txt">
-          <strong>{{ 'achievements.items.' + a.code + '.name' | transloco }}</strong>
-          <small>{{ 'achievements.items.' + a.code + '.desc' | transloco }}</small>
-          @if (!a.unlocked) {
-          <ion-progress-bar [value]="a.progress / a.target"></ion-progress-bar>
-          }
+  <div class="layout">
+    <!-- ===== Colonne gauche ===== -->
+    <div class="rail">
+      <section class="card player">
+        <div class="banner"></div>
+        <div class="avatar-wrap">
+          <div class="avatar">
+            @if (user()?.image) {
+            <img [src]="user()!.image" alt="" referrerpolicy="no-referrer" />
+            } @else {
+            <span>{{ initial() }}</span>
+            }
+          </div>
+          @if (termsPending()) { <span class="avatar-badge"></span> }
         </div>
-        @if (!a.unlocked) {
-        <small class="count">{{ a.progress }}/{{ a.target }}</small>
+        <h2>{{ profile()?.pseudo }}</h2>
+        @if (termsPending()) {
+        <a class="terms-alert" routerLink="/legal/terms">{{ 'profile.termsPending' | transloco }}</a>
         }
-      </li>
+
+        <div class="level">@if (progress(); as p) { <app-level-bar [progress]="p" /> }</div>
+
+        <div class="patron">
+          <app-patron-picker [current]="profile()?.patronCardId ?? null" (changed)="onPatronChanged($event)" />
+        </div>
+
+        <dl>
+          <div>
+            <dt>{{'auth.email' | transloco}}</dt>
+            <dd>{{ user()?.email }}</dd>
+          </div>
+          <div>
+            <dt>{{'auth.onboarding.pseudo' | transloco}}</dt>
+            <dd>{{ user()?.name }}</dd>
+          </div>
+          <div>
+            <dt>{{'auth.onboarding.country' | transloco}}</dt>
+            <dd>{{ countryName(profile()!.country) }}</dd>
+          </div>
+          <div class="select-row">
+            <ion-select
+              interface="popover"
+              [label]="'settings.language.label' | transloco"
+              [value]="lang.current()"
+              (ionChange)="onLanguageChange($event.detail.value)"
+            >
+              @for (l of lang.supported; track l.code) {
+              <ion-select-option [value]="l.code">{{ l.label }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
+        </dl>
+      </section>
+
+      <section class="menu card">
+        <h3 class="section-title">{{ 'settings.title' | transloco }}</h3>
+        <ion-list lines="full">
+          <ion-item>
+            <ion-select
+              interface="popover"
+              [label]="'settings.theme.label' | transloco"
+              [value]="theme.mode()"
+              (ionChange)="theme.set($event.detail.value)"
+            >
+              <ion-select-option value="system">{{ 'settings.theme.system' | transloco }}</ion-select-option>
+              <ion-select-option value="light">{{ 'settings.theme.light' | transloco }}</ion-select-option>
+              <ion-select-option value="dark">{{ 'settings.theme.dark' | transloco }}</ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          @if (canChangePassword()) {
+          <ion-item button detail (click)="changePassword()">
+            <ion-label>{{ 'profile.password.button' | transloco }}</ion-label>
+          </ion-item>
+          }
+
+          <ion-item button detail routerLink="/legal/terms">
+            <ion-label>{{ 'legal.terms.title' | transloco }}</ion-label>
+            @if (termsPending()) { <ion-badge color="danger" slot="end">!</ion-badge> }
+          </ion-item>
+          <ion-item button detail routerLink="/legal/privacy"
+            ><ion-label>{{ 'legal.privacy.title' | transloco }}</ion-label></ion-item
+          >
+          <ion-item button detail routerLink="/legal/data-safety"
+            ><ion-label>{{ 'legal.dataSafety.title' | transloco }}</ion-label></ion-item
+          >
+          <ion-item button detail routerLink="/legal/credits"
+            ><ion-label>{{ 'legal.credits.title' | transloco }}</ion-label></ion-item
+          >
+        </ion-list>
+      </section>
+    </div>
+
+    <!-- ===== Colonne droite ===== -->
+    <div class="main">
+      <section class="achievements">
+        <header class="ach-head">
+          <div>
+            <h3>{{ 'achievements.title' | transloco }}</h3>
+          </div>
+          <span class="pill">{{ unlockedCount() }}/{{ achievements().length }}</span>
+        </header>
+
+        <ul>
+          @for (a of achievements(); track a.code) {
+          <li [class.locked]="!a.unlocked">
+            <span class="icon">{{ a.unlocked ? '🏆' : '🔒' }}</span>
+            <div class="txt">
+              <strong>{{ 'achievements.items.' + a.code + '.name' | transloco }}</strong>
+              <small>{{ 'achievements.items.' + a.code + '.desc' | transloco }}</small>
+              @if (!a.unlocked) {
+              <ion-progress-bar [value]="a.progress / a.target"></ion-progress-bar>
+              }
+            </div>
+            @if (!a.unlocked) {
+            <small class="count">{{ a.progress }}/{{ a.target }}</small>
+            }
+          </li>
+          }
+        </ul>
+      </section>
+
+      <div class="danger-zone">
+        <ion-button fill="outline" color="danger" [disabled]="loggingOut()" (click)="logout()">
+          @if (loggingOut()) { <ion-spinner name="dots"></ion-spinner> } @else { {{'profile.logout' | transloco}} }
+        </ion-button>
+        <ion-button fill="clear" color="danger" [disabled]="deleting()" (click)="confirmDelete()">
+          {{ 'profile.delete.button' | transloco }}
+        </ion-button>
+      </div>
+      @if (deleteError()) {
+      <p class="error">{{ 'profile.delete.error' | transloco }}</p>
       }
-    </ul>
-  </section>
-
-  <ion-button expand="block" color="danger" fill="outline" [disabled]="loggingOut()" (click)="logout()">
-    @if (loggingOut()) { <ion-spinner name="dots"></ion-spinner> } @else { {{'profile.logout' | transloco}} }
-  </ion-button>
-
-  <ion-button expand="block" color="danger" fill="clear" [disabled]="deleting()" (click)="confirmDelete()">
-    {{ 'profile.delete.button' | transloco }}
-  </ion-button>
-  @if (deleteError()) {
-  <p class="error">{{ 'profile.delete.error' | transloco }}</p>
-  } }
+    </div>
+  </div>
+  }
 </ion-content>
 
 <app-navbar></app-navbar>

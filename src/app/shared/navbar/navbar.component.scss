@@ -1,11 +1,14 @@
 .responsive-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  left: 8px;
+  right: 8px;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px));
   height: 60px;
-  background: var(--ion-color-light, #f4f5f8);
-  border-top: 1px solid var(--ion-color-light-shade, #d7d8dc);
+  padding: 0 6px;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -20,59 +23,87 @@
     width: 100%;
     height: 100%;
     justify-content: space-around;
-    // Sur mobile, "display: contents" évite que le groupe secondaire
-    // casse la mise en page ; il est de toute façon en position: absolute
+    align-items: center;
   }
 
+  /* ---------- Séparateurs ---------- */
+  .nav-divider {
+    display: block;
+    height: 1px;
+    margin: 4px 8px;
+    background: var(--nt-outline);
+  }
+  .primary-divider {
+    display: none;
+  } // mobile : masqué
+
+  /* ---------- Item ---------- */
   .nav-item {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
-    color: var(--ion-color-step-600, #666);
-    font-size: 0.75rem;
-    gap: 4px;
+    gap: 3px;
     flex: 1;
-    height: 100%;
+    height: calc(100% - 12px);
+    margin: 0 2px;
+    text-decoration: none;
+    color: var(--nt-muted);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    transition:
+      background 150ms ease-out,
+      border-color 150ms ease-out,
+      color 150ms ease-out;
 
-    // reset pour le <button>
+    // reset <button>
     background: none;
-    border: none;
     font-family: inherit;
     cursor: pointer;
 
     ion-icon {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
+      color: var(--nt-blue);
+      transition: color 150ms ease-out;
     }
 
     ion-badge {
       position: absolute;
-      top: 6px;
-      right: calc(50% - 22px);
+      top: 2px;
+      right: calc(50% - 24px);
       font-size: 0.6rem;
     }
 
     &.active {
-      color: var(--ion-color-primary, #3880ff);
+      color: var(--nt-gold);
       font-weight: 600;
+      background: var(--nt-gold-container);
+      border-color: var(--nt-outline-gold);
+      box-shadow: 0 0 14px rgba(229, 181, 75, 0.15);
+
+      ion-icon {
+        color: var(--nt-gold);
+      }
     }
   }
 
-  // ---------- Popup "Plus" (mobile) ----------
+  /* ---------- Popup "Plus" (mobile) ---------- */
   .secondary-links {
     display: none;
     position: absolute;
-    right: 8px;
+    right: 0;
     bottom: calc(100% + 8px);
-    min-width: 220px;
+    min-width: 230px;
     padding: 6px;
     flex-direction: column;
-    background: var(--ion-color-light, #f4f5f8);
-    border: 1px solid var(--ion-color-light-shade, #d7d8dc);
+    background: var(--nt-surface-high);
+    border: 1px solid var(--nt-outline-gold);
     border-radius: 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
     z-index: 1001;
 
     &.open {
@@ -84,15 +115,12 @@
       flex: unset;
       flex-direction: row;
       justify-content: flex-start;
-      height: 48px;
+      height: 46px;
+      margin: 0;
       padding: 0 14px;
       gap: 14px;
       border-radius: 10px;
-      font-size: 0.95rem;
-
-      &.active {
-        background: rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.15);
-      }
+      font-size: 0.9rem;
     }
   }
 
@@ -115,28 +143,36 @@
   }
 }
 
-// ---------- Mode Desktop (>= 992px) ----------
+/* ---------- Desktop (>= 992px) ---------- */
 @media (min-width: 992px) {
   .responsive-nav {
     top: 0;
+    left: 0;
     right: auto;
+    bottom: 0;
     width: 220px;
     height: 100vh;
+    padding: 20px 0 0;
     flex-direction: column;
     justify-content: flex-start;
     align-items: stretch;
-    border-top: none;
-    border-right: 1px solid var(--ion-color-light-shade, #d7d8dc);
-    padding-top: 20px;
+    background: var(--nt-surface-container);
+    border: 0;
+    border-right: 1px solid var(--nt-outline);
+    border-radius: 0;
+    box-shadow: none;
 
     .desktop-logo {
       display: flex;
       align-items: center;
-      margin-bottom: 30px;
-      gap: 10px;
+      justify-content: center;
+      margin: 0 16px 8px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--nt-outline);
 
       .logo-img {
-        width: 400px;
+        width: 100%;
+        max-width: 180px;
         object-fit: contain;
       }
     }
@@ -144,24 +180,29 @@
     .nav-links {
       flex-direction: column;
       justify-content: flex-start;
+      align-items: stretch;
       height: auto;
-      gap: 8px;
-      padding: 0 12px;
+      gap: 4px;
+      padding: 8px 12px;
     }
 
-    // Le bouton "Plus" n'a aucun sens sur desktop
+    .nav-divider,
+    .primary-divider {
+      display: block;
+      margin: 8px 4px;
+    }
+
     .more-btn,
     .more-backdrop {
       display: none;
     }
 
-    // Le groupe secondaire redevient une simple liste dans la sidebar
     .secondary-links {
       display: flex;
       position: static;
       min-width: 0;
       padding: 0;
-      gap: 8px;
+      gap: 4px;
       background: none;
       border: none;
       box-shadow: none;
@@ -173,32 +214,28 @@
     .secondary-links .nav-item {
       flex-direction: row;
       justify-content: flex-start;
-      height: 50px;
-      padding: 0 16px;
-      border-radius: 10px;
-      gap: 15px;
+      height: 44px;
+      margin: 0;
+      padding: 0 14px;
+      gap: 14px;
       flex: unset;
-      font-size: 0.75rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
 
       ion-icon {
         margin: 0;
+        font-size: 1.15rem;
       }
-
       ion-label {
-        font-size: 0.95rem;
+        font-size: 0.85rem;
       }
-
       ion-badge {
         position: static;
         margin-left: auto;
       }
 
-      &:hover {
-        background: rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.08);
-      }
-
-      &.active {
-        background: rgba(var(--ion-color-primary-rgb, 56, 128, 255), 0.15);
+      &:hover:not(.active) {
+        background: rgba(229, 181, 75, 0.06);
       }
     }
   }

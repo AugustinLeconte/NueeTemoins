@@ -1,18 +1,18 @@
 /* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@import '@ionic/angular/css/core.css';
 
 /* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
 
 /* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
 
 /**
  * Ionic Dark Mode
@@ -23,14 +23,101 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/*@import '@ionic/angular/css/palettes/dark.system.css';*/
 
 ion-router-animated {
-  ion-nav, ion-router-outlet {
+  ion-nav,
+  ion-router-outlet {
     --animation: fade;
   }
 }
 
 .ion-page {
   animation-duration: 0.15s; // Rend la transition très rapide et discrète
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Tokens Nuée de Témoins */
+  --nt-surface: #0b1021;
+  --nt-surface-low: #0e152b;
+  --nt-surface-container: #131c33;
+  --nt-surface-high: #1b2644;
+  --nt-on-surface: #eff0ff;
+  --nt-muted: #a6aac1;
+  --nt-gold: #e5b54b;
+  --nt-gold-container: #3d2b05;
+  --nt-blue: #3b82f6;
+  --nt-outline: #2b3654;
+  --nt-outline-gold: #7a5e21;
+  --nt-radius: 14px;
+  --nt-font-display: 'Cinzel', Georgia, serif;
+
+  /* Typo Ionic */
+  --ion-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fond / texte */
+  --ion-background-color: #0b1021;
+  --ion-background-color-rgb: 11, 16, 33;
+  --ion-text-color: #eff0ff;
+  --ion-text-color-rgb: 239, 240, 255;
+
+  /* Couleurs sémantiques */
+  --ion-color-primary: #e5b54b;
+  --ion-color-primary-rgb: 229, 181, 75;
+  --ion-color-primary-contrast: #261900;
+  --ion-color-primary-contrast-rgb: 38, 25, 0;
+  --ion-color-primary-shade: #ca9f42;
+  --ion-color-primary-tint: #e8bc5d;
+
+  --ion-color-secondary: #3b82f6;
+  --ion-color-secondary-rgb: 59, 130, 246;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #3472d9;
+  --ion-color-secondary-tint: #4f8ff7;
+
+  --ion-color-danger: #f87171;
+  --ion-color-danger-rgb: 248, 113, 113;
+  --ion-color-danger-contrast: #410002;
+  --ion-color-danger-contrast-rgb: 65, 0, 2;
+  --ion-color-danger-shade: #da6565;
+  --ion-color-danger-tint: #f98181;
+
+  --ion-color-success: #22c55e;
+  --ion-color-success-rgb: 34, 197, 94;
+  --ion-color-success-contrast: #052e16;
+  --ion-color-success-contrast-rgb: 5, 46, 22;
+  --ion-color-success-shade: #1ea853;
+  --ion-color-success-tint: #38cb6e;
+
+  --ion-color-medium: #a6aac1;
+  --ion-color-medium-rgb: 166, 170, 193;
+  --ion-color-medium-contrast: #0b1021;
+  --ion-color-medium-contrast-rgb: 11, 16, 33;
+  --ion-color-medium-shade: #9195aa;
+  --ion-color-medium-tint: #aeb2c7;
+
+  /* Échelle "step" utilisée par Ionic (bordures, items…) */
+  --ion-color-step-50: #0e152b;
+  --ion-color-step-100: #131c33;
+  --ion-color-step-150: #1b2644;
+  --ion-color-step-200: #2b3654;
+  --ion-color-step-300: #3a4666;
+  --ion-color-step-500: #6b7390;
+  --ion-color-step-600: #8a90a8;
+
+  /* Composants Ionic */
+  --ion-toolbar-background: var(--nt-surface);
+  --ion-item-background: transparent;
+  --ion-card-background: var(--nt-surface-container);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--nt-font-display);
+  letter-spacing: 0.2px;
 }

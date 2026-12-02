@@ -62,14 +62,15 @@ addIcons({
   lockClosedOutline,
   checkmarkCircle,
   // Icônes custom
-  'custom-collection': 'assets/icons/collection-solid-svgrepo-com.svg',
-  'custom-packs': 'assets/icons/poker-cards-svgrepo-com.svg',
-  'custom-shop': 'assets/icons/shop-cart-svgrepo-com.svg',
-  'custom-wordle': 'assets/icons/wordlesolver-svgrepo-com.svg',
-  'custom-friends': 'assets/icons/icons8-friends.svg',
-  'custom-memory': 'assets/icons/icons8-memory-game.svg',
-  'custom-guess-card': 'assets/icons/icons8-card-game.svg',
-  'custom-admin': 'assets/icons/admin-svgrepo-com.svg',
+  'custom-collection': 'assets/icons/mi-collection.svg',
+  'custom-packs': 'assets/icons/mi-packs.svg',
+  'custom-shop': 'assets/icons/mi-shop.svg',
+  'custom-wordle': 'assets/icons/mi-wordle.svg',
+  'custom-friends': 'assets/icons/mi-friends.svg',
+  'custom-memory': 'assets/icons/mi-memory.svg',
+  'custom-guess-card': 'assets/icons/mi-guess-card.svg',
+  'custom-admin': 'assets/icons/mi-admin.svg',
+  'custom-home': 'assets/icons/mi-home.svg',
 });
 
 bootstrapApplication(AppComponent, {
