@@ -51,7 +51,6 @@ import { LanguageService } from '../../../i18n/language.service';
     TranslocoPipe,
     PatronPickerComponent,
     IonList,
-    IonListHeader,
     IonItem,
     IonLabel,
     IonSelect,

@@ -31,6 +31,7 @@ import { CardFilterModal, FilterValue } from './card-filter/card-filter.modal';
 import { addIcons } from 'ionicons';
 import { closeCircle, optionsOutline } from 'ionicons/icons';
 import { ProfileService } from '../profile/profile.service';
+import { DecimalPipe } from '@angular/common';
 
 const norm = (s: string | null | undefined) =>
   (s ?? '')
@@ -62,6 +63,7 @@ type Ownership = 'all' | 'owned' | 'missing';
     IonSegment,
     IonSegmentButton,
     IonIcon,
+    DecimalPipe,
   ],
   templateUrl: './card-list.page.html',
   styleUrls: ['./card-list.page.scss'],
@@ -96,6 +98,8 @@ export class CardListPage {
       .map(([publicId, name]) => ({ publicId, name }))
       .sort((a, b) => a.name.localeCompare(b.name, this.lang));
   });
+
+  public progressPct = computed(() => (this.cards().length ? (this.ownedCount() / this.cards().length) * 100 : 0));
 
   private baseCards = computed(() => {
     const terms = norm(this.search()).split(/\s+/).filter(Boolean);

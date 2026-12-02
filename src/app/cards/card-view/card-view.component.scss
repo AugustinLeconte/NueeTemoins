@@ -7,72 +7,156 @@
 
 .card {
   --family-color: #888;
-  --rarity-color: #888;
+  --rarity-color: #7a5e21; // COMMON : or discret
 
   position: relative;
   aspect-ratio: 63 / 88;
   border-radius: 5cqw;
   overflow: hidden;
-  background: #222;
-  color: #fff;
+  background: #0e152b;
+  color: #eff0ff;
   border: 1.2cqw solid var(--rarity-color);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
-  touch-action: pan-y;               // le scroll vertical reste possible sur mobile
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  touch-action: pan-y;
   user-select: none;
 
   transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .15s ease-out, box-shadow .3s;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.3s;
   will-change: transform;
 
-  &[data-rarity='UNCOMMON'] { --rarity-color: #22c55e; }
+  &[data-rarity='UNCOMMON'] {
+    --rarity-color: #22c55e;
+  }
+  &[data-rarity='RARE'] {
+    --rarity-color: #3b82f6;
+  }
+  &[data-rarity='EPIC'] {
+    --rarity-color: #a855f7;
+  }
+
   &.locked {
-    filter: grayscale(1) brightness(.55);
-    &::before, &::after { display: none !important; }
+    filter: grayscale(1) brightness(0.55);
+    &::before,
+    &::after {
+      display: none !important;
+    }
+  }
+
+  .lock {
+    position: absolute;
+    top: 36%;
+    left: 50%;
+    z-index: 4;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 14cqw;
+    height: 14cqw;
+    border-radius: 50%;
+    background: rgba(11, 16, 33, 0.75);
+    color: #eff0ff;
+    svg {
+      width: 55%;
+      height: 55%;
+    }
   }
 
   .level {
-    position: absolute; top: 3cqw; right: 3cqw; z-index: 4;
-    padding: 1cqw 3cqw; border-radius: 99px;
-    background: rgba(0, 0, 0, .65); font-size: 4cqw; font-weight: 700;
+    position: absolute;
+    top: 3cqw;
+    right: 3cqw;
+    z-index: 4;
+    padding: 1cqw 3cqw;
+    border-radius: 99px;
+    background: #3d2b05;
+    border: 0.4cqw solid #7a5e21;
+    color: #e5b54b;
+    font-size: 4cqw;
+    font-weight: 700;
   }
-  &[data-level='2'] { outline: .6cqw solid rgba(255, 255, 255, .25); outline-offset: -2.2cqw; }
-  &[data-level='3'] { outline: .8cqw solid rgba(255, 255, 255, .45); outline-offset: -2.2cqw; }
-  &[data-level='4'] { outline: .9cqw solid rgba(245, 197, 66, .7);  outline-offset: -2.2cqw; }
-  &[data-level='5'] { outline: 1.2cqw solid #f5c542;                outline-offset: -2.2cqw; }
+  &[data-level='2'] {
+    outline: 0.6cqw solid rgba(255, 255, 255, 0.25);
+    outline-offset: -2.2cqw;
+  }
+  &[data-level='3'] {
+    outline: 0.8cqw solid rgba(255, 255, 255, 0.45);
+    outline-offset: -2.2cqw;
+  }
+  &[data-level='4'] {
+    outline: 0.9cqw solid rgba(245, 197, 66, 0.7);
+    outline-offset: -2.2cqw;
+  }
+  &[data-level='5'] {
+    outline: 1.2cqw solid #f5c542;
+    outline-offset: -2.2cqw;
+  }
 
-  /* ---------- Couleurs par rareté ---------- */
-  &[data-rarity='RARE'] { --rarity-color: #3b82f6; }
-  &[data-rarity='EPIC'] { --rarity-color: #a855f7; }
-
-  img, .placeholder {
-    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  img,
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   .placeholder {
-    display: grid; place-items: center; color: #999; font-size: 8cqw;
+    display: grid;
+    place-items: center;
+    color: #999;
+    font-size: 8cqw;
     background: linear-gradient(160deg, color-mix(in srgb, var(--family-color) 40%, #222), #1a1a1a);
   }
 
   .families {
-  position: absolute; top: 3cqw; left: 3cqw; z-index: 4;
-  top: 8px; left: 8px;
-  display: flex; flex-wrap: wrap; gap: 4px;
+    position: absolute;
+    top: 3cqw;
+    left: 3cqw;
+    z-index: 4; // doublon top/left: 8px supprimé
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1cqw;
   }
 
   .family {
-    padding: 1cqw 3cqw; border-radius: 99px;
-      background: var(--family-color);
-      font-size: 4cqw; font-weight: 700;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    padding: 1cqw 3cqw;
+    border-radius: 99px;
+    background: rgba(11, 16, 33, 0.8);
+    border: 0.4cqw solid #7a5e21;
+    color: #e5b54b;
+    font-size: 4cqw;
+    font-weight: 700;
   }
 
   .info {
-    position: absolute; inset: auto 0 0 0; z-index: 4; padding: 4cqw;
-    background: linear-gradient(transparent, color-mix(in srgb, var(--family-color) 30%, #000) 40%);
-    h3 { margin: 0; font-size: 7cqw; line-height: 1.1; }
-    small { display: block; font-size: 4.5cqw; opacity: .85; margin-top: 1cqw; }
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 4;
+    padding: 4cqw;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--family-color) 12%, #0b1021) 38%);
+    h3 {
+      margin: 0;
+      font-size: 7cqw;
+      line-height: 1.1;
+      color: #eff0ff;
+    }
+    small {
+      display: block;
+      font-size: 4.5cqw;
+      margin-top: 1cqw;
+      color: #e5b54b;
+      opacity: 0.95;
+    }
     p {
-      margin: 2cqw 0 0; font-size: 4cqw; line-height: 1.3;
-      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+      margin: 2cqw 0 0;
+      font-size: 4cqw;
+      line-height: 1.3;
+      color: #a6aac1;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   }
 
@@ -82,18 +166,18 @@
   &[data-rarity='LEGENDARY']::before,
   &[data-rarity='LEGENDARY']::after {
     content: '';
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .3s;
+    transition: opacity 0.3s;
   }
 
   // Arc-en-ciel qui glisse selon la position du pointeur
   &[data-rarity='EPIC']::before,
   &[data-rarity='LEGENDARY']::before {
     z-index: 2;
-    background-image: linear-gradient(115deg,
-      #ff0080, #ff8c00, #ffee00, #00e676, #00b0ff, #b388ff, #ff0080);
+    background-image: linear-gradient(115deg, #ff0080, #ff8c00, #ffee00, #00e676, #00b0ff, #b388ff, #ff0080);
     background-size: 300% 300%;
     background-position: var(--mx, 50%) var(--my, 50%);
     mix-blend-mode: color-dodge;
@@ -103,15 +187,20 @@
   &[data-rarity='EPIC']::after,
   &[data-rarity='LEGENDARY']::after {
     z-index: 3;
-    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, .6), transparent 55%);
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.6), transparent 55%);
     mix-blend-mode: overlay;
   }
 
   &[data-rarity='EPIC'].active {
-    box-shadow: 0 0 5cqw rgba(168, 85, 247, .65), 0 8px 24px rgba(0, 0, 0, .35);
-    &::before { opacity: .45; }
-    &::after  { opacity: 1; }
+    box-shadow:
+      0 0 5cqw rgba(168, 85, 247, 0.65),
+      0 8px 24px rgba(0, 0, 0, 0.35);
+    &::before {
+      opacity: 0.45;
+    }
+    &::after {
+      opacity: 1;
+    }
   }
 
   /* ---------- LEGENDARY : bordure dorée + brillance permanente ---------- */
@@ -120,27 +209,48 @@
     background:
       linear-gradient(#222, #222) padding-box,
       linear-gradient(135deg, #fff3b0, #f5c542, #b8860b, #fff3b0, #f5c542) border-box;
-    box-shadow: 0 0 4cqw rgba(245, 197, 66, .35), 0 8px 24px rgba(0, 0, 0, .35);
+    box-shadow:
+      0 0 4cqw rgba(245, 197, 66, 0.35),
+      0 8px 24px rgba(0, 0, 0, 0.35);
 
     // le reflet arc-en-ciel dérive tout seul quand on ne touche pas la carte
-    &::before { opacity: .25; animation: holo-drift 6s ease-in-out infinite alternate; }
+    &::before {
+      opacity: 0.25;
+      animation: holo-drift 6s ease-in-out infinite alternate;
+    }
 
     &.active {
-      box-shadow: 0 0 7cqw rgba(245, 197, 66, .8), 0 8px 24px rgba(0, 0, 0, .35);
-      &::before { opacity: .55; animation: none; }
-      &::after  { opacity: 1; }
+      box-shadow:
+        0 0 7cqw rgba(245, 197, 66, 0.8),
+        0 8px 24px rgba(0, 0, 0, 0.35);
+      &::before {
+        opacity: 0.55;
+        animation: none;
+      }
+      &::after {
+        opacity: 1;
+      }
     }
   }
 }
 
 @keyframes holo-drift {
-  from { background-position: 0% 0%; }
-  to   { background-position: 100% 100%; }
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card { transform: none !important; transition: none; }
-  .card[data-rarity='LEGENDARY']::before { animation: none; }
+  .card {
+    transform: none !important;
+    transition: none;
+  }
+  .card[data-rarity='LEGENDARY']::before {
+    animation: none;
+  }
 }
 
 .feast {
@@ -148,5 +258,5 @@
   margin: 2px 0 6px;
   font-size: 0.7em;
   font-weight: 600;
-  opacity: 0.85;
+  color: #a6aac1;
 }

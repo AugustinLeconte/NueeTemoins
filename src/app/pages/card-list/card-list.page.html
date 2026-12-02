@@ -1,80 +1,105 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>{{ 'card-list.collection' | transloco}}</ion-title>
+    <span slot="start" class="title-badge"><ion-icon name="custom-collection"></ion-icon></span>
+    <ion-title class="app-title">{{ 'card-list.collection' | transloco }}</ion-title>
     <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   @if (loading()) {
-    <div class="center"><ion-spinner></ion-spinner></div>
+  <div class="center"><ion-spinner></ion-spinner></div>
   } @else if (error()) {
-    <p class="error">{{ error() | transloco }}</p>
+  <p class="error">{{ error() | transloco }}</p>
   } @else {
-    <div class="top">
-      <ion-chip>
-        <ion-label>
-          @if (hasFilters()) { {{ filteredCards().length }} }
-          @else {{{ ownedCount() }} } / {{ cards().length }} {{ 'saints' | transloco }}
-        </ion-label>
-      </ion-chip>
-      <ion-button size="small" routerLink="/packs">{{ "packs.open" | transloco }}</ion-button>
+  <div class="collection">
+    <!-- ===== Compteur + progression + pack ===== -->
+    <section class="top">
+      <div class="progress">
+        <div class="progress-head">
+          <span class="count">
+            <strong>@if (hasFilters()) { {{ filteredCards().length }} } @else { {{ ownedCount() }} }</strong>
+            / {{ cards().length }} {{ 'saints' | transloco }}
+          </span>
+          <span class="pct">{{ progressPct() | number: '1.0-0' }}%</span>
+        </div>
+        <div class="bar"><span [style.width.%]="progressPct()"></span></div>
+      </div>
+
+      <ion-button class="open-pack" size="small" routerLink="/packs">
+        <ion-icon slot="start" name="sparkles-outline"></ion-icon>
+        {{ 'packs.open' | transloco }}
+      </ion-button>
+    </section>
+
+    <!-- ===== Onglets ===== -->
+    <ion-segment mode="md" [value]="ownership()" (ionChange)="onOwnership($event)">
+      <ion-segment-button value="all"><ion-label>{{ 'filters.all' | transloco }}</ion-label></ion-segment-button>
+      <ion-segment-button value="owned"><ion-label>{{ 'filters.owned' | transloco }}</ion-label></ion-segment-button>
+      <ion-segment-button value="missing"
+        ><ion-label>{{ 'filters.missing' | transloco }}</ion-label></ion-segment-button
+      >
+    </ion-segment>
+
+    <!-- ===== Recherche + filtres ===== -->
+    <div class="search-row">
+      <ion-searchbar
+        [value]="search()"
+        [debounce]="200"
+        [placeholder]="'filters.search' | transloco"
+        (ionInput)="onSearch($event)"
+      ></ion-searchbar>
+
+      <ion-button class="filter-btn" fill="outline" (click)="openFilters()">
+        <ion-icon slot="icon-only" name="options-outline"></ion-icon>
+        @if (activeCount() > 0) { <span class="badge">{{ activeCount() }}</span> }
+      </ion-button>
     </div>
 
-  <ion-segment [value]="ownership()" (ionChange)="onOwnership($event)">
-    <ion-segment-button value="all"><ion-label>{{ 'filters.all' | transloco }}</ion-label></ion-segment-button>
-    <ion-segment-button value="owned"><ion-label>{{ 'filters.owned' | transloco }}</ion-label></ion-segment-button>
-    <ion-segment-button value="missing"><ion-label>{{ 'filters.missing' | transloco }}</ion-label></ion-segment-button>
-  </ion-segment>
-
-  <div class="search-row">
-    <ion-searchbar
-      [value]="search()" [debounce]="200"
-      [placeholder]="'filters.search' | transloco"
-      (ionInput)="onSearch($event)"></ion-searchbar>
-
-    <ion-button class="filter-btn" fill="outline" (click)="openFilters()">
-      <ion-icon slot="icon-only" name="options-outline"></ion-icon>
-      @if (activeCount() > 0) { <span class="badge">{{ activeCount() }}</span> }
-    </ion-button>
-  </div>
-
-  @if (hasFilters()) {
+    @if (hasFilters()) {
     <div class="chips">
       @for (id of selectedFamilies(); track id) {
-        <ion-chip color="primary" (click)="removeFamily(id)">
-          <ion-label>{{ familyName(id) }}</ion-label>
-          <ion-icon name="close-circle"></ion-icon>
-        </ion-chip>
-      }
-
-      @if (month() !== null) {
-        <ion-chip color="primary" (click)="clearDate()">
-          <ion-label>{{ dateLabel() }}</ion-label>
-          <ion-icon name="close-circle"></ion-icon>
-        </ion-chip>
+      <ion-chip color="primary" (click)="removeFamily(id)">
+        <ion-label>{{ familyName(id) }}</ion-label>
+        <ion-icon name="close-circle"></ion-icon>
+      </ion-chip>
+      } @if (month() !== null) {
+      <ion-chip color="primary" (click)="clearDate()">
+        <ion-label>{{ dateLabel() }}</ion-label>
+        <ion-icon name="close-circle"></ion-icon>
+      </ion-chip>
       }
 
       <ion-chip class="reset" (click)="resetFilters()">
         <ion-label>{{ 'filters.reset' | transloco }}</ion-label>
       </ion-chip>
     </div>
-  }
+    }
 
+    <!-- ===== Grille ===== -->
     <div class="grid">
-       @for (c of filteredCards(); track c.publicId) {
-        <div class="cell" (click)="openDetail(c)">
-          <app-card-view
-            [families]="c.families" [rarity]="artOf(c)?.rarity ?? 'COMMON'"
-            [title]="c.title" [subtitle]="c.subtitle ?? ''" [description]="c.description ?? ''"
-            [imageUrl]="artOf(c)?.imageUrl" [feastMonth]="c.feastMonth" [feastDay]="c.feastDay"
-            [locale]="c.locale" [locked]="!isOwned(c)" [level]="levelOf(c)" />
-          @if (canUpgrade(c)) { <span class="up" title="Montée de niveau disponible">⬆</span> }
-        </div>
+      @for (c of filteredCards(); track c.publicId) {
+      <div class="cell" (click)="openDetail(c)">
+        <app-card-view
+          [families]="c.families"
+          [rarity]="artOf(c)?.rarity ?? 'COMMON'"
+          [title]="c.title"
+          [subtitle]="c.subtitle ?? ''"
+          [description]="c.description ?? ''"
+          [imageUrl]="artOf(c)?.imageUrl"
+          [feastMonth]="c.feastMonth"
+          [feastDay]="c.feastDay"
+          [locale]="c.locale"
+          [locked]="!isOwned(c)"
+          [level]="levelOf(c)"
+        />
+        @if (canUpgrade(c)) { <span class="up" title="Montée de niveau disponible">⬆</span> }
+      </div>
       } @empty {
-        <p>{{ (hasFilters() ? 'card-list.no-results' : 'card-list.no-cards') | transloco }}</p>
+      <p class="empty">{{ (hasFilters() ? 'card-list.no-results' : 'card-list.no-cards') | transloco }}</p>
       }
     </div>
+  </div>
   }
 </ion-content>
 
