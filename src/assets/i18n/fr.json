@@ -160,6 +160,8 @@
   "saints": "saints",
   "packs": {
     "open": "Ouvrir un pack",
+    "dailyTitle": "Ouverture quotidienne",
+    "yourPacks": "Vos packs",
     "description": {
       "daily": "Ouvrez chaque jour un pack gratuit pour découvrir de nouvelles illustrations de saints et gagner des pièces. Les doublons vous donnent des fragments pour améliorer vos cartes."
     },

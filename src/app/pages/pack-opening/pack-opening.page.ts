@@ -12,6 +12,7 @@ import {
   IonSpinner,
   IonProgressBar,
   IonButtons,
+  IonIcon,
 } from '@ionic/angular';
 import { Card } from '../../cards/card.model';
 import { CardViewComponent } from '../../cards/card-view/card-view.component';
@@ -30,6 +31,7 @@ type PackSource = 'daily' | 'stock';
   standalone: true,
   imports: [
     RouterLink,
+    IonIcon,
     IonHeader,
     IonToolbar,
     IonTitle,

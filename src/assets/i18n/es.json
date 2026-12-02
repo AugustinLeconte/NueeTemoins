@@ -111,6 +111,8 @@
   },
   "saints": "santos",
   "packs": {
+    "dailyTitle": "Apertura diaria",
+    "yourPacks": "Tus sobres",
     "open": "Abrir un sobre",
     "stored": "Sobres por abrir: {{count}}",
     "description": {

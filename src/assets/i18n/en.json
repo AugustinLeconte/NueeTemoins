@@ -112,6 +112,8 @@
   "saints": "saints",
   "packs": {
     "open": "Open a pack",
+    "dailyTitle": "Daily Opening",
+    "yourPacks": "Your Packs",
     "stored": "Packs to open: {{count}}",
     "description": {
       "daily": "Open a free pack every day to discover new saint artworks and earn coins. Duplicates give you fragments to upgrade your cards.",

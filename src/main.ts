@@ -30,6 +30,10 @@ import {
   closeCircle,
   giftOutline,
   lockClosed,
+  bookOutline,
+  timeOutline,
+  sparklesOutline,
+  personAddOutline,
 } from 'ionicons/icons';
 
 import { AppComponent } from './app/app.component';
@@ -67,6 +71,10 @@ addIcons({
   closeCircle,
   giftOutline,
   lockClosed,
+  bookOutline,
+  timeOutline,
+  sparklesOutline,
+  personAddOutline,
   // Icônes custom
   'custom-collection': 'assets/icons/mi-collection.svg',
   'custom-packs': 'assets/icons/mi-packs.svg',
