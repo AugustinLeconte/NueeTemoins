@@ -63,6 +63,14 @@ export class FriendsPage {
   busyId = signal<number | null>(null);
   feedback = signal<{ type: 'success' | 'error'; key: string } | null>(null);
 
+  initials(pseudo: string): string {
+    const parts = pseudo
+      .trim()
+      .split(/[\s\-_.]+/)
+      .filter(Boolean);
+    return (parts.length > 1 ? parts[0][0] + parts[1][0] : pseudo.trim().slice(0, 2)).toUpperCase();
+  }
+
   suggestions = signal<string[]>([]);
   private searchTimer?: ReturnType<typeof setTimeout>;
   private searchSeq = 0;

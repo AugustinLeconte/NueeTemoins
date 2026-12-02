@@ -1,94 +1,118 @@
 <ion-header>
   <ion-toolbar>
-    <ion-title>{{ 'friends.title' | transloco }}</ion-title>
+    <span slot="start" class="title-badge"><ion-icon name="custom-friends"></ion-icon></span>
+    <ion-title class="app-title">{{ 'friends.title' | transloco }}</ion-title>
     <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <section class="add">
-    <h3>{{ 'friends.add.title' | transloco }}</h3>
-    <div class="row">
-      <ion-input
-        fill="outline"
-        maxlength="30"
-        [placeholder]="'friends.add.placeholder' | transloco"
-        [value]="pseudo()"
-        (ionInput)="onInput($any($event.target).value ?? '')"
-        (keyup.enter)="send()"
-      ></ion-input>
-      <ion-button [disabled]="sending() || !pseudo().trim()" (click)="send()">
-        @if (sending()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'friends.add.button' | transloco }} }
-      </ion-button>
-    </div>
-    @if (suggestions().length) {
-    <ion-list class="suggestions">
-      @for (s of suggestions(); track s) {
-      <ion-item button detail="false" (click)="pick(s)">
-        <ion-label>{{ s }}</ion-label>
-      </ion-item>
-      }
-    </ion-list>
-    } @if (feedback(); as f) {
-    <p [class]="f.type">{{ f.key | transloco }}</p>
-    }
-  </section>
+  <div class="friends">
+    <!-- ===== Ajouter un ami ===== -->
+    <section class="add panel">
+      <h3 class="section-title">{{ 'friends.add.title' | transloco }}</h3>
+      <div class="row">
+        <div class="field">
+          <ion-icon name="person-add-outline"></ion-icon>
+          <ion-input
+            maxlength="30"
+            [placeholder]="'friends.add.placeholder' | transloco"
+            [value]="pseudo()"
+            (ionInput)="onInput($any($event.target).value ?? '')"
+            (keyup.enter)="send()"
+          ></ion-input>
+        </div>
+        <ion-button class="add-btn" [disabled]="sending() || !pseudo().trim()" (click)="send()">
+          @if (sending()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'friends.add.button' | transloco }} }
+        </ion-button>
+      </div>
 
-  @if (loading()) {
-  <div class="center"><ion-spinner></ion-spinner></div>
-  } @else if (error()) {
-  <p class="error">{{ error() | transloco }}</p>
-  } @else { @if (incoming().length) {
-  <section>
-    <h3>{{ 'friends.incoming' | transloco }} ({{ incoming().length }})</h3>
-    <ion-list>
-      @for (f of incoming(); track f.id) {
-      <ion-item>
-        <ion-label class="link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</ion-label>
-        <ion-button slot="end" fill="clear" color="success" [disabled]="busyId() === f.id" (click)="accept(f)">
-          <ion-icon slot="icon-only" name="checkmark"></ion-icon>
-        </ion-button>
-        <ion-button slot="end" fill="clear" color="danger" [disabled]="busyId() === f.id" (click)="remove(f)">
-          <ion-icon slot="icon-only" name="close"></ion-icon>
-        </ion-button>
-      </ion-item>
+      @if (suggestions().length) {
+      <ul class="suggest">
+        @for (s of suggestions(); track s) {
+        <li><button type="button" (click)="pick(s)">{{ s }}</button></li>
+        }
+      </ul>
+      } @if (feedback(); as f) {
+      <p class="feedback" [class]="f.type">{{ f.key | transloco }}</p>
       }
-    </ion-list>
-  </section>
-  } @if (outgoing().length) {
-  <section>
-    <h3>{{ 'friends.outgoing' | transloco }}</h3>
-    <ion-list>
-      @for (f of outgoing(); track f.id) {
-      <ion-item>
-        <ion-label class="link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</ion-label>
-        <ion-button slot="end" fill="clear" color="medium" [disabled]="busyId() === f.id" (click)="remove(f)">
-          {{ 'friends.cancel' | transloco }}
-        </ion-button>
-      </ion-item>
-      }
-    </ion-list>
-  </section>
-  }
+    </section>
 
-  <section>
-    <h3>{{ 'friends.list' | transloco }} ({{ friends().length }})</h3>
-    @if (friends().length === 0) {
-    <p class="empty">{{ 'friends.empty' | transloco }}</p>
+    @if (loading()) {
+    <div class="center"><ion-spinner></ion-spinner></div>
+    } @else if (error()) {
+    <p class="error">{{ error() | transloco }}</p>
     } @else {
-    <ion-list>
-      @for (f of friends(); track f.id) {
-      <ion-item>
-        <ion-label class="link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</ion-label>
-        <ion-button slot="end" fill="clear" color="danger" [disabled]="busyId() === f.id" (click)="remove(f)">
-          <ion-icon slot="icon-only" name="close"></ion-icon>
-        </ion-button>
-      </ion-item>
-      }
-    </ion-list>
+
+    <!-- ===== Demandes reçues ===== -->
+    @if (incoming().length) {
+    <section>
+      <header class="list-head">
+        <h3 class="section-title">{{ 'friends.incoming' | transloco }}</h3>
+        <span class="pill">{{ incoming().length }}</span>
+      </header>
+      <ul class="people">
+        @for (f of incoming(); track f.id) {
+        <li class="person">
+          <span class="avatar">{{ initials(f.pseudo) }}</span>
+          <span class="name link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</span>
+          <button class="act ok" type="button" [disabled]="busyId() === f.id" (click)="accept(f)" aria-label="Accepter">
+            <ion-icon name="checkmark"></ion-icon>
+          </button>
+          <button class="act no" type="button" [disabled]="busyId() === f.id" (click)="remove(f)" aria-label="Refuser">
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </li>
+        }
+      </ul>
+    </section>
     }
-  </section>
-  }
+
+    <!-- ===== Demandes envoyées ===== -->
+    @if (outgoing().length) {
+    <section>
+      <header class="list-head">
+        <h3 class="section-title">{{ 'friends.outgoing' | transloco }}</h3>
+        <span class="pill">{{ outgoing().length }}</span>
+      </header>
+      <ul class="people">
+        @for (f of outgoing(); track f.id) {
+        <li class="person">
+          <span class="avatar">{{ initials(f.pseudo) }}</span>
+          <span class="name link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</span>
+          <button class="text-act" type="button" [disabled]="busyId() === f.id" (click)="remove(f)">
+            {{ 'friends.cancel' | transloco }}
+          </button>
+        </li>
+        }
+      </ul>
+    </section>
+    }
+
+    <!-- ===== Mes amis ===== -->
+    <section>
+      <header class="list-head">
+        <h3 class="section-title">{{ 'friends.list' | transloco }} ({{ friends().length }})</h3>
+        <span class="pill">{{ friends().length }}</span>
+      </header>
+      @if (friends().length === 0) {
+      <p class="empty">{{ 'friends.empty' | transloco }}</p>
+      } @else {
+      <ul class="people">
+        @for (f of friends(); track f.id) {
+        <li class="person">
+          <span class="avatar">{{ initials(f.pseudo) }}</span>
+          <span class="name link" [routerLink]="['/player', f.pseudo]">{{ f.pseudo }}</span>
+          <button class="act no" type="button" [disabled]="busyId() === f.id" (click)="remove(f)" aria-label="Retirer">
+            <ion-icon name="close"></ion-icon>
+          </button>
+        </li>
+        }
+      </ul>
+      }
+    </section>
+    }
+  </div>
 </ion-content>
 
 <app-navbar></app-navbar>
