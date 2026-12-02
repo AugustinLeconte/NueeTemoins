@@ -1,6 +1,7 @@
 <ion-header>
-  <ion-toolbar
-    ><ion-title>{{ 'minigames.wordle.title' | transloco }}</ion-title>
+  <ion-toolbar>
+    <span slot="start" class="title-badge"><ion-icon name="custom-wordle"></ion-icon></span>
+    <ion-title class="app-title">{{ 'minigames.wordle.title' | transloco }}</ion-title>
     <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
   </ion-toolbar>
 </ion-header>
@@ -8,50 +9,61 @@
 <ion-content class="ion-padding">
   @if (state(); as s) {
   <div class="game">
-    <p class="intro">{{ 'minigames.wordle.description' | transloco: { max: s.maxAttempts, length: s.wordLength } }}</p>
+    <!-- ===== Carte plateau ===== -->
+    <section class="panel board-panel">
+      <p class="intro">
+        {{ 'minigames.wordle.description' | transloco: { max: s.maxAttempts, length: s.wordLength } }}
+      </p>
 
-    @if (!finished()) {
-    <p class="timer">⏱ {{ fmt(elapsedMs()) }}</p>
-    }
+      @if (!finished()) {
+      <p class="timer">⏱ {{ fmt(elapsedMs()) }}</p>
+      }
 
-    <div class="board" [style.--cols]="s.wordLength">
-      @for (row of board(); track $index) {
-      <div class="row">
-        @for (cell of row; track $index) {
-        <div class="cell" [attr.data-state]="cell.state">{{ cell.letter }}</div>
+      <div class="board" [style.--cols]="s.wordLength">
+        @for (row of board(); track $index) {
+        <div class="row">
+          @for (cell of row; track $index) {
+          <div class="cell" [attr.data-state]="cell.state">{{ cell.letter }}</div>
+          }
+        </div>
+        }
+      </div>
+
+      @if (!finished()) {
+      <div class="keyboard">
+        @for (line of layout(); track line; let last = $last) {
+        <div class="krow">
+          @if (last) {
+          <button class="key wide" (click)="press('ENTER')" [attr.aria-label]="'minigames.wordle.enter' | transloco">
+            ↵
+          </button>
+          } @for (k of line.split(''); track k) {
+          <button class="key" [attr.data-state]="keyStates()[k]" (click)="press(k)">{{ k }}</button>
+          } @if (last) {
+          <button class="key wide" (click)="press('DEL')" [attr.aria-label]="'minigames.wordle.delete' | transloco">
+            ⌫
+          </button>
+          }
+        </div>
         }
       </div>
       }
-    </div>
+    </section>
 
+    <!-- ===== Colonne résultat + classement ===== -->
     @if (finished()) {
-    <app-minigame-result
-      [won]="s.status === 'WON'"
-      [title]="(s.status === 'WON' ? 'minigames.wordle.won' : 'minigames.wordle.lost') | transloco"
-      [detail]="('minigames.wordle.wordWas' | transloco) + ' ' + s.solution"
-      [xp]="s.xpAwarded"
-      [durationMs]="s.durationMs"
-    />
+    <aside class="side">
+      <app-minigame-result
+        [won]="s.status === 'WON'"
+        [title]="(s.status === 'WON' ? 'minigames.wordle.won' : 'minigames.wordle.lost') | transloco"
+        [detail]="'minigames.wordle.wordWas' | transloco"
+        [highlight]="s.solution"
+        [xp]="s.xpAwarded"
+        [durationMs]="s.durationMs"
+      />
 
-    <app-minigame-leaderboard [rows]="leaderboard()" [maxAttempts]="s.maxAttempts" />
-    } @else {
-    <div class="keyboard">
-      @for (line of layout(); track line; let last = $last) {
-      <div class="krow">
-        @if (last) {
-        <button class="key wide" (click)="press('ENTER')" [attr.aria-label]="'minigames.wordle.enter' | transloco">
-          ↵
-        </button>
-        } @for (k of line.split(''); track k) {
-        <button class="key" [attr.data-state]="keyStates()[k]" (click)="press(k)">{{ k }}</button>
-        } @if (last) {
-        <button class="key wide" (click)="press('DEL')" [attr.aria-label]="'minigames.wordle.delete' | transloco">
-          ⌫
-        </button>
-        }
-      </div>
-      }
-    </div>
+      <app-minigame-leaderboard [rows]="leaderboard()" [maxAttempts]="s.maxAttempts" />
+    </aside>
     }
   </div>
   }

@@ -1,19 +1,23 @@
-<ion-list class="leaderboard" lines="full">
-  <ion-list-header>
-    <ion-label>{{ 'minigames.leaderboard' | transloco }}</ion-label>
-  </ion-list-header>
-  @for (e of rows(); track e.rank) {
-    <ion-item lines="none">
-      <span slot="start" class="rank">{{ e.rank }}</span>
-      <ion-label class="player link" [routerLink]="link(e.player)">{{ e.player }}</ion-label>
-      <ion-note slot="end" class="score">
-        @if (maxAttempts(); as max) {
-          {{ e.won ? e.attempts + '/' + max : '✗' }}
-        } @else {
-          {{ e.attempts }} {{ unitKey() | transloco }}
-        }
-        · {{ time(e.durationMs) }} · {{ 'minigames.xpShort' | transloco: { xp: e.xp } }}
-      </ion-note>
-    </ion-item>
-  }
-</ion-list>
+<section class="leaderboard">
+  <header class="lb-head">
+    <h3>{{ 'minigames.leaderboard' | transloco }}</h3>
+    <ion-icon name="trophy"></ion-icon>
+  </header>
+
+  <ul>
+    @for (e of entries(); track e.row.rank) {
+      <li [class.mine]="e.mine" [class.gap]="e.gap">
+        <span class="rank" [attr.data-rank]="e.row.rank">{{ e.row.rank }}</span>
+        <span class="player link" [routerLink]="link(e.row.player)">{{ e.row.player }}</span>
+        <span class="score">
+          @if (maxAttempts(); as max) {
+            {{ e.row.won ? e.row.attempts + '/' + max : '✗' }}
+          } @else {
+            {{ e.row.attempts }} {{ unitKey() | transloco }}
+          }
+          · {{ time(e.row.durationMs) }} · {{ 'minigames.xpShort' | transloco: { xp: e.row.xp } }}
+        </span>
+      </li>
+    }
+  </ul>
+</section>

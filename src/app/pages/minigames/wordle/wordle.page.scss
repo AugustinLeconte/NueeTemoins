@@ -1,18 +1,18 @@
-.game {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+@use '../minigames.page.scss';
+
+.timer {
+  margin: 0 0 4px;
+  padding: 2px 12px;
+  border-radius: 9999px;
+  background: var(--nt-gold-container);
+  border: 1px solid var(--nt-outline-gold);
+  color: var(--nt-gold);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
-.intro {
-  max-width: 480px;
-  margin: 0 0 12px;
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--ion-color-medium-shade);
-}
-
+/* ---------- Plateau ---------- */
 .board {
   display: grid;
   gap: 6px;
@@ -21,7 +21,7 @@
 }
 .row {
   display: grid;
-  grid-template-columns: repeat(var(--cols), minmax(0, 52px));
+  grid-template-columns: repeat(var(--cols), minmax(0, 46px));
   gap: 6px;
 }
 .cell {
@@ -29,36 +29,48 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.6rem;
+  font-size: clamp(1rem, 4vw, 1.4rem);
   font-weight: 700;
-  border: 2px solid var(--ion-color-medium);
-  border-radius: 6px;
   text-transform: uppercase;
+  color: var(--nt-muted);
+  background: var(--nt-surface-low);
+  border: 1px solid var(--nt-outline);
+  border-radius: 8px;
+  transition:
+    background 150ms ease-out,
+    border-color 150ms ease-out;
+
   &[data-state='TYPING'] {
-    border-color: var(--ion-color-dark);
+    border-color: var(--nt-gold);
+    color: var(--nt-on-surface);
   }
   &[data-state='CORRECT'] {
-    background: #538d4e;
-    border-color: #538d4e;
-    color: #fff;
+    background: #102a24;
+    border-color: #22c55e;
+    color: #86efac;
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.25);
   }
   &[data-state='PRESENT'] {
-    background: #b59f3b;
-    border-color: #b59f3b;
-    color: #fff;
+    background: var(--nt-gold-container);
+    border-color: var(--nt-gold);
+    color: var(--nt-gold);
+    box-shadow: 0 0 10px rgba(229, 181, 75, 0.2);
   }
   &[data-state='ABSENT'] {
-    background: #3a3a3c;
-    border-color: #3a3a3c;
-    color: #fff;
+    background: var(--nt-surface-container);
+    border-color: var(--nt-outline);
+    color: var(--nt-muted);
   }
 }
+
+/* ---------- Clavier ---------- */
 .keyboard {
   display: flex;
   flex-direction: column;
   gap: 6px;
   align-items: center;
-  margin-top: 16px;
+  margin-top: 12px;
+  width: 100%;
 }
 .krow {
   display: flex;
@@ -68,55 +80,49 @@
   min-width: 30px;
   height: 46px;
   padding: 0 6px;
-  border: 0;
-  border-radius: 5px;
-  background: var(--ion-color-light-shade);
+  border: 1px solid var(--nt-outline);
+  border-radius: 8px;
+  background: var(--nt-surface-high);
+  color: var(--nt-on-surface);
+  font-family: inherit;
   font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 150ms ease-out,
+    border-color 150ms ease-out;
+
+  &:hover {
+    border-color: var(--nt-outline-gold);
+  }
   &.wide {
     min-width: 48px;
   }
   &[data-state='CORRECT'] {
-    background: #538d4e;
-    color: #fff;
+    background: #102a24;
+    border-color: #22c55e;
+    color: #86efac;
   }
   &[data-state='PRESENT'] {
-    background: #b59f3b;
-    color: #fff;
+    background: var(--nt-gold-container);
+    border-color: var(--nt-gold);
+    color: var(--nt-gold);
   }
   &[data-state='ABSENT'] {
-    background: #3a3a3c;
-    color: #fff;
+    background: var(--nt-surface-low);
+    color: var(--nt-step-500, #6b7390);
+    opacity: 0.6;
   }
 }
 
-/* Le mot solution est projeté dans <app-minigame-result> : son style doit donc vivre ici */
+/* Le mot solution est projeté dans <app-minigame-result> */
 .solution {
-  color: var(--ion-text-color);
+  color: var(--nt-gold);
   letter-spacing: 1px;
 }
 
-//ESPACE POUR LA NAVBAR
-ion-content {
-  --padding-bottom: 80px;
-}
-
+/* ESPACE POUR LA NAVBAR */
 @media (min-width: 992px) {
-  :host {
-    display: block;
-    padding-left: 220px;
-  }
-
-  .game {
-    min-height: calc(100vh - 56px - 80px - 32px);
-    justify-content: center;
-  }
-
-  .intro {
-    font-size: 1rem;
-    margin-bottom: 20px;
-  }
-
-  .keyboard {
-    margin-top: 48px;
+  .row {
+    grid-template-columns: repeat(var(--cols), 52px);
   }
 }

@@ -1,14 +1,26 @@
 <div class="result" [class.lost]="!won()">
-  <strong class="result-title">{{ title() }}</strong>
+  <header class="result-head">
+    <strong class="result-title">
+      <ion-icon [name]="won() ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+      {{ title() }}
+    </strong>
+    <span class="result-xp">{{ 'minigames.xpGained' | transloco: { xp: xp() } }}</span>
+  </header>
+
   @if (detail()) {
-    <span class="result-word">{{ detail() }}</span>
+    <p class="result-word">
+      {{ detail() }}
+      @if (highlight()) {
+        <strong class="highlight">{{ highlight() }}</strong>
+      }
+    </p>
   }
-  <span class="result-xp">{{ 'minigames.xpGained' | transloco: { xp: xp() } }}</span>
+
+  <p class="countdown">
+    {{ 'minigames.time' | transloco }} <strong>{{ time(durationMs()) }}</strong> · {{ 'minigames.next' | transloco }}
+    <strong>{{ countdown() }}</strong>
+    @if (resetTime()) {
+      <small> ({{ 'common.nextResetAt' | transloco: { time: resetTime() } }})</small>
+    }
+  </p>
 </div>
-<p class="countdown">
-  {{ 'minigames.time' | transloco }} <strong>{{ time(durationMs()) }}</strong> · {{ 'minigames.next' | transloco }}
-  <strong>{{ countdown() }}</strong>
-  @if (resetTime()) {
-    <small> ({{ 'common.nextResetAt' | transloco: { time: resetTime() } }})</small>
-  }
-</p>

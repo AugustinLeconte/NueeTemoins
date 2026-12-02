@@ -1,44 +1,114 @@
 :host {
   display: block;
   width: 100%;
-  max-width: 480px;
 }
 
 .leaderboard {
-  padding: 10px 15px;
-  border-radius: 15px;
+  overflow: hidden;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline);
+  border-radius: 16px;
+}
 
-  ion-list-header {
-    padding-inline: 4px;
-    min-height: 36px;
+.lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--nt-outline);
+  color: var(--nt-gold);
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  ion-icon {
+    font-size: 0.9rem;
+  }
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--nt-outline);
+  transition: background 150ms ease-out;
+
+  &:first-child {
+    border-top: 0;
+  }
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
   }
 
-  ion-item {
-    --background: transparent;
-    --padding-start: 4px;
-    --inner-padding-end: 4px;
+  &.mine {
+    background: rgba(229, 181, 75, 0.07);
   }
 
-  .rank {
-    width: 24px;
-    margin-inline-end: 8px;
-    text-align: center;
-    font-weight: 700;
-    color: var(--ion-color-medium);
+  /* Ma ligne hors du top 3 : séparée visuellement */
+  &.gap {
+    border-top: 1px dashed var(--nt-outline-gold);
+    margin-top: -1px;
   }
+}
 
-  .player {
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+.rank {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--nt-surface-high);
+  border: 1px solid var(--nt-outline);
+  color: var(--nt-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 
-  .score {
-    white-space: nowrap;
-    font-size: 0.85rem;
+  &[data-rank='1'] {
+    background: var(--nt-gold-container);
+    border-color: var(--nt-gold);
+    color: var(--nt-gold);
   }
+  &[data-rank='2'] {
+    background: #162a54;
+    border-color: var(--nt-blue);
+    color: #d8e2ff;
+  }
+}
+
+.player {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nt-on-surface);
 }
 .link {
   cursor: pointer;
-  text-underline-offset: 3px;
+}
+.link:hover {
+  color: var(--nt-gold);
+}
+
+.score {
+  flex: none;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--nt-gold);
+  font-variant-numeric: tabular-nums;
 }

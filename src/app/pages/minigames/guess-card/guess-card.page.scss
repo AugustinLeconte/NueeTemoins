@@ -1,91 +1,100 @@
-.game {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.intro {
-  max-width: 480px;
-  margin: 0 0 12px;
-  text-align: center;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: var(--ion-color-medium-shade);
-}
+@use '../minigames.page.scss';
 
+/* ---------- Niveaux ---------- */
 .levels {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  margin: 8px 0 12px;
+  margin: 4px 0 14px;
 }
 .level {
-  padding: 6px 12px;
-  border-radius: 16px;
-  border: 2px solid var(--ion-color-medium);
-  background: transparent;
-  color: var(--ion-text-color);
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--nt-outline);
+  background: var(--nt-surface-low);
+  color: var(--nt-muted);
+  font-family: inherit;
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition:
+    background 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+
   small {
     margin-left: 4px;
+    font-variant-numeric: tabular-nums;
   }
+
   &.active {
-    border-color: var(--ion-text-color);
+    border-color: var(--nt-gold);
+    color: var(--nt-gold);
+    background: var(--nt-gold-container);
   }
   &[data-state='WON'] {
-    background: #538d4e;
-    border-color: #538d4e;
-    color: #fff;
+    background: #102a24;
+    border-color: var(--ion-color-success);
+    color: #86efac;
   }
   &[data-state='LOST'] {
-    background: #3a3a3c;
-    border-color: #3a3a3c;
-    color: #fff;
+    background: var(--nt-surface-container);
+    border-color: var(--nt-outline);
+    color: var(--nt-muted);
   }
   &[data-state='LOCKED'] {
     opacity: 0.4;
   }
 }
 
+/* ---------- Image ---------- */
 /* Cadre carré : permet de tourner l'image de 90° sans bords vides */
 .frame {
   width: min(100%, 320px);
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 12px;
-  border: 2px solid var(--ion-color-medium);
+  border-radius: 14px;
+  border: 1px solid var(--nt-outline-gold);
   background: #000;
+  box-shadow: 0 0 24px rgba(229, 181, 75, 0.08);
 }
 .rot,
 .rot img {
   width: 100%;
   height: 100%;
   display: block;
-}
-.rot img {
-  object-fit: cover;
-}
-.rot,
-.rot img {
   transition:
     transform 0.7s ease,
     filter 0.7s ease;
 }
+.rot img {
+  object-fit: cover;
+}
 
+/* ---------- Vies ---------- */
 .lives {
   display: flex;
   gap: 6px;
-  margin: 12px 0;
+  margin: 14px 0;
 }
 .life {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #538d4e;
+  background: var(--nt-gold);
+  box-shadow: 0 0 8px rgba(229, 181, 75, 0.4);
+  transition:
+    background 150ms ease-out,
+    box-shadow 150ms ease-out;
+
   &.lost {
-    background: #3a3a3c;
+    background: var(--nt-outline);
+    box-shadow: none;
   }
 }
 
+/* ---------- Réponse ---------- */
 .answer {
   position: relative;
   width: 100%;
@@ -97,15 +106,16 @@
 .input {
   width: 100%;
   padding: 10px 12px;
+  font-family: inherit;
   font-size: 1rem;
-  border-radius: 8px;
+  border-radius: 10px;
   box-sizing: border-box;
-  border: 2px solid var(--ion-color-medium);
-  background: transparent;
-  color: var(--ion-text-color);
+  border: 1px solid var(--nt-outline);
+  background: var(--nt-surface-low);
+  color: var(--nt-on-surface);
   &:focus {
     outline: none;
-    border-color: var(--ion-text-color);
+    border-color: var(--nt-gold);
   }
 }
 .suggest {
@@ -117,40 +127,48 @@
   margin: 0;
   padding: 4px 0;
   list-style: none;
-  background: var(--ion-background-color);
-  border: 1px solid var(--ion-color-medium);
-  border-radius: 8px;
+  background: var(--nt-surface-high);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 10px;
   max-height: 220px;
   overflow-y: auto;
+
   button {
     width: 100%;
     text-align: left;
     padding: 8px 12px;
     background: transparent;
     border: 0;
-    color: var(--ion-text-color);
+    color: var(--nt-on-surface);
+    font-family: inherit;
     font-size: 0.95rem;
+    cursor: pointer;
   }
   button:hover {
-    background: rgba(128, 128, 128, 0.2);
+    background: rgba(229, 181, 75, 0.12);
   }
 }
 .submit {
   padding: 10px 16px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
+  font-family: inherit;
   font-weight: 700;
-  background: #538d4e;
-  color: #fff;
+  background: var(--nt-gold);
+  color: #261900;
+  cursor: pointer;
   &:disabled {
     opacity: 0.5;
   }
 }
+
+/* ---------- Résultat de manche ---------- */
 .round-result {
   margin: 8px 0;
   text-align: center;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #538d4e;
+  color: var(--ion-color-success);
   &.lost {
     color: var(--ion-color-danger);
   }
@@ -164,23 +182,10 @@
   max-width: 320px;
 }
 .chip {
-  padding: 2px 8px;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  background: #3a3a3c;
-  color: #fff;
-}
-
-ion-content {
-  --padding-bottom: 80px;
-}
-@media (min-width: 992px) {
-  :host {
-    display: block;
-    padding-left: 220px;
-  }
-  .intro {
-    font-size: 1rem;
-    margin-bottom: 20px;
-  }
+  padding: 2px 10px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  background: var(--nt-surface-low);
+  border: 1px solid var(--nt-outline);
+  color: var(--nt-muted);
 }

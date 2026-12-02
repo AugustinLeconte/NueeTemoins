@@ -121,3 +121,29 @@ h4 {
   font-family: var(--nt-font-display);
   letter-spacing: 0.2px;
 }
+
+ion-toolbar {
+  --background: transparent;
+  --border-width: 0 0 1px 0;
+  --border-color: var(--nt-outline);
+}
+
+.app-title {
+  font-family: var(--nt-font-display);
+  font-weight: 700;
+  color: var(--nt-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.title-badge {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-inline: 12px 4px;
+  border-radius: 50%;
+  background: var(--nt-gold-container);
+  border: 1px solid var(--nt-outline-gold);
+  color: var(--nt-gold);
+}

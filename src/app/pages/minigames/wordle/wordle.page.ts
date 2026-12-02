@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, HostListener, OnInit, computed, inject, signal } from '@angular/core';
-import { IonButtons, IonContent, IonHeader, IonTitle, IonToolbar, ToastController } from '@ionic/angular';
+import { IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar, ToastController } from '@ionic/angular';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco'; // ancienne version : '@ngneat/transloco'
 import { firstValueFrom } from 'rxjs';
 import { GameState, LeaderboardEntry, LetterState, WordleService } from './wordle.service';
@@ -8,6 +8,7 @@ import { NavbarComponent } from '../../../shared/navbar/navbar.component';
 import { UserAvatarComponent } from '../../../shared/user-avatar/user-avatar.component';
 import { MinigameLeaderboardComponent } from '../minigame-leaderboard/minigame-leaderboard.component';
 import { MinigameResultComponent } from '../minigame-result/minigame-result.component';
+import { ProfileService } from '../../profile/profile.service';
 
 interface Cell {
   letter: string;
@@ -34,6 +35,7 @@ const STATUS_TO_ERROR: Record<number, string> = { 400: 'WRONG_LENGTH', 409: 'ALR
     IonToolbar,
     IonTitle,
     IonContent,
+    IonIcon,
     IonButtons,
     NavbarComponent,
     UserAvatarComponent,

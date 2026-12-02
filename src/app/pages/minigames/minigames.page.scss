@@ -1,0 +1,60 @@
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline);
+  border-radius: 16px;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.intro {
+  max-width: 480px;
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nt-muted);
+}
+
+/* ESPACE POUR LA NAVBAR */
+ion-content {
+  --padding-bottom: 80px;
+}
+
+@media (min-width: 992px) {
+  :host {
+    display: block;
+    padding-left: 220px;
+  }
+
+  .game {
+    display: grid;
+    grid-template-columns: auto minmax(0, 340px);
+    justify-content: center;
+    align-items: start;
+    gap: 24px;
+  }
+
+  .panel {
+    padding: 24px;
+  }
+  .intro {
+    font-size: 0.8rem;
+  }
+}

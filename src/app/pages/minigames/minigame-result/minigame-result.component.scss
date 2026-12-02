@@ -1,49 +1,80 @@
 :host {
   display: block;
   width: 100%;
-  max-width: 480px;
 }
 
 .result {
+  padding: 14px 16px;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 16px;
+  box-shadow: 0 0 24px rgba(229, 181, 75, 0.08);
+
+  &.lost {
+    border-color: rgba(248, 113, 113, 0.5);
+    box-shadow: none;
+  }
+}
+
+.result-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px 10px;
-  margin: 16px 0 4px;
-  text-align: center;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .result-title {
-  font-size: 1.3rem;
-  color: #538d4e;
-}
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--nt-font-display);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ion-color-success);
 
+  ion-icon {
+    font-size: 1.2rem;
+  }
+}
 .result.lost .result-title {
   color: var(--ion-color-danger);
 }
 
-.result-word {
-  color: var(--ion-color-medium-tint);
+.result-xp {
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: var(--nt-gold-container);
+  border: 1px solid var(--nt-outline-gold);
+  color: var(--nt-gold);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
-.result-xp {
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: rgba(83, 141, 78, 0.2);
-  color: #6fb169;
-  font-size: 0.85rem;
+.result-word {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
   font-weight: 600;
+  color: var(--nt-on-surface);
+}
+.highlight {
+  font-family: var(--nt-font-display);
+  color: var(--nt-gold);
+  letter-spacing: 0.08em;
 }
 
 .countdown {
-  margin: 4px 0 20px;
-  text-align: center;
-  font-size: 0.85rem;
-  color: var(--ion-color-medium);
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--nt-outline);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--nt-muted);
 }
 
-strong {
+strong:not(.highlight):not(.result-title) {
   font-variant-numeric: tabular-nums;
-  color: var(--ion-text-color);
+  color: var(--nt-on-surface);
 }
