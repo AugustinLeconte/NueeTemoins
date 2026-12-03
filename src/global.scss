@@ -176,3 +176,13 @@ ion-toolbar {
   background: var(--nt-gold);
   box-shadow: 0 0 6px rgba(229, 181, 75, 0.5);
 }
+
+ion-toolbar {
+  ion-title {
+    position: static; // sort le titre du positionnement absolu d'iOS
+    text-align: left;
+    padding-inline: 0; // optionnel : enlève le padding iOS de 90px de chaque côté
+    flex: 1; // le titre occupe tout l'espace disponible
+    margin-inline-start: 12px;
+  }
+}
