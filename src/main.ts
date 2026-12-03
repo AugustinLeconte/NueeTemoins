@@ -89,6 +89,13 @@ addIcons({
   'custom-home': 'assets/icons/mi-home.svg',
 });
 
+const ref = new URLSearchParams(location.search).get('ref');
+if (ref && /^[A-Za-z0-9]{4,12}$/.test(ref)) {
+  try {
+    localStorage.setItem('nt_ref', ref.toUpperCase());
+  } catch {}
+}
+
 bootstrapApplication(AppComponent, {
   providers: [
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },

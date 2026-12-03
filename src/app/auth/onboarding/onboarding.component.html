@@ -13,9 +13,16 @@
       <option [value]="l.code">{{ l.label }}</option>
     }
   </select>
+  <input
+    formControlName="referralCode"
+    maxlength="12"
+    autocapitalize="characters"
+    [placeholder]="'auth.onboarding.referral' | transloco"
+  />
   <label class="terms">
     <input type="checkbox" formControlName="acceptTerms" />
-    <span>
+    <span class="box" aria-hidden="true"></span>
+    <span class="terms-text">
       {{ 'auth.onboarding.terms.prefix' | transloco }}
       <a routerLink="/legal/terms" target="_blank">{{ 'auth.onboarding.terms.link' | transloco }}</a>
     </span>

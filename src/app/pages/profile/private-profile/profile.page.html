@@ -107,25 +107,45 @@
     <div class="main">
       <section class="achievements">
         <header class="ach-head">
-          <div>
-            <h3>{{ 'achievements.title' | transloco }}</h3>
+          <h3>{{ 'achievements.title' | transloco }}</h3>
+          <div class="pills">
+            @if (claimableCount()) {
+            <span class="pill alert">{{ claimableCount() }} {{ 'achievements.toClaim' | transloco }}</span>
+            }
+            <span class="pill">{{ unlockedCount() }}/{{ achievements().length }}</span>
           </div>
-          <span class="pill">{{ unlockedCount() }}/{{ achievements().length }}</span>
         </header>
 
         <ul>
-          @for (a of achievements(); track a.code) {
-          <li [class.locked]="!a.unlocked">
-            <span class="icon">{{ a.unlocked ? '🏆' : '🔒' }}</span>
+          @for (a of sortedAchievements(); track a.code) {
+          <li
+            [class.locked]="!a.unlocked"
+            [class.claimable]="isClaimable(a)"
+            [class.busy]="claiming() === a.code"
+            [attr.role]="isClaimable(a) ? 'button' : null"
+            [attr.tabindex]="isClaimable(a) ? 0 : null"
+            (click)="claim(a)"
+            (keyup.enter)="claim(a)"
+          >
+            <span class="icon">{{ !a.unlocked ? '🔒' : a.claimed ? '🏆' : '🎁' }}</span>
             <div class="txt">
               <strong>{{ 'achievements.items.' + a.code + '.name' | transloco }}</strong>
               <small>{{ 'achievements.items.' + a.code + '.desc' | transloco }}</small>
+              <div class="rewards">
+                @if (a.xpReward) { <span class="reward xp">+{{ a.xpReward }} XP</span> } @if (a.goldReward) {
+                <span class="reward gold">+{{ a.goldReward }} <span class="coin"></span></span> }
+              </div>
               @if (!a.unlocked) {
               <ion-progress-bar [value]="a.progress / a.target"></ion-progress-bar>
               }
             </div>
             @if (!a.unlocked) {
             <small class="count">{{ a.progress }}/{{ a.target }}</small>
+            } @else if (!a.claimed) {
+            <span class="claim-cta">
+              @if (claiming() === a.code) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'achievements.claim' |
+              transloco }} }
+            </span>
             }
           </li>
           }

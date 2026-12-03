@@ -1,5 +1,17 @@
 {
   "app-name": "Nube de Testigos",
+  "nav": {
+    "home": "Inicio",
+    "more": "Más"
+  },
+  "home": {
+    "title": "Nube de Testigos",
+    "login": "Iniciar sesión",
+    "cta": {
+      "title": "Únete a la nube",
+      "text": "Inicia sesión para coleccionar santos, abrir sobres y seguir el calendario de Adviento."
+    }
+  },
   "auth": {
     "email": "Correo electrónico",
     "password": "Contraseña",
@@ -25,8 +37,12 @@
       "pseudo": "Seudónimo",
       "country": "País",
       "language": "Idioma",
+      "referral": "Código de referido (opcional)",
       "submit": "Continuar",
-      "terms": { "prefix": "He leído y acepto las", "link": "condiciones de uso" }
+      "terms": {
+        "prefix": "He leído y acepto las",
+        "link": "condiciones de uso"
+      }
     },
     "errors": {
       "generic": "Se ha producido un error",
@@ -38,15 +54,15 @@
       "passwordTooShort": "La contraseña es demasiado corta (mínimo 8 caracteres).",
       "passwordTooLong": "La contraseña es demasiado larga.",
       "invalidEmail": "La dirección de correo electrónico no es válida.",
-      "invalidData": "Los datos introducidos no son válidos. Comprueba el correo y la contraseña.",
+      "invalidData": "Los datos ingresados no son válidos. Revisa el correo y la contraseña.",
       "signupDisabled": "Los registros están cerrados temporalmente.",
       "tooManyRequests": "Demasiados intentos. Inténtalo de nuevo en unos minutos.",
       "sessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
-      "forbidden": "Acceso denegado. Contacta con soporte si el problema persiste.",
-      "network": "No se puede conectar con el servidor. Comprueba tu conexión a internet.",
+      "forbidden": "Acceso denegado. Contacta a soporte si el problema persiste.",
+      "network": "No se puede conectar con el servidor. Revisa tu conexión a internet.",
       "server": "El servicio no está disponible temporalmente. Inténtalo de nuevo en unos instantes.",
-      "loginFailed": "No se pudo iniciar sesión (ref.: {{ref}}). Inténtalo de nuevo o contacta con soporte.",
-      "signupFailed": "No se pudo completar el registro (ref.: {{ref}}). Inténtalo de nuevo o contacta con soporte."
+      "loginFailed": "No se pudo iniciar sesión (ref.: {{ref}}). Inténtalo de nuevo o contacta a soporte.",
+      "signupFailed": "No se pudo completar el registro (ref.: {{ref}}). Inténtalo de nuevo o contacta a soporte."
     },
     "forgot": {
       "title": "Olvidé mi contraseña",
@@ -62,109 +78,6 @@
       "error": "No se pudo cambiar la contraseña. Es posible que el enlace haya expirado.",
       "invalidLink": "Este enlace no es válido o ya expiró.",
       "requestNew": "Solicitar un nuevo enlace"
-    }
-  },
-  "achievements": {
-    "title": "Logros",
-    "unlocked": "¡Logro desbloqueado!",
-    "items": {
-      "LEVEL_10": { "name": "Aprendiz", "desc": "Alcanza el nivel 10" },
-      "LEVEL_25": { "name": "Experimentado", "desc": "Alcanza el nivel 25" },
-      "LEVEL_50": { "name": "Maestro", "desc": "Alcanza el nivel 50" },
-      "CARDS_10": { "name": "Coleccionista", "desc": "Posee 10 santos" },
-      "ARTS_5_ON_ONE_CARD": { "name": "Admirador", "desc": "Posee 5 ilustraciones de un mismo santo" },
-      "COINS_100": { "name": "Monedero", "desc": "Posee 100 monedas" },
-      "SHOP_FIRST_PURCHASE": { "name": "Primera compra", "desc": "Compra una ilustración en la tienda" },
-      "SHOP_20_PURCHASES": { "name": "Cliente fiel", "desc": "Compra 20 ilustraciones en la tienda" },
-      "LEVEL_2": { "name": "Primeros pasos", "desc": "Alcanza el nivel 2" },
-      "MINIGAME_FIRST_WIN": { "name": "Primera victoria", "desc": "Gana tu primera partida de minijuego" },
-      "MINIGAME_10_WINS": { "name": "Jugador constante", "desc": "Gana 10 partidas de minijuegos" },
-      "MINIGAME_50_WINS": { "name": "Campeón de minijuegos", "desc": "Gana 50 partidas de minijuegos" },
-      "MINIGAME_PERFECT": {
-        "name": "Golpe de genio",
-        "desc": "Completa un minijuego a la perfección (p. ej. palabra encontrada al primer intento)"
-      },
-      "MINIGAME_STREAK_3": { "name": "Regular", "desc": "Juega a los minijuegos 3 días seguidos" },
-      "MINIGAME_STREAK_7": { "name": "Fiel a la cita", "desc": "Juega a los minijuegos 7 días seguidos" },
-      "MINIGAME_STREAK_30": { "name": "Incondicional", "desc": "Juega a los minijuegos 30 días seguidos" },
-      "MINIGAME_3_GAMES": { "name": "Todoterreno", "desc": "Gana en 3 minijuegos diferentes" }
-    }
-  },
-  "filters": {
-    "search": "Buscar un santo (nombre, descripción…)",
-    "families": "Familias",
-    "month": "Mes de la fiesta",
-    "day": "Día",
-    "all": "Todos",
-    "owned": "Poseídos",
-    "missing": "Faltantes",
-    "today": "Celebrados hoy",
-    "reset": "Restablecer",
-    "title": "Filtros",
-    "show": "Ver {{count}} santos"
-  },
-  "card-list": {
-    "collection": "Colección",
-    "no-cards": "Aún no hay cartas.",
-    "loadError": "No se pueden cargar las cartas.",
-    "no-results": "Ningún santo coincide con estos filtros."
-  },
-  "saints": "santos",
-  "packs": {
-    "dailyTitle": "Apertura diaria",
-    "yourPacks": "Tus sobres",
-    "open": "Abrir un sobre",
-    "stored": "Sobres por abrir: {{count}}",
-    "description": {
-      "daily": "Abre cada día un sobre gratis para descubrir nuevas ilustraciones de santos y ganar monedas. Los duplicados te dan fragmentos para mejorar tus cartas.",
-      "level": "Este sobre se desbloqueó al subir de nivel. Ábrelo para descubrir nuevas cartas y ganar monedas."
-    },
-    "nextPack": "Próximo sobre en",
-    "title": {
-      "default": "Sobres",
-      "level": "Sobre de nivel {{ level }}"
-    },
-    "subtitle": {
-      "daily": "Sobre del día",
-      "level": "Recompensa de nivel {{ level }}"
-    },
-    "coins": "Monedas:",
-    "pity": "Garantía: una ilustración rara o mejor tras {{ pity }} sobres sin ninguna ({{ current }}/{{ pity }})",
-    "actions": {
-      "openStored": "Abrir un sobre guardado",
-      "continue": "Continuar",
-      "openPack": "Abrir el sobre",
-      "openDaily": "Abrir mi sobre diario",
-      "dailyOpened": "Sobre del día ya abierto",
-      "revealCard": "Revelar la carta",
-      "revealAll": "Revelar todo",
-      "backToShop": "Volver a la tienda",
-      "unclaimedPacks": "{{ count }} sobre(s) por recoger en la tienda",
-      "openStock": "Abrir un paquete"
-    },
-    "reveal": {
-      "hint": "Toca las cartas para revelarlas",
-      "coinsUnit": "monedas",
-      "newSaint": "¡Nuevo santo!",
-      "newArt": "Nueva ilustración",
-      "duplicate": "Duplicado · +{{ count }} fragmentos",
-      "fragmentsProgress": "{{ current }} / {{ next }} fragmentos de {{ title }}",
-      "maxLevel": "Nivel máximo",
-      "upgradeAvailable": "⬆ Subida de nivel disponible"
-    },
-    "summary": {
-      "coinsGained": "+{{ count }} 💰 monedas ganadas",
-      "xpGained": "+{{ count }} XP",
-      "levelReached": "¡Nivel {{ level }} alcanzado!",
-      "newPackInShop": "Hay un nuevo sobre esperándote en la tienda."
-    },
-    "errors": {
-      "notUnlocked": "Este sobre aún no está desbloqueado.",
-      "levelAlreadyOpened": "Este sobre de nivel ya se ha abierto.",
-      "dailyAlreadyOpened": "Ya has abierto tu sobre del día. ¡Vuelve mañana!",
-      "noArtwork": "No hay ninguna ilustración disponible por el momento.",
-      "openFailed": "No se puede abrir el sobre.",
-      "noStock": "No hay paquetes en stock."
     }
   },
   "profile": {
@@ -184,17 +97,17 @@
       "current": "Contraseña actual",
       "new": "Nueva contraseña (mín. 8 caracteres)",
       "confirm": "Confirmar",
-      "invalid": "Rellena ambos campos (mínimo 8 caracteres).",
+      "invalid": "Completa ambos campos (mínimo 8 caracteres).",
       "success": "Contraseña actualizada.",
-      "error": "No se pudo cambiar la contraseña. Comprueba tu contraseña actual."
+      "error": "No se pudo cambiar la contraseña. Revisa tu contraseña actual."
     },
     "delete": {
       "button": "Eliminar mi cuenta",
       "title": "¿Eliminar tu cuenta?",
-      "message": "Todos tus datos (perfil, progreso, logros, amigos) se eliminarán de forma definitiva. Esta acción es irreversible.",
+      "message": "Todos tus datos (perfil, progreso, logros, amigos) se eliminarán de forma definitiva. Esta acción no se puede deshacer.",
       "cancel": "Cancelar",
       "confirm": "Eliminar definitivamente",
-      "error": "La eliminación ha fallado. Inténtalo de nuevo o contáctanos."
+      "error": "La eliminación falló. Inténtalo de nuevo o contáctanos."
     },
     "public": {
       "level": "Nivel",
@@ -206,6 +119,84 @@
       "max": "Nivel máximo"
     },
     "logout": "Cerrar sesión"
+  },
+  "saints": "santos",
+  "saint": {
+    "title": "Santo del día",
+    "unavailable": "Santo del día no disponible",
+    "learnMore": "Saber más"
+  },
+  "filters": {
+    "title": "Filtros",
+    "search": "Buscar un santo (nombre, descripción…)",
+    "families": "Familias",
+    "month": "Mes de la fiesta",
+    "day": "Día",
+    "all": "Todos",
+    "owned": "Obtenidos",
+    "missing": "Faltantes",
+    "today": "Celebrados hoy",
+    "reset": "Restablecer",
+    "show": "Ver {{count}} santos"
+  },
+  "card-list": {
+    "collection": "Colección",
+    "no-cards": "Aún no hay cartas.",
+    "loadError": "No se pueden cargar las cartas.",
+    "no-results": "Ningún santo coincide con estos filtros."
+  },
+  "packs": {
+    "open": "Abrir un sobre",
+    "dailyTitle": "Apertura diaria",
+    "yourPacks": "Tus sobres",
+    "description": {
+      "daily": "Abre cada día un sobre gratis para descubrir nuevas ilustraciones de santos y ganar monedas. Los repetidos te dan fragmentos para mejorar tus cartas."
+    },
+    "nextPack": "Próximo sobre en",
+    "title": {
+      "default": "Sobres"
+    },
+    "subtitle": {
+      "daily": "Sobre del día",
+      "level": "Recompensa de nivel {{ level }}"
+    },
+    "coins": "Monedas:",
+    "pity": "Garantía: una ilustración rara o mejor tras {{ pity }} sobres sin ninguna ({{ current }}/{{ pity }})",
+    "actions": {
+      "continue": "Continuar",
+      "openPack": "Abrir el sobre",
+      "openStock": "Abrir un sobre",
+      "openDaily": "Abrir mi sobre diario",
+      "dailyOpened": "Sobre del día ya abierto",
+      "revealCard": "Revelar la carta",
+      "revealAll": "Revelar todo",
+      "backToShop": "Volver a la tienda",
+      "unclaimedPacks": "{{ count }} sobre(s) por recoger en la tienda"
+    },
+    "reveal": {
+      "hint": "Toca las cartas para revelarlas",
+      "coinsUnit": "monedas",
+      "newSaint": "¡Nuevo santo!",
+      "newArt": "Nueva ilustración",
+      "duplicate": "Repetido · +{{ count }} fragmentos",
+      "fragmentsProgress": "{{ current }} / {{ next }} fragmentos de {{ title }}",
+      "maxLevel": "Nivel máximo",
+      "upgradeAvailable": "⬆ Subida de nivel disponible"
+    },
+    "summary": {
+      "coinsGained": "+{{ count }} 💰 monedas ganadas",
+      "xpGained": "+{{ count }} XP",
+      "levelReached": "¡Nivel {{ level }} alcanzado!",
+      "newPackInShop": "Hay un nuevo sobre esperándote en la tienda."
+    },
+    "errors": {
+      "noStock": "No hay sobres disponibles.",
+      "notUnlocked": "Este sobre aún no está desbloqueado.",
+      "levelAlreadyOpened": "Este sobre de nivel ya se ha abierto.",
+      "dailyAlreadyOpened": "Ya has abierto tu sobre del día. ¡Vuelve mañana!",
+      "noArtwork": "No hay ninguna ilustración disponible por el momento.",
+      "openFailed": "No se puede abrir el sobre."
+    }
   },
   "shop": {
     "title": "Tienda",
@@ -229,12 +220,11 @@
       "open": "Abrir",
       "unlockAt": "Se desbloquea en el nivel {{level}}",
       "noMore": "No hay más sobres próximos.",
-      "openedCount": "{{count}} sobre(s) ya abierto(s) ✓",
       "claim": "Recoger",
       "claimed": "{{label}} (niv. {{level}}): ya recogido",
       "claimedHint": "Para abrir en la pestaña Sobres",
-      "buyTitle": "Comprar un paquete",
-      "buyHint": "Un paquete estándar, añadido a tu stock.",
+      "buyTitle": "Comprar un sobre",
+      "buyHint": "Un sobre estándar, agregado a tu reserva.",
       "levelShort": "Niv. {{level}}"
     },
     "arts": {
@@ -242,12 +232,12 @@
       "hint": "3 ilustraciones, renovadas cada día. El precio depende de la rareza.",
       "defaultTitle": "Ilustración",
       "byArtist": "por {{name}}",
-      "owned": "Poseída",
+      "owned": "Obtenida",
       "empty": "No hay ninguna ilustración a la venta por el momento."
     },
     "errors": {
       "loadFailed": "No se puede cargar la tienda.",
-      "alreadyOwnedOrPoor": "Monedas insuficientes o ilustración ya poseída.",
+      "alreadyOwnedOrPoor": "Monedas insuficientes o ilustración ya obtenida.",
       "buyFailed": "No se pudo realizar la compra.",
       "alreadyClaimed": "Ya recogido hoy.",
       "adNotCompleted": "Sin recompensa: mira el anuncio hasta el final.",
@@ -264,23 +254,141 @@
     "incoming": "Solicitudes recibidas",
     "outgoing": "Solicitudes enviadas",
     "cancel": "Cancelar",
-    "empty": "Aún no tienes amigos. ¡Añade a alguien con su seudónimo!",
+    "empty": "Aún no tienes amigos. ¡Agrega a alguien con su seudónimo!",
     "loading-error": "No se pueden cargar tus amigos.",
     "add": {
-      "title": "Añadir un amigo",
+      "title": "Agregar un amigo",
       "placeholder": "Seudónimo",
-      "button": "Añadir",
+      "button": "Agregar",
       "sent": "¡Solicitud enviada!"
     },
     "errors": {
-      "self": "No puedes añadirte a ti mismo.",
+      "self": "No puedes agregarte a ti mismo.",
       "not-found": "Ningún jugador con este seudónimo.",
-      "already": "Ya sois amigos o ya hay una solicitud en curso.",
+      "already": "Ya son amigos o ya hay una solicitud pendiente.",
       "generic": "Se ha producido un error, inténtalo de nuevo."
     }
   },
+  "referral": {
+    "title": "Invitar a amigos",
+    "intro": "Comparte tu código o enlace. Cuando un amigo que invitaste alcance ciertos niveles, ¡ganarás sobres!",
+    "level": "Nivel",
+    "pack": "sobre",
+    "packs": "sobres",
+    "copy-code": "Copiar código",
+    "copy-link": "Copiar enlace",
+    "copied": "¡Copiado!",
+    "share": "Compartir",
+    "share-text": "¡Únete a mí en Nuée de Témoins y colecciona los santos!",
+    "invited": "Amigos invitados",
+    "none": "Aún no has invitado a ningún amigo.",
+    "error": "No se pudo cargar el sistema de invitaciones."
+  },
+  "achievements": {
+    "title": "Logros",
+    "unlocked": "¡Logro desbloqueado!",
+    "xpReward": "+{xp} XP",
+    "claim": "Reclamar",
+    "toClaim": "por reclamar",
+    "claimed": "Recompensa reclamada:",
+    "claim-error": "No se pudo reclamar la recompensa.",
+    "items": {
+      "INVITE_1_FRIEND": {
+        "name": "Primer compañero",
+        "desc": "Invita a 1 amigo a Nuée de Témoins."
+      },
+      "INVITE_5_FRIENDS": {
+        "name": "Pequeña asamblea",
+        "desc": "Invita a 5 amigos a Nuée de Témoins."
+      },
+      "INVITE_10_FRIENDS": {
+        "name": "Guía de la comunidad",
+        "desc": "Invita a 10 amigos a Nuée de Témoins."
+      },
+      "REFERRAL_REACHED_LEVEL_5": {
+        "name": "Primeros pasos compartidos",
+        "desc": "Un amigo que invitaste alcanzó el nivel 5."
+      },
+      "REFERRAL_REACHED_LEVEL_10": {
+        "name": "Impulso compartido",
+        "desc": "Un amigo que invitaste alcanzó el nivel 10."
+      },
+      "REFERRAL_REACHED_LEVEL_50": {
+        "name": "Estela luminosa",
+        "desc": "Un amigo que invitaste alcanzó el nivel 50."
+      },
+      "LEVEL_10": {
+        "name": "Aprendiz",
+        "desc": "Alcanza el nivel 10"
+      },
+      "LEVEL_25": {
+        "name": "Experimentado",
+        "desc": "Alcanza el nivel 25"
+      },
+      "LEVEL_50": {
+        "name": "Maestro",
+        "desc": "Alcanza el nivel 50"
+      },
+      "CARDS_10": {
+        "name": "Coleccionista",
+        "desc": "Consigue 10 santos"
+      },
+      "ARTS_5_ON_ONE_CARD": {
+        "name": "Admirador",
+        "desc": "Consigue 5 ilustraciones de un mismo santo"
+      },
+      "COINS_100": {
+        "name": "Monedero",
+        "desc": "Consigue 100 monedas"
+      },
+      "SHOP_FIRST_PURCHASE": {
+        "name": "Primera compra",
+        "desc": "Compra una ilustración en la tienda"
+      },
+      "SHOP_20_PURCHASES": {
+        "name": "Cliente fiel",
+        "desc": "Compra 20 ilustraciones en la tienda"
+      },
+      "LEVEL_2": {
+        "name": "Primeros pasos",
+        "desc": "Alcanza el nivel 2"
+      },
+      "MINIGAME_FIRST_WIN": {
+        "name": "Primera victoria",
+        "desc": "Gana tu primera partida de minijuego"
+      },
+      "MINIGAME_10_WINS": {
+        "name": "Jugador constante",
+        "desc": "Gana 10 partidas de minijuegos"
+      },
+      "MINIGAME_50_WINS": {
+        "name": "Campeón de minijuegos",
+        "desc": "Gana 50 partidas de minijuegos"
+      },
+      "MINIGAME_PERFECT": {
+        "name": "Golpe de genio",
+        "desc": "Completa un minijuego a la perfección (p. ej. palabra encontrada al primer intento)"
+      },
+      "MINIGAME_STREAK_3": {
+        "name": "Regular",
+        "desc": "Juega a los minijuegos 3 días seguidos"
+      },
+      "MINIGAME_STREAK_7": {
+        "name": "Fiel a la cita",
+        "desc": "Juega a los minijuegos 7 días seguidos"
+      },
+      "MINIGAME_STREAK_30": {
+        "name": "Incondicional",
+        "desc": "Juega a los minijuegos 30 días seguidos"
+      },
+      "MINIGAME_3_GAMES": {
+        "name": "Todoterreno",
+        "desc": "Gana en 3 minijuegos diferentes"
+      }
+    }
+  },
   "minigames": {
-    "leaderboard": "Clasificación del día",
+    "leaderboard": "Tabla del día",
     "xpGained": "+{{ xp }} XP",
     "xpShort": "{{ xp }} XP",
     "time": "Tiempo",
@@ -289,20 +397,20 @@
       "WRONG_LENGTH": "Faltan letras",
       "UNKNOWN_WORD": "Palabra desconocida",
       "UNKNOWN_CARD": "Elige un santo de la lista",
-      "ALREADY_GUESSED": "Ya has probado este santo",
-      "ALREADY_FINISHED": "Ya has terminado este juego hoy",
-      "FINISH_FIRST": "Termina tu partida para ver la clasificación",
+      "ALREADY_GUESSED": "Ya probaste este santo",
+      "ALREADY_FINISHED": "Ya terminaste este juego hoy",
+      "FINISH_FIRST": "Termina tu partida para ver la tabla",
       "INVALID_TILE": "Esta carta no se puede jugar",
       "ERROR": "Se ha producido un error"
     },
     "wordle": {
       "title": "Palabra del día",
       "won": "¡Bravo!",
-      "lost": "Perdido…",
+      "lost": "Perdiste…",
       "wordWas": "La palabra era",
-      "enter": "Validar",
+      "enter": "Enviar",
       "delete": "Borrar",
-      "description": "Adivina la palabra oculta en {{max}} intentos como máximo. La palabra final está relacionada con el catolicismo. Puede ser un nombre propio. Cada palabra tiene {{length}} letras. Tras cada intento, los colores indican si una letra está bien colocada (verde), presente en otro lugar de la palabra (amarillo) o ausente (gris).",
+      "description": "Adivina la palabra oculta en {{max}} intentos como máximo. La palabra final está relacionada con el catolicismo. Puede ser un nombre propio. Cada palabra tiene {{length}} letras. Tras cada intento, los colores indican si una letra está bien ubicada (verde), presente en otra parte de la palabra (amarillo) o ausente (gris).",
       "nextWord": "Próxima palabra en"
     },
     "guessCard": {
@@ -310,17 +418,17 @@
       "description": "Una carta de santo aparece muy ampliada: adivina de quién se trata en {{guesses}} intentos como máximo. Cada error aleja el zoom de la carta y cuesta 5 XP. Nivel 1: zoom. Nivel 2: la carta además está en gris. Nivel 3: además está boca abajo.",
       "level": "Niv. {{n}}",
       "placeholder": "Nombre del santo…",
-      "guess": "Validar",
+      "guess": "Enviar",
       "found": "¡Bien jugado! Era {{name}} (+{{xp}} XP)",
       "missed": "Fallaste… era {{name}}",
       "next": "Siguiente nivel",
-      "done": "¡Terminado!",
+      "done": "¡Listo!",
       "summary": "{{found}}/{{total}} cartas encontradas",
       "guessesShort": "intentos"
     },
     "memory": {
       "title": "Memory",
-      "description": "Encuentra las {{pairs}} parejas de cartas. Son de la misma familia o están relacionadas entre sí. Cuantos menos movimientos hagas, más XP ganas; en caso de empate, gana el más rápido.",
+      "description": "Encuentra las {{pairs}} parejas de cartas. Son de la misma familia o están relacionadas entre sí. Mientras menos movimientos hagas, más XP ganas; en caso de empate, gana el más rápido.",
       "moves": "Movimientos",
       "pairs": "Parejas",
       "won": "¡Bravo!",
@@ -328,14 +436,18 @@
       "movesShort": "movimientos"
     }
   },
-  "nav": {
-    "home": "Inicio",
-    "more": "Más"
+  "frescos": {
+    "title": "Mis murales",
+    "empty": "Aún no tienes piezas de mural. ¡Completa desafíos de evento para conseguirlas!",
+    "progress": "{{count}} / 6 piezas"
   },
-  "saint": {
-    "title": "Santo del día",
-    "unavailable": "Santo del día no disponible",
-    "learnMore": "Saber más"
+  "events": {
+    "comingSoon": "Próximamente: {{title}} a partir del {{date}}",
+    "ended": "Finalizado",
+    "markDone": "Marcar como completado",
+    "fresco": "Mural",
+    "dayAvailable": "Día {{day}} disponible",
+    "open": "Abrir"
   },
   "tutorial": {
     "speaker": "San Pedro",
@@ -345,22 +457,83 @@
     "done": "¡Vamos!",
     "replay": "Volver a ver el tutorial",
     "steps": {
-      "welcome": "¡La paz sea contigo! Soy san Pedro, guardián de las llaves. Déjame enseñarte el lugar.",
+      "welcome": "¡La paz sea contigo! Soy san Pedro, guardián de las llaves. Déjame mostrarte el lugar.",
       "collection": "Aquí está tu colección: todas las cartas que has conseguido.",
       "packs": "Abre sobres para descubrir nuevas cartas.",
       "shop": "Pasa por la tienda para enriquecer tu colección.",
-      "friends": "Añade amigos para compartir la aventura.",
+      "friends": "Agrega amigos para compartir la aventura.",
       "minigames": "Y para relajarte, aquí te esperan los minijuegos.",
       "outro": "¡Ya lo sabes todo! Buen camino, y que la suerte te acompañe."
     }
   },
   "settings": {
     "title": "Ajustes",
-    "theme": { "label": "Tema", "system": "Automático", "light": "Claro", "dark": "Oscuro" },
-    "language": { "label": " Idioma utilizado" }
+    "theme": {
+      "label": "Tema",
+      "system": "Automático",
+      "light": "Claro",
+      "dark": "Oscuro"
+    },
+    "language": {
+      "label": "Idioma utilizado"
+    }
+  },
+  "common": {
+    "nextPackResetAt": "Nuevo sobre a las {{time}} (hora local)",
+    "nextResetAt": "Nueva oportunidad a las {{time}} (hora local)"
   },
   "legal": {
     "updated": "Última actualización: 3 de diciembre de 2026",
+    "legalNotice": {
+      "title": "Aviso legal",
+      "sections": [
+        {
+          "title": "Editor del sitio",
+          "text": [
+            "Nuée de Témoins es editado a título no profesional por LECONTE Augustin, 26260 BREN, Francia.",
+            "Director de la publicación: LECONTE Augustin."
+          ]
+        },
+        {
+          "title": "Contacto",
+          "text": ["Para cualquier consulta, escríbenos o usa la página de Contacto."],
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": "Alojamiento",
+          "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, EE. UU."],
+          "links": [
+            {
+              "label": "netlify.com",
+              "url": "https://www.netlify.com"
+            }
+          ]
+        },
+        {
+          "title": "Contenido generado por inteligencia artificial",
+          "text": [
+            "Parte de los textos y contenidos del Servicio está generada por inteligencia artificial. Se ofrece solo con fines informativos, sin valor oficial, y puede contener inexactitudes."
+          ]
+        },
+        {
+          "title": "Propiedad intelectual",
+          "text": [
+            "El Servicio, su código y sus elementos gráficos están protegidos. Queda prohibida cualquier reproducción no autorizada. Los recursos de terceros se citan en la página de Créditos."
+          ]
+        },
+        {
+          "title": "Datos personales y publicidad",
+          "text": [
+            "El tratamiento de tus datos se detalla en la Política de privacidad. El Servicio se financia con publicidad (Google Adsense)."
+          ]
+        }
+      ]
+    },
     "terms": {
       "title": "Condiciones de uso",
       "accept": "He leído y acepto las condiciones de uso",
@@ -514,111 +687,60 @@
         }
       ]
     },
-    "legal": {
-      "legalNotice": {
-        "title": "Aviso legal",
-        "sections": [
-          {
-            "title": "Editor del sitio",
-            "text": [
-              "Nuée de Témoins es editado a título no profesional por LECONTE Augustin, 26260 BREN, Francia.",
-              "Director de la publicación: LECONTE Augustin."
-            ]
-          },
-          {
-            "title": "Contacto",
-            "text": ["Para cualquier consulta, escríbenos o usa la página de Contacto."],
-            "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
-          },
-          {
-            "title": "Alojamiento",
-            "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, EE. UU."],
-            "links": [{ "label": "netlify.com", "url": "https://www.netlify.com" }]
-          },
-          {
-            "title": "Contenido generado por inteligencia artificial",
-            "text": [
-              "Parte de los textos y contenidos del Servicio está generada por inteligencia artificial. Se ofrece solo con fines informativos, sin valor oficial, y puede contener inexactitudes."
-            ]
-          },
-          {
-            "title": "Propiedad intelectual",
-            "text": [
-              "El Servicio, su código y sus elementos gráficos están protegidos. Queda prohibida cualquier reproducción no autorizada. Los recursos de terceros se citan en la página de Créditos."
-            ]
-          },
-          {
-            "title": "Datos personales y publicidad",
-            "text": [
-              "El tratamiento de tus datos se detalla en la Política de privacidad. El Servicio se financia con publicidad (Google Adsense)."
-            ]
-          }
-        ]
-      },
-      "contact": {
-        "title": "Contacto",
-        "sections": [
-          {
-            "title": "Escríbenos",
-            "text": ["¿Una pregunta o una solicitud sobre tus datos o derechos? Escríbenos:"],
-            "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
-          },
-          {
-            "title": "Informar de un error o proponer una idea",
-            "text": [
-              "¿Has encontrado un error o tienes una idea para mejorar la app? Rellena este formulario, leemos todos los mensajes."
-            ],
-            "links": [{ "label": "Abrir el formulario", "url": "https://forms.gle/1rbKPoSELe4P36QF9" }]
-          }
-        ]
-      },
-      "credits": {
-        "title": "Créditos",
-        "sections": [
-          {
-            "title": "Iconos",
-            "text": [
-              "Los iconos de la aplicación provienen de Google Material Icons (licencia Apache 2.0) e Ionicons, del equipo de Ionic (licencia MIT)."
-            ],
-            "links": [
-              { "label": "Google Material Icons", "url": "https://fonts.google.com/icons" },
-              { "label": "Ionicons", "url": "https://ionic.io/ionicons" }
-            ]
-          },
-          {
-            "title": "Contenido generado por inteligencia artificial",
-            "text": [
-              "Por transparencia: los textos del Servicio (en particular las descripciones de santos, fiestas y frescos) están generados por inteligencia artificial.",
-              "Pueden contener errores o aproximaciones y no sustituyen a fuentes oficiales o de referencia. Puedes informarnos de cualquier inexactitud en la página de Contacto."
-            ]
-          }
-        ]
-      }
-    }
-  },
-  "common": {
-    "nextPackResetAt": "Nuevo paquete a las {{time}} (hora local)",
-    "nextResetAt": "Nueva oportunidad a las {{time}} (hora local)"
-  },
-  "frescos": {
-    "title": "Mis murales",
-    "empty": "Aún no tienes piezas de mural. ¡Completa desafíos de evento para conseguirlas!",
-    "progress": "{{count}} / 6 piezas"
-  },
-  "events": {
-    "comingSoon": "Próximamente: {{title}} a partir del {{date}}",
-    "ended": "Finalizado",
-    "markDone": "Marcar como completado",
-    "fresco": "Mural",
-    "dayAvailable": "Día {{day}} disponible",
-    "open": "Abrir"
-  },
-  "home": {
-    "title": "Nube de Testigos",
-    "login": "Iniciar sesión",
-    "cta": {
-      "title": "Únete a la nube",
-      "text": "Inicia sesión para coleccionar santos, abrir sobres y seguir el calendario de Adviento."
+    "credits": {
+      "title": "Créditos",
+      "sections": [
+        {
+          "title": "Iconos",
+          "text": [
+            "Los iconos de la aplicación provienen de Google Material Icons (licencia Apache 2.0) e Ionicons, del equipo de Ionic (licencia MIT)."
+          ],
+          "links": [
+            {
+              "label": "Google Material Icons",
+              "url": "https://fonts.google.com/icons"
+            },
+            {
+              "label": "Ionicons",
+              "url": "https://ionic.io/ionicons"
+            }
+          ]
+        },
+        {
+          "title": "Contenido generado por inteligencia artificial",
+          "text": [
+            "Por transparencia: los textos del Servicio (en particular las descripciones de santos, fiestas y frescos) están generados por inteligencia artificial.",
+            "Pueden contener errores o aproximaciones y no sustituyen a fuentes oficiales o de referencia. Puedes informarnos de cualquier inexactitud en la página de Contacto."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contacto",
+      "sections": [
+        {
+          "title": "Escríbenos",
+          "text": ["¿Una pregunta o una solicitud sobre tus datos o derechos? Escríbenos:"],
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": "Informar de un error o proponer una idea",
+          "text": [
+            "¿Has encontrado un error o tienes una idea para mejorar la app? Rellena este formulario, leemos todos los mensajes."
+          ],
+          "links": [
+            {
+              "label": "Abrir el formulario",
+              "url": "https://forms.gle/1rbKPoSELe4P36QF9"
+            }
+          ]
+        }
+      ]
     }
   },
   "footer": {

@@ -165,3 +165,14 @@ ion-toolbar {
     margin-top: auto;
   }
 }
+
+.coin {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-left: 2px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  background: var(--nt-gold);
+  box-shadow: 0 0 6px rgba(229, 181, 75, 0.5);
+}

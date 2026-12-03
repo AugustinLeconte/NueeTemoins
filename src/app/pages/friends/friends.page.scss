@@ -6,6 +6,13 @@
   margin: 0 auto;
 }
 
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
 .center {
   display: grid;
   place-items: center;
@@ -269,5 +276,23 @@ ion-content {
   :host {
     display: block;
     padding-left: 220px;
+  }
+
+  .friends {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 24px;
+    align-items: start;
+    max-width: 1040px;
+  }
+
+  .col-lists {
+    order: 1;
+  }
+
+  .col-actions {
+    order: 2;
+    position: sticky;
+    top: 16px;
   }
 }

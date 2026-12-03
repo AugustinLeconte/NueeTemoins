@@ -73,7 +73,7 @@
             <span class="chip">+{{ s.day.reward!.xp }} XP</span>
           }
           @if (s.day.reward?.coins) {
-            <span class="chip">+{{ s.day.reward!.coins }} 🪙</span>
+            <span class="chip">+{{ s.day.reward!.coins }} <span class="coin"></span></span>
           }
           @if (s.day.reward?.packs) {
             <span class="chip">+{{ s.day.reward!.packs }} pack</span>

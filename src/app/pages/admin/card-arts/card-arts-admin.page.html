@@ -17,7 +17,7 @@
         </h2>
         <p>
           {{ a.rarity }} · {{ a.source }}@if (a.artist) { · {{ a.artist.name }} }@if (a.coinPrice) { · {{ a.coinPrice }}
-          💰 }
+          <span class="coin"></span> }
         </p>
       </ion-label>
       <ion-button fill="clear" [routerLink]="['/admin/arts', a.publicId]">

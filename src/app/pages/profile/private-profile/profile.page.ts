@@ -83,6 +83,12 @@ export class ProfilePage {
   public unlockedCount = computed(() => this.achievements().filter((a) => a.unlocked).length);
   public progress = signal<PlayerProgress | null>(null);
   public termsPending = computed(() => this.profiles.current()?.termsAccepted === false);
+  public claiming = signal<string | null>(null);
+  public claimableCount = computed(() => this.achievements().filter((a) => this.isClaimable(a)).length);
+  // Les succès à récupérer remontent en tête (le tri est stable)
+  public sortedAchievements = computed(() =>
+    [...this.achievements()].sort((x, y) => Number(this.isClaimable(y)) - Number(this.isClaimable(x))),
+  );
 
   async ngOnInit() {
     try {
@@ -210,6 +216,38 @@ export class ProfilePage {
       ],
     });
     await alert.present();
+  }
+
+  isClaimable(a: Achievement) {
+    return a.unlocked && !a.claimed;
+  }
+
+  async claim(a: Achievement) {
+    if (!this.isClaimable(a) || this.claiming()) return;
+    this.claiming.set(a.code);
+    try {
+      const r = await firstValueFrom(this.player.claimAchievement(a.code));
+      // L'XP peut faire monter de niveau et débloquer d'autres succès : on recharge les deux
+      const [achievements, progress] = await Promise.all([
+        firstValueFrom(this.player.achievements()),
+        firstValueFrom(this.player.progress()),
+      ]);
+      this.achievements.set(achievements);
+      this.progress.set(progress);
+
+      const parts: string[] = [];
+      if (r.xpGained) parts.push(`+${r.xpGained} XP`);
+      if (r.goldGained) parts.push(`+${r.goldGained} 💰`);
+      const toast = await this.toasts.create({
+        message: `${this.t.translate('achievements.claimed')} ${parts.join(' · ')}`,
+        duration: 2500,
+      });
+      await toast.present();
+    } catch {
+      this.toast('achievements.claim-error');
+    } finally {
+      this.claiming.set(null);
+    }
   }
 
   private async submitPasswordChange(current: string, next: string) {

@@ -24,6 +24,7 @@ import { Friend, FriendsService } from './friends.service';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { RouterLink } from '@angular/router';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
+import { ReferralCardComponent } from '../../referral/referral-card/referral-card.component';
 
 @Component({
   selector: 'app-friends',
@@ -45,6 +46,7 @@ import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.com
     TranslocoPipe,
     RouterLink,
     LegalFooterComponent,
+    ReferralCardComponent,
   ],
 })
 export class FriendsPage {

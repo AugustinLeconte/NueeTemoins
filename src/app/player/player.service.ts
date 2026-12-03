@@ -1,6 +1,15 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
-import { Achievement, PackOffer, PackResult, PlayerCard, PlayerProgress, UpgradeResult, Wallet } from './player.model';
+import {
+  Achievement,
+  AchievementClaim,
+  PackOffer,
+  PackResult,
+  PlayerCard,
+  PlayerProgress,
+  UpgradeResult,
+  Wallet,
+} from './player.model';
 import { environment } from '../../environments/environment';
 import { AchievementToastService } from '../achievements/achievement-toast.service';
 import { tap } from 'rxjs';
@@ -56,5 +65,9 @@ export class PlayerService {
     return this.http
       .post<PackOffer[]>(`${this.base}/shop/packs/${level}/claim`, {})
       .pipe(tap(() => this.wallet().subscribe()));
+  }
+
+  public claimAchievement(code: string) {
+    return this.http.post<AchievementClaim>(`${this.base}/achievements/${code}/claim`, {});
   }
 }

@@ -1,0 +1,56 @@
+<!-- referral/referral-card.component.html -->
+<section class="referral panel">
+  <h3 class="section-title">{{ 'referral.title' | transloco }}</h3>
+  <p class="intro">{{ 'referral.intro' | transloco }}</p>
+
+  <ul class="milestones">
+    @for (m of data()?.milestones ?? []; track m.level) {
+      <li>
+        <span class="lvl">{{ 'referral.level' | transloco }} {{ m.level }}</span>
+        <span class="reward">+{{ m.packs }} {{ (m.packs > 1 ? 'referral.packs' : 'referral.pack') | transloco }}</span>
+      </li>
+    }
+  </ul>
+
+  @if (data(); as d) {
+    <div class="code-box">
+      <span class="code">{{ d.code }}</span>
+      <button type="button" class="copy" (click)="copy('code')" [attr.aria-label]="'referral.copy-code' | transloco">
+        <ion-icon [name]="copied() === 'code' ? 'checkmark' : 'copy-outline'"></ion-icon>
+      </button>
+    </div>
+    <div class="actions">
+      <ion-button fill="outline" size="small" (click)="copy('link')">
+        {{ (copied() === 'link' ? 'referral.copied' : 'referral.copy-link') | transloco }}
+      </ion-button>
+      <ion-button size="small" (click)="share()">
+        <ion-icon slot="start" name="share-social-outline"></ion-icon>{{ 'referral.share' | transloco }}
+      </ion-button>
+    </div>
+
+    @if (d.invited.length) {
+      <h4 class="sub">
+        {{ 'referral.invited' | transloco }} ({{ d.invited.length }}) · {{ d.totalPacks }}
+        {{ 'referral.packs' | transloco }}
+      </h4>
+      <ul class="invited">
+        @for (i of d.invited; track i.pseudo) {
+          <li>
+            <span class="name">{{ i.pseudo }}</span>
+            <span class="steps">
+              @for (m of d.milestones; track m.level) {
+                <span class="step" [class.done]="i.reached >= m.level">{{ m.level }}</span>
+              }
+            </span>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">{{ 'referral.none' | transloco }}</p>
+    }
+  } @else if (failed()) {
+    <p class="empty">{{ 'referral.error' | transloco }}</p>
+  } @else {
+    <div class="center"><ion-spinner name="dots"></ion-spinner></div>
+  }
+</section>

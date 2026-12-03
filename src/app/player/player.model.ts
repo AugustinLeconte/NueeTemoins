@@ -72,4 +72,14 @@ export interface Achievement {
   unlockedAt: string | null;
   progress: number;
   target: number;
+  xpReward: number;
+  goldReward: number;
+  claimed: boolean;
+}
+
+export interface AchievementClaim {
+  code: string;
+  xpGained: number;
+  goldGained: number;
+  newAchievements: string[];
 }

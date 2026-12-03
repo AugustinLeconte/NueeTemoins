@@ -1,5 +1,17 @@
 {
   "app-name": "Nuée de Témoins",
+  "nav": {
+    "home": "Home",
+    "more": "More"
+  },
+  "home": {
+    "title": "Cloud of Witnesses",
+    "login": "Log in",
+    "cta": {
+      "title": "Join the cloud",
+      "text": "Log in to collect saints, open packs, and follow the Advent calendar."
+    }
+  },
   "auth": {
     "email": "Email",
     "password": "Password",
@@ -24,9 +36,13 @@
       "title": "Complete your profile",
       "pseudo": "Username",
       "country": "Country",
+      "referral": "Referral code (optional)",
       "language": "Language",
       "submit": "Continue",
-      "terms": { "prefix": "I have read and accept the", "link": "terms of use" }
+      "terms": {
+        "prefix": "I have read and accept the",
+        "link": "terms of use"
+      }
     },
     "errors": {
       "generic": "An error occurred",
@@ -62,109 +78,6 @@
       "error": "Unable to change password. The link may have expired.",
       "invalidLink": "This link is invalid or has expired.",
       "requestNew": "Request a new link"
-    }
-  },
-  "achievements": {
-    "title": "Achievements",
-    "unlocked": "Achievement unlocked!",
-    "items": {
-      "LEVEL_10": { "name": "Apprentice", "desc": "Reach level 10" },
-      "LEVEL_25": { "name": "Experienced", "desc": "Reach level 25" },
-      "LEVEL_50": { "name": "Master", "desc": "Reach level 50" },
-      "CARDS_10": { "name": "Collector", "desc": "Own 10 saints" },
-      "ARTS_5_ON_ONE_CARD": { "name": "Admirer", "desc": "Own 5 artworks of the same saint" },
-      "COINS_100": { "name": "Nest egg", "desc": "Own 100 coins" },
-      "SHOP_FIRST_PURCHASE": { "name": "First purchase", "desc": "Buy an artwork in the shop" },
-      "SHOP_20_PURCHASES": { "name": "Loyal customer", "desc": "Buy 20 artworks in the shop" },
-      "LEVEL_2": { "name": "First steps", "desc": "Reach level 2" },
-      "MINIGAME_FIRST_WIN": { "name": "First victory", "desc": "Win your first minigame" },
-      "MINIGAME_10_WINS": { "name": "Dedicated player", "desc": "Win 10 minigames" },
-      "MINIGAME_50_WINS": { "name": "Minigame champion", "desc": "Win 50 minigames" },
-      "MINIGAME_PERFECT": {
-        "name": "Stroke of genius",
-        "desc": "Complete a minigame perfectly (e.g. word found on the first try)"
-      },
-      "MINIGAME_STREAK_3": { "name": "Regular", "desc": "Play minigames 3 days in a row" },
-      "MINIGAME_STREAK_7": { "name": "Never misses a day", "desc": "Play minigames 7 days in a row" },
-      "MINIGAME_STREAK_30": { "name": "Unwavering", "desc": "Play minigames 30 days in a row" },
-      "MINIGAME_3_GAMES": { "name": "Jack of all trades", "desc": "Win 3 different minigames" }
-    }
-  },
-  "filters": {
-    "search": "Search for a saint (name, description…)",
-    "families": "Families",
-    "month": "Feast month",
-    "day": "Day",
-    "all": "All",
-    "owned": "Owned",
-    "missing": "Missing",
-    "today": "Celebrated today",
-    "reset": "Reset",
-    "title": "Filters",
-    "show": "Show {{count}} saints"
-  },
-  "card-list": {
-    "collection": "Collection",
-    "no-cards": "No cards yet.",
-    "loadError": "Unable to load cards.",
-    "no-results": "No saint matches these filters."
-  },
-  "saints": "saints",
-  "packs": {
-    "open": "Open a pack",
-    "dailyTitle": "Daily Opening",
-    "yourPacks": "Your Packs",
-    "stored": "Packs to open: {{count}}",
-    "description": {
-      "daily": "Open a free pack every day to discover new saint artworks and earn coins. Duplicates give you fragments to upgrade your cards.",
-      "level": "This pack was unlocked by gaining a level. Open it to discover new cards and earn coins."
-    },
-    "nextPack": "Next pack in",
-    "title": {
-      "default": "Packs",
-      "level": "Level {{ level }} pack"
-    },
-    "subtitle": {
-      "daily": "Daily pack",
-      "level": "Level {{ level }} reward"
-    },
-    "coins": "Coins:",
-    "pity": "Guarantee: a rare or better artwork after {{ pity }} packs without one ({{ current }}/{{ pity }})",
-    "actions": {
-      "openStored": "Open a stored pack",
-      "continue": "Continue",
-      "openPack": "Open the pack",
-      "openDaily": "Open my daily pack",
-      "dailyOpened": "Daily pack already opened",
-      "revealCard": "Reveal the card",
-      "revealAll": "Reveal all",
-      "backToShop": "Back to the shop",
-      "openStock": "Open a pack",
-      "unclaimedPacks": "{{ count }} pack(s) to claim in the shop"
-    },
-    "reveal": {
-      "hint": "Tap the cards to reveal them",
-      "coinsUnit": "coins",
-      "newSaint": "New saint!",
-      "newArt": "New artwork",
-      "duplicate": "Duplicate · +{{ count }} fragments",
-      "fragmentsProgress": "{{ current }} / {{ next }} fragments of {{ title }}",
-      "maxLevel": "Max level",
-      "upgradeAvailable": "⬆ Level up available"
-    },
-    "summary": {
-      "coinsGained": "+{{ count }} 💰 coins earned",
-      "xpGained": "+{{ count }} XP",
-      "levelReached": "Level {{ level }} reached!",
-      "newPackInShop": "A new pack is waiting for you in the shop."
-    },
-    "errors": {
-      "notUnlocked": "This pack isn't unlocked yet.",
-      "levelAlreadyOpened": "This level pack has already been opened.",
-      "dailyAlreadyOpened": "You have already opened your daily pack. Come back tomorrow!",
-      "noArtwork": "No artwork is available at the moment.",
-      "openFailed": "Unable to open the pack.",
-      "noStock": "No packs in stock."
     }
   },
   "profile": {
@@ -207,6 +120,84 @@
     },
     "logout": "Log out"
   },
+  "saints": "saints",
+  "saint": {
+    "title": "Saint of the day",
+    "unavailable": "Saint of the day unavailable",
+    "learnMore": "Learn more"
+  },
+  "filters": {
+    "title": "Filters",
+    "search": "Search for a saint (name, description…)",
+    "families": "Families",
+    "month": "Feast month",
+    "day": "Day",
+    "all": "All",
+    "owned": "Owned",
+    "missing": "Missing",
+    "today": "Celebrated today",
+    "reset": "Reset",
+    "show": "Show {{count}} saints"
+  },
+  "card-list": {
+    "collection": "Collection",
+    "no-cards": "No cards yet.",
+    "loadError": "Unable to load cards.",
+    "no-results": "No saint matches these filters."
+  },
+  "packs": {
+    "open": "Open a pack",
+    "dailyTitle": "Daily Opening",
+    "yourPacks": "Your Packs",
+    "description": {
+      "daily": "Open a free pack every day to discover new saint artworks and earn coins. Duplicates give you fragments to upgrade your cards."
+    },
+    "nextPack": "Next pack in",
+    "title": {
+      "default": "Packs"
+    },
+    "subtitle": {
+      "daily": "Daily pack",
+      "level": "Level {{ level }} reward"
+    },
+    "coins": "Coins:",
+    "pity": "Guarantee: a rare or better artwork after {{ pity }} packs without one ({{ current }}/{{ pity }})",
+    "actions": {
+      "continue": "Continue",
+      "openPack": "Open the pack",
+      "openStock": "Open a pack",
+      "openDaily": "Open my daily pack",
+      "dailyOpened": "Daily pack already opened",
+      "revealCard": "Reveal the card",
+      "revealAll": "Reveal all",
+      "backToShop": "Back to the shop",
+      "unclaimedPacks": "{{ count }} pack(s) to claim in the shop"
+    },
+    "reveal": {
+      "hint": "Tap the cards to reveal them",
+      "coinsUnit": "coins",
+      "newSaint": "New saint!",
+      "newArt": "New artwork",
+      "duplicate": "Duplicate · +{{ count }} fragments",
+      "fragmentsProgress": "{{ current }} / {{ next }} fragments of {{ title }}",
+      "maxLevel": "Max level",
+      "upgradeAvailable": "⬆ Level up available"
+    },
+    "summary": {
+      "coinsGained": "+{{ count }} 💰 coins earned",
+      "xpGained": "+{{ count }} XP",
+      "levelReached": "Level {{ level }} reached!",
+      "newPackInShop": "A new pack is waiting for you in the shop."
+    },
+    "errors": {
+      "noStock": "No packs in stock.",
+      "notUnlocked": "This pack isn't unlocked yet.",
+      "levelAlreadyOpened": "This level pack has already been opened.",
+      "dailyAlreadyOpened": "You have already opened your daily pack. Come back tomorrow!",
+      "noArtwork": "No artwork is available at the moment.",
+      "openFailed": "Unable to open the pack."
+    }
+  },
   "shop": {
     "title": "Shop",
     "free": {
@@ -229,7 +220,6 @@
       "open": "Open",
       "unlockAt": "Unlocks at level {{level}}",
       "noMore": "No upcoming packs.",
-      "openedCount": "{{count}} pack(s) already opened ✓",
       "claim": "Claim",
       "claimed": "{{label}} (lv. {{level}}): already claimed",
       "claimedHint": "To open in the Packs tab",
@@ -277,6 +267,124 @@
       "not-found": "No player with this username.",
       "already": "You are already friends or a request is already pending.",
       "generic": "An error occurred, try again."
+    }
+  },
+  "referral": {
+    "title": "Invite friends",
+    "intro": "Share your code or link. When a friend you invited reaches certain milestones, you earn packs!",
+    "level": "Level",
+    "pack": "pack",
+    "packs": "packs",
+    "copy-code": "Copy code",
+    "copy-link": "Copy link",
+    "copied": "Copied!",
+    "share": "Share",
+    "share-text": "Join me on Nuée de Témoins and collect the saints!",
+    "invited": "Invited friends",
+    "none": "No invited friends yet.",
+    "error": "Unable to load referrals."
+  },
+  "achievements": {
+    "title": "Achievements",
+    "unlocked": "Achievement unlocked!",
+    "xpReward": "+{xp} XP",
+    "claim": "Claim",
+    "toClaim": "to claim",
+    "claimed": "Reward claimed:",
+    "claim-error": "Unable to claim the reward.",
+    "items": {
+      "INVITE_1_FRIEND": {
+        "name": "First Companion",
+        "desc": "Invite 1 friend to Nuée de Témoins."
+      },
+      "INVITE_5_FRIENDS": {
+        "name": "Small Gathering",
+        "desc": "Invite 5 friends to Nuée de Témoins."
+      },
+      "INVITE_10_FRIENDS": {
+        "name": "Community Guide",
+        "desc": "Invite 10 friends to Nuée de Témoins."
+      },
+      "REFERRAL_REACHED_LEVEL_5": {
+        "name": "First Shared Steps",
+        "desc": "A friend you invited reached level 5."
+      },
+      "REFERRAL_REACHED_LEVEL_10": {
+        "name": "Rising Momentum",
+        "desc": "A friend you invited reached level 10."
+      },
+      "REFERRAL_REACHED_LEVEL_50": {
+        "name": "Shining Trail",
+        "desc": "A friend you invited reached level 50."
+      },
+      "LEVEL_10": {
+        "name": "Apprentice",
+        "desc": "Reach level 10"
+      },
+      "LEVEL_25": {
+        "name": "Experienced",
+        "desc": "Reach level 25"
+      },
+      "LEVEL_50": {
+        "name": "Master",
+        "desc": "Reach level 50"
+      },
+      "CARDS_10": {
+        "name": "Collector",
+        "desc": "Own 10 saints"
+      },
+      "ARTS_5_ON_ONE_CARD": {
+        "name": "Admirer",
+        "desc": "Own 5 artworks of the same saint"
+      },
+      "COINS_100": {
+        "name": "Nest egg",
+        "desc": "Own 100 coins"
+      },
+      "SHOP_FIRST_PURCHASE": {
+        "name": "First purchase",
+        "desc": "Buy an artwork in the shop"
+      },
+      "SHOP_20_PURCHASES": {
+        "name": "Loyal customer",
+        "desc": "Buy 20 artworks in the shop"
+      },
+      "LEVEL_2": {
+        "name": "First steps",
+        "desc": "Reach level 2"
+      },
+      "MINIGAME_FIRST_WIN": {
+        "name": "First victory",
+        "desc": "Win your first minigame"
+      },
+      "MINIGAME_10_WINS": {
+        "name": "Dedicated player",
+        "desc": "Win 10 minigames"
+      },
+      "MINIGAME_50_WINS": {
+        "name": "Minigame champion",
+        "desc": "Win 50 minigames"
+      },
+      "MINIGAME_PERFECT": {
+        "name": "Stroke of genius",
+        "desc": "Complete a minigame perfectly (e.g. word found on the first try)"
+      },
+      "MINIGAME_STREAK_3": {
+        "name": "Regular",
+        "desc": "Play minigames 3 days in a row"
+      },
+      "MINIGAME_STREAK_7": {
+        "name": "Never misses a day",
+        "desc": "Play minigames 7 days in a row"
+      },
+      "MINIGAME_STREAK_30": {
+        "name": "Unwavering",
+        "desc": "Play minigames 30 days in a row"
+      },
+      "MINIGAME_3_GAMES": {
+        "name": "Jack of all trades",
+        "desc": "Win 3 different minigames"
+      }
     }
   },
   "minigames": {
@@ -328,14 +436,18 @@
       "movesShort": "moves"
     }
   },
-  "nav": {
-    "home": "Home",
-    "more": "More"
+  "frescos": {
+    "title": "My frescos",
+    "empty": "You don't have any fresco pieces yet. Complete event challenges to earn some!",
+    "progress": "{{count}} / 6 pieces"
   },
-  "saint": {
-    "title": "Saint of the day",
-    "unavailable": "Saint of the day unavailable",
-    "learnMore": "Learn more"
+  "events": {
+    "comingSoon": "Coming soon: {{title}} starting {{date}}",
+    "ended": "Ended",
+    "markDone": "Mark as done",
+    "fresco": "Fresco",
+    "dayAvailable": "Day {{day}} available",
+    "open": "Open"
   },
   "tutorial": {
     "speaker": "Saint Peter",
@@ -356,18 +468,22 @@
   },
   "settings": {
     "title": "Settings",
-    "theme": { "label": "Theme", "system": "Automatic", "light": "Light", "dark": "Dark" },
-    "language": { "label": "Used language" }
+    "theme": {
+      "label": "Theme",
+      "system": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "language": {
+      "label": "Used language"
+    }
   },
-  "footer": {
-    "legalNotice": "Legal notice",
-    "terms": "Terms",
-    "privacy": "Privacy",
-    "credits": "Credits",
-    "contact": "Contact & bugs",
-    "copyright": "© 2026 Nuée de Témoins"
+  "common": {
+    "nextPackResetAt": "New pack at {{time}} (local time)",
+    "nextResetAt": "New opportunity at {{time}} (local time)"
   },
   "legal": {
+    "updated": "Last updated: December 3, 2026",
     "legalNotice": {
       "title": "Legal notice",
       "sections": [
@@ -381,12 +497,22 @@
         {
           "title": "Contact",
           "text": ["For any question, write to us or use the Contact page."],
-          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
         },
         {
           "title": "Hosting",
           "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, USA."],
-          "links": [{ "label": "netlify.com", "url": "https://www.netlify.com" }]
+          "links": [
+            {
+              "label": "netlify.com",
+              "url": "https://www.netlify.com"
+            }
+          ]
         },
         {
           "title": "AI-generated content",
@@ -408,44 +534,6 @@
         }
       ]
     },
-    "contact": {
-      "title": "Contact",
-      "sections": [
-        {
-          "title": "Write to us",
-          "text": ["A question, or a request about your data or rights? Write to us:"],
-          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
-        },
-        {
-          "title": "Report a bug or suggest an idea",
-          "text": ["Found a bug or have an idea to improve the app? Fill in this form, we read every message."],
-          "links": [{ "label": "Open the form", "url": "https://forms.gle/keDzgz1M6Z1deFfM7" }]
-        }
-      ]
-    },
-    "credits": {
-      "title": "Credits",
-      "sections": [
-        {
-          "title": "Icons",
-          "text": [
-            "The app's icons come from Google Material Icons (Apache 2.0 license) and Ionicons, by the Ionic team (MIT license)."
-          ],
-          "links": [
-            { "label": "Google Material Icons", "url": "https://fonts.google.com/icons" },
-            { "label": "Ionicons", "url": "https://ionic.io/ionicons" }
-          ]
-        },
-        {
-          "title": "AI-generated content",
-          "text": [
-            "In the interest of transparency: the texts of the Service (notably descriptions of saints, feasts and frescoes) are generated by artificial intelligence.",
-            "They may contain errors or approximations and are not a substitute for official or reference sources. Please report any inaccuracy through the Contact page."
-          ]
-        }
-      ]
-    },
-    "updated": "Last updated: December 3, 2026",
     "terms": {
       "title": "Terms of use",
       "accept": "I have read and accept the terms of use",
@@ -598,31 +686,67 @@
           "text": ["You can delete your account and all your data from the profile page at any time."]
         }
       ]
+    },
+    "credits": {
+      "title": "Credits",
+      "sections": [
+        {
+          "title": "Icons",
+          "text": [
+            "The app's icons come from Google Material Icons (Apache 2.0 license) and Ionicons, by the Ionic team (MIT license)."
+          ],
+          "links": [
+            {
+              "label": "Google Material Icons",
+              "url": "https://fonts.google.com/icons"
+            },
+            {
+              "label": "Ionicons",
+              "url": "https://ionic.io/ionicons"
+            }
+          ]
+        },
+        {
+          "title": "AI-generated content",
+          "text": [
+            "In the interest of transparency: the texts of the Service (notably descriptions of saints, feasts and frescoes) are generated by artificial intelligence.",
+            "They may contain errors or approximations and are not a substitute for official or reference sources. Please report any inaccuracy through the Contact page."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "sections": [
+        {
+          "title": "Write to us",
+          "text": ["A question, or a request about your data or rights? Write to us:"],
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": "Report a bug or suggest an idea",
+          "text": ["Found a bug or have an idea to improve the app? Fill in this form, we read every message."],
+          "links": [
+            {
+              "label": "Open the form",
+              "url": "https://forms.gle/keDzgz1M6Z1deFfM7"
+            }
+          ]
+        }
+      ]
     }
   },
-  "common": {
-    "nextPackResetAt": "New pack at {{time}} (local time)",
-    "nextResetAt": "New opportunity at {{time}} (local time)"
-  },
-  "frescos": {
-    "title": "My frescos",
-    "empty": "You don't have any fresco pieces yet. Complete event challenges to earn some!",
-    "progress": "{{count}} / 6 pieces"
-  },
-  "events": {
-    "comingSoon": "Coming soon: {{title}} starting {{date}}",
-    "ended": "Ended",
-    "markDone": "Mark as done",
-    "fresco": "Fresco",
-    "dayAvailable": "Day {{day}} available",
-    "open": "Open"
-  },
-  "home": {
-    "title": "Cloud of Witnesses",
-    "login": "Log in",
-    "cta": {
-      "title": "Join the cloud",
-      "text": "Log in to collect saints, open packs, and follow the Advent calendar."
-    }
+  "footer": {
+    "legalNotice": "Legal notice",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "credits": "Credits",
+    "contact": "Contact & bugs",
+    "copyright": "© 2026 Nuée de Témoins"
   }
 }

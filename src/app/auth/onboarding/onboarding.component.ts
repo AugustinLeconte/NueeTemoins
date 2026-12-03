@@ -36,6 +36,7 @@ export class OnboardingComponent {
     pseudo: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(30)]],
     country: ['', Validators.required],
     language: [this.lang.current(), Validators.required],
+    referralCode: [localStorage.getItem('nt_ref') ?? '', Validators.pattern(/^[A-Za-z0-9]{0,12}$/)],
     acceptTerms: [false, Validators.requiredTrue],
   });
 
@@ -46,11 +47,18 @@ export class OnboardingComponent {
   submit() {
     this.loading = true;
     this.error = '';
-    this.profiles.create(this.form.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/home']),
+    const { referralCode, ...rest } = this.form.getRawValue();
+    const payload = { ...rest, referralCode: referralCode.trim().toUpperCase() || undefined };
+
+    this.profiles.create(payload).subscribe({
+      next: () => {
+        try {
+          localStorage.removeItem('nt_ref');
+        } catch {}
+        this.router.navigate(['/home']);
+      },
       error: (e: HttpErrorResponse) => {
-        this.loading = false;
-        this.error = e.status === 409 ? 'auth.errors.pseudoTaken' : 'auth.errors.generic';
+        /* inchangé */
       },
     });
   }

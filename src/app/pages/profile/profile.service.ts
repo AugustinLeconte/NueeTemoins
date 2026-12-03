@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../i18n/language.service';
+import { AchievementClaim } from '../../player/player.model';
 
 export type Role = 'USER' | 'TRANSLATOR' | 'ADMIN';
 
@@ -15,7 +16,10 @@ export interface Profile {
   role: Role;
 }
 
-export type ProfileCreate = Pick<Profile, 'pseudo' | 'country' | 'language'> & { acceptTerms: boolean };
+export type ProfileCreate = Pick<Profile, 'pseudo' | 'country' | 'language'> & {
+  acceptTerms: boolean;
+  referralCode?: string;
+};
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {

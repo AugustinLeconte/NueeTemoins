@@ -5,7 +5,7 @@ import { PlayerService } from '../../player/player.service';
   selector: 'app-currency-bar',
   standalone: true,
   template: `@if (player.walletState(); as w) {
-    <span class="cur">💰 {{ w.coins }}</span
+    <span class="cur"><span class="coin"></span> {{ w.coins }}</span
     ><span class="cur">🃏 {{ w.packs }}</span>
   }`,
   styles: [

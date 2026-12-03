@@ -1,5 +1,17 @@
 {
   "app-name": "Nuée de Témoins",
+  "nav": {
+    "home": "Accueil",
+    "more": "Plus"
+  },
+  "home": {
+    "title": "Nuée de Témoins",
+    "login": "Se connecter",
+    "cta": {
+      "title": "Rejoins la nuée",
+      "text": "Connecte-toi pour collectionner les saints, ouvrir des packs et suivre le calendrier de l'Avent."
+    }
+  },
   "auth": {
     "email": "Email",
     "password": "Mot de passe",
@@ -26,7 +38,11 @@
       "country": "Pays",
       "language": "Langue",
       "submit": "Continuer",
-      "terms": { "prefix": "J’ai lu et j’accepte les", "link": "conditions d’utilisation" }
+      "referral": "Code de parrainage (optionnel)",
+      "terms": {
+        "prefix": "J’ai lu et j’accepte les",
+        "link": "conditions d’utilisation"
+      }
     },
     "errors": {
       "generic": "Une erreur est survenue",
@@ -64,81 +80,54 @@
       "requestNew": "Demander un nouveau lien"
     }
   },
-  "achievements": {
-    "title": "Succès",
-    "unlocked": "Succès débloqué !",
-    "items": {
-      "LEVEL_10": {
-        "name": "Apprenti",
-        "desc": "Atteins le niveau 10"
-      },
-      "LEVEL_25": {
-        "name": "Confirmé",
-        "desc": "Atteins le niveau 25"
-      },
-      "LEVEL_50": {
-        "name": "Maître",
-        "desc": "Atteins le niveau 50"
-      },
-      "CARDS_10": {
-        "name": "Collectionneur",
-        "desc": "Possède 10 saints"
-      },
-      "ARTS_5_ON_ONE_CARD": {
-        "name": "Admirateur",
-        "desc": "Possède 5 illustrations d'un même saint"
-      },
-      "COINS_100": {
-        "name": "Pécule",
-        "desc": "Possède 100 pièces"
-      },
-      "SHOP_FIRST_PURCHASE": {
-        "name": "Premier achat",
-        "desc": "Achète une illustration dans la boutique"
-      },
-      "SHOP_20_PURCHASES": {
-        "name": "Client fidèle",
-        "desc": "Achète 20 illustrations dans la boutique"
-      },
-      "LEVEL_2": {
-        "name": "Premiers pas",
-        "desc": "Atteins le niveau 2"
-      },
-      "MINIGAME_FIRST_WIN": {
-        "name": "Première victoire",
-        "desc": "Gagne ta première partie de mini-jeu"
-      },
-      "MINIGAME_10_WINS": {
-        "name": "Joueur assidu",
-        "desc": "Gagne 10 parties de mini-jeux"
-      },
-      "MINIGAME_50_WINS": {
-        "name": "Champion des mini-jeux",
-        "desc": "Gagne 50 parties de mini-jeux"
-      },
-      "MINIGAME_PERFECT": {
-        "name": "Coup de génie",
-        "desc": "Réussis un mini-jeu à la perfection (ex. mot trouvé du premier coup)"
-      },
-      "MINIGAME_STREAK_3": {
-        "name": "Régulier",
-        "desc": "Joue aux mini-jeux 3 jours de suite"
-      },
-      "MINIGAME_STREAK_7": {
-        "name": "Fidèle au rendez-vous",
-        "desc": "Joue aux mini-jeux 7 jours de suite"
-      },
-      "MINIGAME_STREAK_30": {
-        "name": "Inconditionnel",
-        "desc": "Joue aux mini-jeux 30 jours de suite"
-      },
-      "MINIGAME_3_GAMES": {
-        "name": "Touche-à-tout",
-        "desc": "Gagne à 3 mini-jeux différents"
-      }
-    }
+  "profile": {
+    "title": "Mon profil",
+    "termsPending": "Merci de valider les conditions d’utilisation",
+    "loading-error": "Impossible de charger votre profil.",
+    "patron": {
+      "title": "Saint patron",
+      "placeholder": "Nom du saint…",
+      "save": "Valider",
+      "remove": "Supprimer",
+      "none": "Aucun"
+    },
+    "password": {
+      "button": "Changer le mot de passe",
+      "title": "Changer le mot de passe",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe (8 caractères min.)",
+      "confirm": "Valider",
+      "invalid": "Renseigne les deux champs (8 caractères minimum).",
+      "success": "Mot de passe modifié.",
+      "error": "Impossible de modifier le mot de passe. Vérifie le mot de passe actuel."
+    },
+    "delete": {
+      "button": "Supprimer mon compte",
+      "title": "Supprimer votre compte ?",
+      "message": "Toutes vos données (profil, progression, succès, amis) seront définitivement supprimées. Cette action est irréversible.",
+      "cancel": "Annuler",
+      "confirm": "Supprimer définitivement",
+      "error": "La suppression a échoué. Réessayez ou contactez-nous."
+    },
+    "public": {
+      "level": "Niveau",
+      "not-found": "Aucun joueur avec ce pseudo."
+    },
+    "level": {
+      "shortCode": "Niv.",
+      "experience": "XP",
+      "max": "Niveau maximum"
+    },
+    "logout": "Se déconnecter"
+  },
+  "saints": "saints",
+  "saint": {
+    "title": "Saint du jour",
+    "unavailable": "Saint du jour indisponible",
+    "learnMore": "En savoir plus"
   },
   "filters": {
+    "title": "Filtres",
     "search": "Rechercher un saint (nom, description…)",
     "families": "Familles",
     "month": "Mois de fête",
@@ -148,7 +137,6 @@
     "missing": "Manquants",
     "today": "Fêtés aujourd'hui",
     "reset": "Réinitialiser",
-    "title": "Filtres",
     "show": "Voir {{count}} saints"
   },
   "card-list": {
@@ -157,7 +145,6 @@
     "loadError": "Impossible de charger les cartes.",
     "no-results": "Aucun saint ne correspond à ces filtres."
   },
-  "saints": "saints",
   "packs": {
     "open": "Ouvrir un pack",
     "dailyTitle": "Ouverture quotidienne",
@@ -210,46 +197,6 @@
       "noArtwork": "Aucune illustration n'est disponible pour le moment.",
       "openFailed": "Impossible d'ouvrir le pack."
     }
-  },
-  "profile": {
-    "title": "Mon profil",
-    "termsPending": "Merci de valider les conditions d’utilisation",
-    "loading-error": "Impossible de charger votre profil.",
-    "patron": {
-      "title": "Saint patron",
-      "placeholder": "Nom du saint…",
-      "save": "Valider",
-      "remove": "Supprimer",
-      "none": "Aucun"
-    },
-    "password": {
-      "button": "Changer le mot de passe",
-      "title": "Changer le mot de passe",
-      "current": "Mot de passe actuel",
-      "new": "Nouveau mot de passe (8 caractères min.)",
-      "confirm": "Valider",
-      "invalid": "Renseigne les deux champs (8 caractères minimum).",
-      "success": "Mot de passe modifié.",
-      "error": "Impossible de modifier le mot de passe. Vérifie le mot de passe actuel."
-    },
-    "delete": {
-      "button": "Supprimer mon compte",
-      "title": "Supprimer votre compte ?",
-      "message": "Toutes vos données (profil, progression, succès, amis) seront définitivement supprimées. Cette action est irréversible.",
-      "cancel": "Annuler",
-      "confirm": "Supprimer définitivement",
-      "error": "La suppression a échoué. Réessayez ou contactez-nous."
-    },
-    "public": {
-      "level": "Niveau",
-      "not-found": "Aucun joueur avec ce pseudo."
-    },
-    "level": {
-      "shortCode": "Niv.",
-      "experience": "XP",
-      "max": "Niveau maximum"
-    },
-    "logout": "Se déconnecter"
   },
   "shop": {
     "title": "Boutique",
@@ -322,6 +269,124 @@
       "generic": "Une erreur est survenue, réessaie."
     }
   },
+  "referral": {
+    "title": "Inviter des amis",
+    "intro": "Partage ton code ou ton lien. Quand un ami que tu as invité atteint certains niveaux, tu gagnes des packs !",
+    "level": "Niveau",
+    "pack": "pack",
+    "packs": "packs",
+    "copy-code": "Copier le code",
+    "copy-link": "Copier le lien",
+    "copied": "Copié !",
+    "share": "Partager",
+    "share-text": "Rejoins-moi sur Nuée de Témoins et collectionne les saints !",
+    "invited": "Amis invités",
+    "none": "Aucun ami invité pour l'instant.",
+    "error": "Impossible de charger le parrainage."
+  },
+  "achievements": {
+    "title": "Succès",
+    "unlocked": "Succès débloqué !",
+    "xpReward": "+{xp} XP",
+    "claim": "Récupérer",
+    "toClaim": "à récupérer",
+    "claimed": "Récompense récupérée :",
+    "claim-error": "Impossible de récupérer la récompense.",
+    "items": {
+      "INVITE_1_FRIEND": {
+        "name": "Premier compagnon de route",
+        "desc": "Invite 1 ami sur Nuée de Témoins."
+      },
+      "INVITE_5_FRIENDS": {
+        "name": "Petite assemblée",
+        "desc": "Invite 5 amis sur Nuée de Témoins."
+      },
+      "INVITE_10_FRIENDS": {
+        "name": "Guide de la communauté",
+        "desc": "Invite 10 amis sur Nuée de Témoins."
+      },
+      "REFERRAL_REACHED_LEVEL_5": {
+        "name": "Premiers pas partagés",
+        "desc": "Un ami que tu as invité a atteint le niveau 5."
+      },
+      "REFERRAL_REACHED_LEVEL_10": {
+        "name": "Élan partagé",
+        "desc": "Un ami que tu as invité a atteint le niveau 10."
+      },
+      "REFERRAL_REACHED_LEVEL_50": {
+        "name": "Sillage lumineux",
+        "desc": "Un ami que tu as invité a atteint le niveau 50."
+      },
+      "LEVEL_10": {
+        "name": "Apprenti",
+        "desc": "Atteins le niveau 10"
+      },
+      "LEVEL_25": {
+        "name": "Confirmé",
+        "desc": "Atteins le niveau 25"
+      },
+      "LEVEL_50": {
+        "name": "Maître",
+        "desc": "Atteins le niveau 50"
+      },
+      "CARDS_10": {
+        "name": "Collectionneur",
+        "desc": "Possède 10 saints"
+      },
+      "ARTS_5_ON_ONE_CARD": {
+        "name": "Admirateur",
+        "desc": "Possède 5 illustrations d'un même saint"
+      },
+      "COINS_100": {
+        "name": "Pécule",
+        "desc": "Possède 100 pièces"
+      },
+      "SHOP_FIRST_PURCHASE": {
+        "name": "Premier achat",
+        "desc": "Achète une illustration dans la boutique"
+      },
+      "SHOP_20_PURCHASES": {
+        "name": "Client fidèle",
+        "desc": "Achète 20 illustrations dans la boutique"
+      },
+      "LEVEL_2": {
+        "name": "Premiers pas",
+        "desc": "Atteins le niveau 2"
+      },
+      "MINIGAME_FIRST_WIN": {
+        "name": "Première victoire",
+        "desc": "Gagne ta première partie de mini-jeu"
+      },
+      "MINIGAME_10_WINS": {
+        "name": "Joueur assidu",
+        "desc": "Gagne 10 parties de mini-jeux"
+      },
+      "MINIGAME_50_WINS": {
+        "name": "Champion des mini-jeux",
+        "desc": "Gagne 50 parties de mini-jeux"
+      },
+      "MINIGAME_PERFECT": {
+        "name": "Coup de génie",
+        "desc": "Réussis un mini-jeu à la perfection (ex. mot trouvé du premier coup)"
+      },
+      "MINIGAME_STREAK_3": {
+        "name": "Régulier",
+        "desc": "Joue aux mini-jeux 3 jours de suite"
+      },
+      "MINIGAME_STREAK_7": {
+        "name": "Fidèle au rendez-vous",
+        "desc": "Joue aux mini-jeux 7 jours de suite"
+      },
+      "MINIGAME_STREAK_30": {
+        "name": "Inconditionnel",
+        "desc": "Joue aux mini-jeux 30 jours de suite"
+      },
+      "MINIGAME_3_GAMES": {
+        "name": "Touche-à-tout",
+        "desc": "Gagne à 3 mini-jeux différents"
+      }
+    }
+  },
   "minigames": {
     "leaderboard": "Classement du jour",
     "xpGained": "+{{ xp }} XP",
@@ -371,14 +436,18 @@
       "movesShort": "coups"
     }
   },
-  "nav": {
-    "home": "Accueil",
-    "more": "Plus"
+  "frescos": {
+    "title": "Mes fresques",
+    "empty": "Tu n'as pas encore de pièce de fresque. Valide des défis d'évènement pour en gagner !",
+    "progress": "{{count}} / 6 pièces"
   },
-  "saint": {
-    "title": "Saint du jour",
-    "unavailable": "Saint du jour indisponible",
-    "learnMore": "En savoir plus"
+  "events": {
+    "comingSoon": "Prochainement : {{title}} dès le {{date}}",
+    "ended": "Terminé",
+    "markDone": "Marquer comme terminé",
+    "fresco": "Fresque",
+    "dayAvailable": "Jour {{day}} disponible",
+    "open": "Ouvrir"
   },
   "tutorial": {
     "speaker": "Saint Pierre",
@@ -399,19 +468,72 @@
   },
   "settings": {
     "title": "Paramètres",
-    "theme": { "label": "Thème", "system": "Automatique", "light": "Clair", "dark": "Sombre" },
-    "language": { "label": "Langue utilisée" }
+    "theme": {
+      "label": "Thème",
+      "system": "Automatique",
+      "light": "Clair",
+      "dark": "Sombre"
+    },
+    "language": {
+      "label": "Langue utilisée"
+    }
   },
-  "footer": {
-    "legalNotice": "Mentions légales",
-    "terms": "Conditions",
-    "privacy": "Confidentialité",
-    "credits": "Crédits",
-    "contact": "Contact & bugs",
-    "copyright": "© 2026 Nuée de Témoins"
+  "common": {
+    "nextPackResetAt": "Nouveau pack à {{time}} (heure locale)",
+    "nextResetAt": "Nouvelle opportunité à {{time}} (heure locale)"
   },
   "legal": {
     "updated": "Dernière mise à jour : 3 décembre 2026",
+    "legalNotice": {
+      "title": "Mentions légales",
+      "sections": [
+        {
+          "title": "Éditeur du site",
+          "text": [
+            "Nuée de Témoins est édité à titre non professionnel par LECONTE Augustin, 26260 BREN.",
+            "Directeur de la publication : LECONTE Augustin."
+          ]
+        },
+        {
+          "title": "Contact",
+          "text": ["Pour toute question, vous pouvez nous écrire ou utiliser la page Contact."],
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": "Hébergement",
+          "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis."],
+          "links": [
+            {
+              "label": "netlify.com",
+              "url": "https://www.netlify.com"
+            }
+          ]
+        },
+        {
+          "title": "Contenu généré par intelligence artificielle",
+          "text": [
+            "Une partie des textes et contenus du Service est générée par intelligence artificielle. Ils sont fournis à titre informatif, sans valeur officielle, et peuvent contenir des inexactitudes."
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "text": [
+            "Le Service, son code et ses éléments graphiques sont protégés. Toute reproduction non autorisée est interdite. Les ressources tierces sont citées dans la page Crédits."
+          ]
+        },
+        {
+          "title": "Données personnelles et publicité",
+          "text": [
+            "Le traitement de vos données est détaillé dans la Politique de confidentialité. Le Service est financé par de la publicité (Google Adsense)."
+          ]
+        }
+      ]
+    },
     "terms": {
       "title": "Conditions d’utilisation",
       "accept": "J’ai lu et j’accepte les conditions d’utilisation",
@@ -567,63 +689,6 @@
         }
       ]
     },
-    "legalNotice": {
-      "title": "Mentions légales",
-      "sections": [
-        {
-          "title": "Éditeur du site",
-          "text": [
-            "Nuée de Témoins est édité à titre non professionnel par LECONTE Augustin, 26260 BREN.",
-            "Directeur de la publication : LECONTE Augustin."
-          ]
-        },
-        {
-          "title": "Contact",
-          "text": ["Pour toute question, vous pouvez nous écrire ou utiliser la page Contact."],
-          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
-        },
-        {
-          "title": "Hébergement",
-          "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis."],
-          "links": [{ "label": "netlify.com", "url": "https://www.netlify.com" }]
-        },
-        {
-          "title": "Contenu généré par intelligence artificielle",
-          "text": [
-            "Une partie des textes et contenus du Service est générée par intelligence artificielle. Ils sont fournis à titre informatif, sans valeur officielle, et peuvent contenir des inexactitudes."
-          ]
-        },
-        {
-          "title": "Propriété intellectuelle",
-          "text": [
-            "Le Service, son code et ses éléments graphiques sont protégés. Toute reproduction non autorisée est interdite. Les ressources tierces sont citées dans la page Crédits."
-          ]
-        },
-        {
-          "title": "Données personnelles et publicité",
-          "text": [
-            "Le traitement de vos données est détaillé dans la Politique de confidentialité. Le Service est financé par de la publicité (Google Adsense)."
-          ]
-        }
-      ]
-    },
-    "contact": {
-      "title": "Contact",
-      "sections": [
-        {
-          "title": "Nous écrire",
-          "text": ["Une question, une demande liée à vos données ou à vos droits ? Écrivez-nous :"],
-          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
-        },
-        {
-          "title": "Signaler un bug ou proposer une idée",
-          "text": [
-            "Vous avez rencontré un bug ou une idée d’amélioration ? Remplissez ce formulaire, nous lisons chaque retour."
-          ],
-          "links": [{ "label": "Ouvrir le formulaire", "url": "https://forms.gle/rNQkSdUGQbnA75jX7" }]
-        }
-      ]
-    },
     "credits": {
       "title": "Crédits",
       "sections": [
@@ -633,8 +698,14 @@
             "Les icônes de l’application proviennent de Google Material Icons (licence Apache 2.0) et d’Ionicons, par l’équipe Ionic (licence MIT)."
           ],
           "links": [
-            { "label": "Google Material Icons", "url": "https://fonts.google.com/icons" },
-            { "label": "Ionicons", "url": "https://ionic.io/ionicons" }
+            {
+              "label": "Google Material Icons",
+              "url": "https://fonts.google.com/icons"
+            },
+            {
+              "label": "Ionicons",
+              "url": "https://ionic.io/ionicons"
+            }
           ]
         },
         {
@@ -645,31 +716,41 @@
           ]
         }
       ]
+    },
+    "contact": {
+      "title": "Contact",
+      "sections": [
+        {
+          "title": "Nous écrire",
+          "text": ["Une question, une demande liée à vos données ou à vos droits ? Écrivez-nous :"],
+          "links": [
+            {
+              "label": "nueedetemoins.contact@gmail.com",
+              "url": "mailto:nueedetemoins.contact@gmail.com"
+            }
+          ]
+        },
+        {
+          "title": "Signaler un bug ou proposer une idée",
+          "text": [
+            "Vous avez rencontré un bug ou une idée d’amélioration ? Remplissez ce formulaire, nous lisons chaque retour."
+          ],
+          "links": [
+            {
+              "label": "Ouvrir le formulaire",
+              "url": "https://forms.gle/rNQkSdUGQbnA75jX7"
+            }
+          ]
+        }
+      ]
     }
   },
-  "common": {
-    "nextPackResetAt": "Nouveau pack à {{time}} (heure locale)",
-    "nextResetAt": "Nouvelle opportunité à {{time}} (heure locale)"
-  },
-  "frescos": {
-    "title": "Mes fresques",
-    "empty": "Tu n'as pas encore de pièce de fresque. Valide des défis d'évènement pour en gagner !",
-    "progress": "{{count}} / 6 pièces"
-  },
-  "events": {
-    "comingSoon": "Prochainement : {{title}} dès le {{date}}",
-    "ended": "Terminé",
-    "markDone": "Marquer comme terminé",
-    "fresco": "Fresque",
-    "dayAvailable": "Jour {{day}} disponible",
-    "open": "Ouvrir"
-  },
-  "home": {
-    "title": "Nuée de Témoins",
-    "login": "Se connecter",
-    "cta": {
-      "title": "Rejoins la nuée",
-      "text": "Connecte-toi pour collectionner les saints, ouvrir des packs et suivre le calendrier de l'Avent."
-    }
+  "footer": {
+    "legalNotice": "Mentions légales",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "credits": "Crédits",
+    "contact": "Contact & bugs",
+    "copyright": "© 2026 Nuée de Témoins"
   }
 }

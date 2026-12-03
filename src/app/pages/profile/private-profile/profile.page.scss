@@ -300,3 +300,72 @@ ion-select {
 ion-content {
   --padding-bottom: 80px;
 }
+
+.ach-head .pills {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.pill.alert {
+  background: var(--nt-gold);
+  border-color: var(--nt-gold);
+  color: #261900;
+}
+
+.achievements li.claimable {
+  cursor: pointer;
+  border-color: var(--nt-gold);
+  background: linear-gradient(135deg, var(--nt-gold-container), var(--nt-surface-container));
+  box-shadow: 0 0 18px rgba(229, 181, 75, 0.25);
+  &:hover {
+    box-shadow: 0 0 24px rgba(229, 181, 75, 0.4);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--nt-gold);
+    outline-offset: 2px;
+  }
+}
+.achievements li.busy {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.rewards {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+.reward {
+  padding: 1px 8px;
+  border-radius: 9999px;
+  border: 1px solid var(--nt-outline);
+  color: var(--nt-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  &.xp {
+    color: var(--nt-blue);
+    border-color: rgba(59, 130, 246, 0.4);
+  }
+  &.gold {
+    color: var(--nt-gold);
+    border-color: var(--nt-outline-gold);
+  }
+}
+// Récompense déjà récupérée : on l'estompe
+.achievements li:not(.locked):not(.claimable) .reward {
+  opacity: 0.5;
+}
+
+.claim-cta {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--nt-gold);
+  color: #261900;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

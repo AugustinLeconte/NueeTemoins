@@ -1,0 +1,165 @@
+// referral/referral-card.component.scss (variables --nt-* de la charte, comme friends.page.scss)
+:host {
+  display: block;
+}
+.panel {
+  padding: 16px;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 16px;
+  box-shadow: 0 0 24px rgba(229, 181, 75, 0.08);
+}
+.section-title {
+  margin: 0 0 8px;
+  font-family: var(--nt-font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nt-gold);
+}
+.intro,
+.empty {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: var(--nt-muted);
+}
+.center {
+  display: grid;
+  place-items: center;
+  padding: 1rem 0;
+}
+
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    background: var(--nt-surface-low);
+    border: 1px solid var(--nt-outline);
+    border-radius: 10px;
+  }
+  .lvl {
+    font-size: 0.7rem;
+    color: var(--nt-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .reward {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--nt-gold);
+  }
+}
+
+.code-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--nt-surface-low);
+  border: 1px dashed var(--nt-outline-gold);
+  border-radius: 12px;
+  .code {
+    font-family: var(--nt-font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--nt-on-surface);
+  }
+  .copy {
+    background: transparent;
+    border: 0;
+    padding: 4px;
+    color: var(--nt-gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+}
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  ion-button {
+    flex: 1;
+    margin: 0;
+  }
+}
+
+.sub {
+  margin: 16px 0 8px;
+  font-size: 0.8rem;
+  color: var(--nt-on-surface);
+}
+.invited {
+  max-height: 240px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--nt-surface-low);
+    border: 1px solid var(--nt-outline);
+    border-radius: 10px;
+  }
+  .name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .steps {
+    display: flex;
+    gap: 4px;
+  }
+  .step {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 9999px;
+    border: 1px solid var(--nt-outline);
+    color: var(--nt-muted);
+    font-size: 0.65rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    &.done {
+      background: var(--nt-gold-container);
+      border-color: var(--nt-outline-gold);
+      color: var(--nt-gold);
+    }
+  }
+}
+
+.actions + .empty,
+.actions + .sub {
+  margin-top: 16px;
+}
+.empty:last-child {
+  margin-bottom: 0;
+}
+
+// Boutons plus cohérents avec le reste (rayon + hauteur)
+.actions ion-button {
+  --border-radius: 8px;
+  height: 36px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}

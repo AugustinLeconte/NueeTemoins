@@ -18,7 +18,9 @@
             <ion-badge [color]="p.role === 'ADMIN' ? 'danger' : 'tertiary'">{{ roleLabels[p.role] }}</ion-badge>
             }
           </h2>
-          <p>Niv. {{ p.progress.level }} · {{ p.xp }} XP · 💰 {{ p.coins }} · 🃏 {{ p.packs }}</p>
+          <p>
+            Niv. {{ p.progress.level }} · {{ p.xp }} XP · <span class="coin"></span> {{ p.coins }} · 🃏 {{ p.packs }}
+          </p>
         </ion-label>
       </ion-item>
 
@@ -90,7 +92,7 @@
             min="0"
             inputmode="numeric"
             placeholder="0"
-            label="💰 Pièces"
+            label="Pièces"
             labelPlacement="stacked"
             fill="outline"
             [value]="giftCoins()"
