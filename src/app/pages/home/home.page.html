@@ -13,26 +13,30 @@
 </ion-header>
 
 <ion-content class="ion-padding" [class.has-nav]="loggedIn() === true">
-  <div class="home">
-    <!-- Public -->
-    <app-saint-banner />
+  <div class="page-shell">
+    <div class="home page-main">
+      <!-- Public -->
+      <app-saint-banner />
 
-    @if (loggedIn() === true) {
-    <!-- Connecté : calendrier + fresques + tutoriel -->
-    <app-events-section>
-      <button type="button" class="replay" (click)="tutorial.replay()">
-        <ion-icon name="help-circle-outline"></ion-icon>
-        {{ 'tutorial.replay' | transloco }}
-      </button>
-    </app-events-section>
-    } @else if (loggedIn() === false) {
-    <!-- Visiteur : invitation à se connecter -->
-    <section class="cta">
-      <h3>{{ 'home.cta.title' | transloco }}</h3>
-      <p>{{ 'home.cta.text' | transloco }}</p>
-      <ion-button expand="block" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
-    </section>
-    }
+      @if (loggedIn() === true) {
+      <!-- Connecté : calendrier + fresques + tutoriel -->
+      <app-events-section>
+        <button type="button" class="replay" (click)="tutorial.replay()">
+          <ion-icon name="help-circle-outline"></ion-icon>
+          {{ 'tutorial.replay' | transloco }}
+        </button>
+      </app-events-section>
+      } @else if (loggedIn() === false) {
+      <!-- Visiteur : invitation à se connecter -->
+      <section class="cta">
+        <h3>{{ 'home.cta.title' | transloco }}</h3>
+        <p>{{ 'home.cta.text' | transloco }}</p>
+        <ion-button expand="block" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
+      </section>
+      }
+    </div>
+
+    <app-legal-footer />
   </div>
 </ion-content>
 

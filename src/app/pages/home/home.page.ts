@@ -12,6 +12,7 @@ import { EventsSectionComponent } from '../../events/events-section/events-secti
 import { AuthService } from '../../auth/auth.service';
 import { ProfileService } from '../profile/profile.service';
 import { RouterLink } from '@angular/router';
+import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 
 @Component({
   selector: 'app-home',
@@ -34,6 +35,7 @@ import { RouterLink } from '@angular/router';
     IonTitle,
     EventsSectionComponent,
     RouterLink,
+    LegalFooterComponent,
   ],
 })
 export class HomePage {

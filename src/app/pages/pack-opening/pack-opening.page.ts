@@ -23,6 +23,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.component';
 import { injectCountdown, injectResetLocalTime } from '../../shared/countdown';
 import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.component';
+import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 
 type PackSource = 'daily' | 'stock';
 
@@ -45,6 +46,7 @@ type PackSource = 'daily' | 'stock';
     IonButtons,
     UserAvatarComponent,
     CurrencyBarComponent,
+    LegalFooterComponent,
   ],
   templateUrl: './pack-opening.page.html',
   styleUrls: ['./pack-opening.page.scss'],

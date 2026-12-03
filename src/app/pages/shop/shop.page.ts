@@ -24,6 +24,7 @@ import { AdProvider } from '../../ads/ad-provider';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.component';
 import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.component';
+import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 
 @Component({
   selector: 'app-shop',
@@ -43,6 +44,7 @@ import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.com
     UserAvatarComponent,
     CurrencyBarComponent,
     IonIcon,
+    LegalFooterComponent,
   ],
   templateUrl: './shop.page.html',
   styleUrls: ['./shop.page.scss'],

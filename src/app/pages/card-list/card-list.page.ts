@@ -32,6 +32,7 @@ import { addIcons } from 'ionicons';
 import { closeCircle, optionsOutline } from 'ionicons/icons';
 import { ProfileService } from '../profile/profile.service';
 import { DecimalPipe } from '@angular/common';
+import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 
 const norm = (s: string | null | undefined) =>
   (s ?? '')
@@ -64,6 +65,7 @@ type Ownership = 'all' | 'owned' | 'missing';
     IonSegmentButton,
     IonIcon,
     DecimalPipe,
+    LegalFooterComponent,
   ],
   templateUrl: './card-list.page.html',
   styleUrls: ['./card-list.page.scss'],

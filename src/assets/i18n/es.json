@@ -360,7 +360,7 @@
     "language": { "label": " Idioma utilizado" }
   },
   "legal": {
-    "updated": "Última actualización: 20 de noviembre de 2026",
+    "updated": "Última actualización: 3 de diciembre de 2026",
     "terms": {
       "title": "Condiciones de uso",
       "accept": "He leído y acepto las condiciones de uso",
@@ -394,7 +394,8 @@
         {
           "title": "5. Contenidos y propiedad intelectual",
           "text": [
-            "El Servicio, su código y sus elementos gráficos están protegidos. Algunos datos e iconos proceden de sitios de terceros, citados en la página de Créditos."
+            "El Servicio, su código y sus elementos gráficos están protegidos. Los iconos provienen de Google Material Icons e Ionicons, citados en la página de Créditos.",
+            "Parte de los contenidos del Servicio está generada por inteligencia artificial. Se ofrece solo con fines informativos y puede contener errores (ver Créditos)."
           ]
         },
         {
@@ -415,7 +416,7 @@
         },
         {
           "title": "9. Derecho aplicable y contacto",
-          "text": ["Estas condiciones se rigen por el derecho francés. Contacto: augustin@familleleconte.fr."]
+          "text": ["Estas condiciones se rigen por el derecho francés. Contacto: nueedetemoins.contact@gmail.com."]
         }
       ]
     },
@@ -452,7 +453,8 @@
         {
           "title": "Destinatarios",
           "text": [
-            "Tus datos están alojados por Netlify (Francia). El proveedor de autenticación Neon gestiona tu inicio de sesión. La plataforma publicitaria Adsense puede tratar identificadores publicitarios según tus opciones de consentimiento."
+            "Tus datos están alojados por Netlify (Francia). El proveedor de autenticación Neon gestiona tu inicio de sesión. La red publicitaria Adsense puede tratar identificadores publicitarios según tus opciones de consentimiento.",
+            "Si usas el formulario de errores o ideas, tus respuestas son tratadas por Google Forms (Google). No introduzcas información sensible en este formulario."
           ]
         },
         {
@@ -470,7 +472,7 @@
         {
           "title": "Tus derechos",
           "text": [
-            "Tienes derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición. Puedes eliminar tu cuenta desde tu perfil o escribirnos a augustin@familleleconte.fr. También puedes presentar una reclamación ante la CNIL (cnil.fr)."
+            "Tienes derecho de acceso, rectificación, supresión, limitación, portabilidad y oposición. Puedes eliminar tu cuenta desde tu perfil o escribirnos a nueedetemoins.contact@gmail.com. También puedes presentar una reclamación ante la CNIL (cnil.fr)."
           ]
         },
         {
@@ -512,23 +514,86 @@
         }
       ]
     },
-    "credits": {
-      "title": "Créditos",
-      "sections": [
-        {
-          "title": "Iconos e ilustraciones",
-          "text": ["Gracias a los creadores cuyas obras ilustran la aplicación."],
-          "links": [
-            { "label": "SVG Repo – svgrepo.com", "url": "https://www.svgrepo.com" },
-            { "label": "Icons8 – icons8.com", "url": "https://icons8.com" }
-          ]
-        },
-        {
-          "title": "Santos y fiestas del día",
-          "text": ["La información sobre los santos procede de Nominis, sitio de la Conferencia Episcopal de Francia."],
-          "links": [{ "label": "Nominis – nominis.cef.fr", "url": "https://nominis.cef.fr" }]
-        }
-      ]
+    "legal": {
+      "legalNotice": {
+        "title": "Aviso legal",
+        "sections": [
+          {
+            "title": "Editor del sitio",
+            "text": [
+              "Nuée de Témoins es editado a título no profesional por LECONTE Augustin, 26260 BREN, Francia.",
+              "Director de la publicación: LECONTE Augustin."
+            ]
+          },
+          {
+            "title": "Contacto",
+            "text": ["Para cualquier consulta, escríbenos o usa la página de Contacto."],
+            "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
+          },
+          {
+            "title": "Alojamiento",
+            "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, EE. UU."],
+            "links": [{ "label": "netlify.com", "url": "https://www.netlify.com" }]
+          },
+          {
+            "title": "Contenido generado por inteligencia artificial",
+            "text": [
+              "Parte de los textos y contenidos del Servicio está generada por inteligencia artificial. Se ofrece solo con fines informativos, sin valor oficial, y puede contener inexactitudes."
+            ]
+          },
+          {
+            "title": "Propiedad intelectual",
+            "text": [
+              "El Servicio, su código y sus elementos gráficos están protegidos. Queda prohibida cualquier reproducción no autorizada. Los recursos de terceros se citan en la página de Créditos."
+            ]
+          },
+          {
+            "title": "Datos personales y publicidad",
+            "text": [
+              "El tratamiento de tus datos se detalla en la Política de privacidad. El Servicio se financia con publicidad (Google Adsense)."
+            ]
+          }
+        ]
+      },
+      "contact": {
+        "title": "Contacto",
+        "sections": [
+          {
+            "title": "Escríbenos",
+            "text": ["¿Una pregunta o una solicitud sobre tus datos o derechos? Escríbenos:"],
+            "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
+          },
+          {
+            "title": "Informar de un error o proponer una idea",
+            "text": [
+              "¿Has encontrado un error o tienes una idea para mejorar la app? Rellena este formulario, leemos todos los mensajes."
+            ],
+            "links": [{ "label": "Abrir el formulario", "url": "https://forms.gle/1rbKPoSELe4P36QF9" }]
+          }
+        ]
+      },
+      "credits": {
+        "title": "Créditos",
+        "sections": [
+          {
+            "title": "Iconos",
+            "text": [
+              "Los iconos de la aplicación provienen de Google Material Icons (licencia Apache 2.0) e Ionicons, del equipo de Ionic (licencia MIT)."
+            ],
+            "links": [
+              { "label": "Google Material Icons", "url": "https://fonts.google.com/icons" },
+              { "label": "Ionicons", "url": "https://ionic.io/ionicons" }
+            ]
+          },
+          {
+            "title": "Contenido generado por inteligencia artificial",
+            "text": [
+              "Por transparencia: los textos del Servicio (en particular las descripciones de santos, fiestas y frescos) están generados por inteligencia artificial.",
+              "Pueden contener errores o aproximaciones y no sustituyen a fuentes oficiales o de referencia. Puedes informarnos de cualquier inexactitud en la página de Contacto."
+            ]
+          }
+        ]
+      }
     }
   },
   "common": {
@@ -555,5 +620,13 @@
       "title": "Únete a la nube",
       "text": "Inicia sesión para coleccionar santos, abrir sobres y seguir el calendario de Adviento."
     }
+  },
+  "footer": {
+    "legalNotice": "Aviso legal",
+    "terms": "Condiciones",
+    "privacy": "Privacidad",
+    "credits": "Créditos",
+    "contact": "Contacto y errores",
+    "copyright": "© 2026 Nuée de Témoins"
   }
 }

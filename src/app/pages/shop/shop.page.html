@@ -7,129 +7,136 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  @if (loading()) {
-  <div class="center"><ion-spinner></ion-spinner></div>
-  } @if (error()) {
-  <p class="error">{{ error() }}</p>
-  }
+  <div class="page-shell">
+    @if (loading()) {
+    <div class="center"><ion-spinner></ion-spinner></div>
+    } @if (error()) {
+    <p class="error">{{ error() }}</p>
+    }
+    <div class="shop">
+      <!-- ===== GRATUIT ===== -->
+      <section class="category cat-free">
+        <header class="cat-header">
+          <span class="cat-tag">{{ 'shop.free.tag' | transloco }}</span>
+          <p class="hint">{{ 'shop.free.hint' | transloco }}</p>
+        </header>
 
-  <div class="shop">
-    <!-- ===== GRATUIT ===== -->
-    <section class="category cat-free">
-      <header class="cat-header">
-        <span class="cat-tag">{{ 'shop.free.tag' | transloco }}</span>
-        <p class="hint">{{ 'shop.free.hint' | transloco }}</p>
-      </header>
-
-      @if (free(); as f) {
-      <div class="offer">
-        <div class="icon"><ion-icon name="gift-outline"></ion-icon></div>
-        <div class="info">
-          <strong>{{ 'shop.free.dailyTitle' | transloco }}</strong>
-          <small>+{{ f.dailyCoins }} <span class="coin"></span> · {{ 'shop.free.dailyOnce' | transloco }}</small>
-        </div>
-        <ion-button size="small" [disabled]="!f.dailyAvailable || claiming()" (click)="claimDaily()">
-          {{ f.dailyAvailable ? ('shop.free.claim' | transloco) : ('shop.free.comeBackTomorrow' | transloco) }}
-        </ion-button>
-      </div>
-
-      @if (ads.available()) {
-      <div class="offer">
-        <div class="icon"><ion-icon name="tv-outline"></ion-icon></div>
-        <div class="info">
-          <strong>{{ 'shop.free.adTitle' | transloco }}</strong>
-          <small>
-            +{{ f.adCoins }} <span class="coin"></span> · {{ 'shop.free.adRemaining' | transloco: { remaining:
-            f.adRemaining, max: f.adMax } }}
-          </small>
-        </div>
-        <ion-button size="small" color="secondary" [disabled]="f.adRemaining === 0 || adLoading()" (click)="watchAd()">
-          @if (adLoading()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'shop.free.watch' | transloco }} }
-        </ion-button>
-      </div>
-      } }
-    </section>
-
-    <!-- ===== PACKS ===== -->
-    <section class="category cat-packs">
-      <header class="cat-header">
-        <h3 class="cat-tag">{{ 'shop.packs.tag' | transloco }}</h3>
-        <p class="hint">{{ 'shop.packs.hint' | transloco }}</p>
-      </header>
-
-      <!-- Pack à acheter -->
-      <div class="offer featured">
-        <div class="icon"><ion-icon name="custom-packs"></ion-icon></div>
-        <div class="info">
-          <strong>{{ 'shop.packs.buyTitle' | transloco }}</strong>
-          <small>{{ 'shop.packs.buyHint' | transloco }}</small>
-        </div>
-        <ion-button class="price" size="small" fill="outline" [disabled]="!canBuyPack()" (click)="buyPack()">
-          @if (buyingPack()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ packPrice() }}
-          <span class="coin"></span> }
-        </ion-button>
-      </div>
-
-      <!-- Prochain pack de niveau + prochain pack premium -->
-      @for (o of levelOffers(); track o.level) {
-      <div class="offer" [class.locked]="o.status === 'LOCKED'" [class.premium]="o.packType === 'PREMIUM'">
-        <div class="icon">
-          <ion-icon
-            [name]="o.status === 'LOCKED' ? 'lock-closed' : o.packType === 'PREMIUM' ? 'diamond' : 'custom-packs'"
-          ></ion-icon>
-        </div>
-        <div class="info">
-          <strong>{{ packLabel(o) }}</strong>
-          <small>
-            {{ (o.status === 'LOCKED' ? 'shop.packs.unlockAt' : 'shop.packs.levelInfo') | transloco: { level: o.level,
-            size: o.size } }}
-          </small>
-        </div>
-        @if (o.status === 'AVAILABLE') {
-        <ion-button size="small" [disabled]="claimingLevel() !== null" (click)="claimPack(o)">
-          @if (claimingLevel() === o.level) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'shop.packs.claim' |
-          transloco }} }
-        </ion-button>
-        } @else {
-        <span class="pill">{{ 'shop.packs.levelShort' | transloco: { level: o.level } }}</span>
-        }
-      </div>
-      } @empty {
-      <p class="hint">{{ 'shop.packs.noMore' | transloco }}</p>
-      }
-    </section>
-
-    <!-- ===== ILLUSTRATIONS ===== -->
-    <section class="category cat-arts">
-      <header class="cat-header">
-        <h3 class="cat-tag">{{ 'shop.arts.tag' | transloco }}</h3>
-        <p class="hint">{{ 'shop.arts.hint' | transloco }}</p>
-      </header>
-
-      <div class="grid">
-        @for (it of items(); track it.art.publicId) {
-        <div class="item" [attr.data-rarity]="it.art.rarity">
-          <span class="rarity-tag">{{ it.art.rarity }}</span>
-          <app-card-view [rarity]="it.art.rarity" [title]="it.art.cardTitle ?? ''" [imageUrl]="it.art.imageUrl" />
-          <div class="meta">
-            <strong>{{ it.art.title || ('shop.arts.defaultTitle' | transloco) }}</strong>
-            @if (it.art.artist) {
-            <small>{{ 'shop.arts.byArtist' | transloco: { name: it.art.artist.name } }}</small>
-            } @if (it.owned) {
-            <ion-badge color="success">{{ 'shop.arts.owned' | transloco }}</ion-badge>
-            } @else {
-            <ion-button class="price" size="small" fill="outline" [disabled]="!canBuy(it)" (click)="buy(it)">
-              @if (buying() === it.art.publicId) { <ion-spinner name="dots"></ion-spinner> } @else { {{ it.price }}
-              <span class="coin"></span> }
-            </ion-button>
-            }
+        @if (free(); as f) {
+        <div class="offer">
+          <div class="icon"><ion-icon name="gift-outline"></ion-icon></div>
+          <div class="info">
+            <strong>{{ 'shop.free.dailyTitle' | transloco }}</strong>
+            <small>+{{ f.dailyCoins }} <span class="coin"></span> · {{ 'shop.free.dailyOnce' | transloco }}</small>
           </div>
+          <ion-button size="small" [disabled]="!f.dailyAvailable || claiming()" (click)="claimDaily()">
+            {{ f.dailyAvailable ? ('shop.free.claim' | transloco) : ('shop.free.comeBackTomorrow' | transloco) }}
+          </ion-button>
+        </div>
+
+        @if (ads.available()) {
+        <div class="offer">
+          <div class="icon"><ion-icon name="tv-outline"></ion-icon></div>
+          <div class="info">
+            <strong>{{ 'shop.free.adTitle' | transloco }}</strong>
+            <small>
+              +{{ f.adCoins }} <span class="coin"></span> · {{ 'shop.free.adRemaining' | transloco: { remaining:
+              f.adRemaining, max: f.adMax } }}
+            </small>
+          </div>
+          <ion-button
+            size="small"
+            color="secondary"
+            [disabled]="f.adRemaining === 0 || adLoading()"
+            (click)="watchAd()"
+          >
+            @if (adLoading()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'shop.free.watch' | transloco }} }
+          </ion-button>
+        </div>
+        } }
+      </section>
+
+      <!-- ===== PACKS ===== -->
+      <section class="category cat-packs">
+        <header class="cat-header">
+          <h3 class="cat-tag">{{ 'shop.packs.tag' | transloco }}</h3>
+          <p class="hint">{{ 'shop.packs.hint' | transloco }}</p>
+        </header>
+
+        <!-- Pack à acheter -->
+        <div class="offer featured">
+          <div class="icon"><ion-icon name="custom-packs"></ion-icon></div>
+          <div class="info">
+            <strong>{{ 'shop.packs.buyTitle' | transloco }}</strong>
+            <small>{{ 'shop.packs.buyHint' | transloco }}</small>
+          </div>
+          <ion-button class="price" size="small" fill="outline" [disabled]="!canBuyPack()" (click)="buyPack()">
+            @if (buyingPack()) { <ion-spinner name="dots"></ion-spinner> } @else { {{ packPrice() }}
+            <span class="coin"></span> }
+          </ion-button>
+        </div>
+
+        <!-- Prochain pack de niveau + prochain pack premium -->
+        @for (o of levelOffers(); track o.level) {
+        <div class="offer" [class.locked]="o.status === 'LOCKED'" [class.premium]="o.packType === 'PREMIUM'">
+          <div class="icon">
+            <ion-icon
+              [name]="o.status === 'LOCKED' ? 'lock-closed' : o.packType === 'PREMIUM' ? 'diamond' : 'custom-packs'"
+            ></ion-icon>
+          </div>
+          <div class="info">
+            <strong>{{ packLabel(o) }}</strong>
+            <small>
+              {{ (o.status === 'LOCKED' ? 'shop.packs.unlockAt' : 'shop.packs.levelInfo') | transloco: { level: o.level,
+              size: o.size } }}
+            </small>
+          </div>
+          @if (o.status === 'AVAILABLE') {
+          <ion-button size="small" [disabled]="claimingLevel() !== null" (click)="claimPack(o)">
+            @if (claimingLevel() === o.level) { <ion-spinner name="dots"></ion-spinner> } @else { {{ 'shop.packs.claim'
+            | transloco }} }
+          </ion-button>
+          } @else {
+          <span class="pill">{{ 'shop.packs.levelShort' | transloco: { level: o.level } }}</span>
+          }
         </div>
         } @empty {
-        <p class="hint">{{ 'shop.arts.empty' | transloco }}</p>
+        <p class="hint">{{ 'shop.packs.noMore' | transloco }}</p>
         }
-      </div>
-    </section>
+      </section>
+
+      <!-- ===== ILLUSTRATIONS ===== -->
+      <section class="category cat-arts">
+        <header class="cat-header">
+          <h3 class="cat-tag">{{ 'shop.arts.tag' | transloco }}</h3>
+          <p class="hint">{{ 'shop.arts.hint' | transloco }}</p>
+        </header>
+
+        <div class="grid">
+          @for (it of items(); track it.art.publicId) {
+          <div class="item" [attr.data-rarity]="it.art.rarity">
+            <span class="rarity-tag">{{ it.art.rarity }}</span>
+            <app-card-view [rarity]="it.art.rarity" [title]="it.art.cardTitle ?? ''" [imageUrl]="it.art.imageUrl" />
+            <div class="meta">
+              <strong>{{ it.art.title || ('shop.arts.defaultTitle' | transloco) }}</strong>
+              @if (it.art.artist) {
+              <small>{{ 'shop.arts.byArtist' | transloco: { name: it.art.artist.name } }}</small>
+              } @if (it.owned) {
+              <ion-badge color="success">{{ 'shop.arts.owned' | transloco }}</ion-badge>
+              } @else {
+              <ion-button class="price" size="small" fill="outline" [disabled]="!canBuy(it)" (click)="buy(it)">
+                @if (buying() === it.art.publicId) { <ion-spinner name="dots"></ion-spinner> } @else { {{ it.price }}
+                <span class="coin"></span> }
+              </ion-button>
+              }
+            </div>
+          </div>
+          } @empty {
+          <p class="hint">{{ 'shop.arts.empty' | transloco }}</p>
+          }
+        </div>
+      </section>
+    </div>
+    <app-legal-footer />
   </div>
 </ion-content>
 

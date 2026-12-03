@@ -77,6 +77,8 @@ export const routes: Routes = [
   { path: 'legal/privacy', loadComponent: legal, data: { key: 'privacy' } },
   { path: 'legal/data-safety', loadComponent: legal, data: { key: 'dataSafety' } },
   { path: 'legal/credits', loadComponent: legal, data: { key: 'credits' } },
+  { path: 'legal/notice', loadComponent: legal, data: { key: 'legalNotice' } },
+  { path: 'contact', loadComponent: legal, data: { key: 'contact' } },
   {
     path: 'frescos',
     loadComponent: () => import('./pages/frescos/frescos.page').then((m) => m.FrescosPage),

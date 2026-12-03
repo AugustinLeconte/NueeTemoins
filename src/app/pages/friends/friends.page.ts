@@ -23,6 +23,7 @@ import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.compon
 import { Friend, FriendsService } from './friends.service';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { RouterLink } from '@angular/router';
+import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 
 @Component({
   selector: 'app-friends',
@@ -43,6 +44,7 @@ import { RouterLink } from '@angular/router';
     UserAvatarComponent,
     TranslocoPipe,
     RouterLink,
+    LegalFooterComponent,
   ],
 })
 export class FriendsPage {

@@ -402,8 +402,16 @@
     "theme": { "label": "Thème", "system": "Automatique", "light": "Clair", "dark": "Sombre" },
     "language": { "label": "Langue utilisée" }
   },
+  "footer": {
+    "legalNotice": "Mentions légales",
+    "terms": "Conditions",
+    "privacy": "Confidentialité",
+    "credits": "Crédits",
+    "contact": "Contact & bugs",
+    "copyright": "© 2026 Nuée de Témoins"
+  },
   "legal": {
-    "updated": "Dernière mise à jour : 20 novembre 2026",
+    "updated": "Dernière mise à jour : 3 décembre 2026",
     "terms": {
       "title": "Conditions d’utilisation",
       "accept": "J’ai lu et j’accepte les conditions d’utilisation",
@@ -437,7 +445,8 @@
         {
           "title": "5. Contenus et propriété intellectuelle",
           "text": [
-            "Le Service, son code et ses éléments graphiques sont protégés. Certaines données et icônes proviennent de sites tiers, cités dans la page Crédits."
+            "Le Service, son code et ses éléments graphiques sont protégés. Les icônes proviennent de Google Material Icons et d’Ionicons, cités dans la page Crédits.",
+            "Une partie des contenus du Service est générée par intelligence artificielle. Ils sont fournis à titre informatif et peuvent contenir des erreurs (voir Crédits)."
           ]
         },
         {
@@ -458,7 +467,7 @@
         },
         {
           "title": "9. Droit applicable et contact",
-          "text": ["Ces conditions sont soumises au droit français. Contact : augustin@familleleconte.fr."]
+          "text": ["Ces conditions sont soumises au droit français. Contact : nueedetemoins.contact@gmail.com."]
         }
       ]
     },
@@ -495,7 +504,8 @@
         {
           "title": "Destinataires",
           "text": [
-            "Vos données sont hébergées par Netlify (France). Le fournisseur d’authentification Néon traite votre connexion. La régie publicitaire Adsense peut traiter des identifiants publicitaires selon vos choix de consentement."
+            "Vos données sont hébergées par Netlify (France). Le fournisseur d’authentification Néon traite votre connexion. La régie publicitaire Adsense peut traiter des identifiants publicitaires selon vos choix de consentement.",
+            "Si vous utilisez le formulaire de signalement de bug ou d’idée, vos réponses sont traitées par Google Forms (Google). Ne saisissez pas d’informations sensibles dans ce formulaire."
           ]
         },
         {
@@ -513,7 +523,7 @@
         {
           "title": "Vos droits",
           "text": [
-            "Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez supprimer votre compte depuis votre profil ou nous écrire à augustin@familleleconte.fr. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr)."
+            "Vous disposez des droits d’accès, de rectification, d’effacement, de limitation, de portabilité et d’opposition. Vous pouvez supprimer votre compte depuis votre profil ou nous écrire à nueedetemoins.contact@gmail.com. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr)."
           ]
         },
         {
@@ -557,23 +567,82 @@
         }
       ]
     },
+    "legalNotice": {
+      "title": "Mentions légales",
+      "sections": [
+        {
+          "title": "Éditeur du site",
+          "text": [
+            "Nuée de Témoins est édité à titre non professionnel par LECONTE Augustin, 26260 BREN.",
+            "Directeur de la publication : LECONTE Augustin."
+          ]
+        },
+        {
+          "title": "Contact",
+          "text": ["Pour toute question, vous pouvez nous écrire ou utiliser la page Contact."],
+          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
+        },
+        {
+          "title": "Hébergement",
+          "text": ["Netlify, Inc., 512 2nd Street, Suite 200, San Francisco, CA 94107, États-Unis."],
+          "links": [{ "label": "netlify.com", "url": "https://www.netlify.com" }]
+        },
+        {
+          "title": "Contenu généré par intelligence artificielle",
+          "text": [
+            "Une partie des textes et contenus du Service est générée par intelligence artificielle. Ils sont fournis à titre informatif, sans valeur officielle, et peuvent contenir des inexactitudes."
+          ]
+        },
+        {
+          "title": "Propriété intellectuelle",
+          "text": [
+            "Le Service, son code et ses éléments graphiques sont protégés. Toute reproduction non autorisée est interdite. Les ressources tierces sont citées dans la page Crédits."
+          ]
+        },
+        {
+          "title": "Données personnelles et publicité",
+          "text": [
+            "Le traitement de vos données est détaillé dans la Politique de confidentialité. Le Service est financé par de la publicité (Google Adsense)."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact",
+      "sections": [
+        {
+          "title": "Nous écrire",
+          "text": ["Une question, une demande liée à vos données ou à vos droits ? Écrivez-nous :"],
+          "links": [{ "label": "nueedetemoins.contact@gmail.com", "url": "mailto:nueedetemoins.contact@gmail.com" }]
+        },
+        {
+          "title": "Signaler un bug ou proposer une idée",
+          "text": [
+            "Vous avez rencontré un bug ou une idée d’amélioration ? Remplissez ce formulaire, nous lisons chaque retour."
+          ],
+          "links": [{ "label": "Ouvrir le formulaire", "url": "https://forms.gle/rNQkSdUGQbnA75jX7" }]
+        }
+      ]
+    },
     "credits": {
       "title": "Crédits",
       "sections": [
         {
-          "title": "Icônes et illustrations",
-          "text": ["Merci aux créateurs dont les œuvres illustrent l’application."],
+          "title": "Icônes",
+          "text": [
+            "Les icônes de l’application proviennent de Google Material Icons (licence Apache 2.0) et d’Ionicons, par l’équipe Ionic (licence MIT)."
+          ],
           "links": [
-            { "label": "SVG Repo – svgrepo.com", "url": "https://www.svgrepo.com" },
-            { "label": "Icons8 – icons8.com", "url": "https://icons8.com" }
+            { "label": "Google Material Icons", "url": "https://fonts.google.com/icons" },
+            { "label": "Ionicons", "url": "https://ionic.io/ionicons" }
           ]
         },
         {
-          "title": "Saints et fêtes du jour",
+          "title": "Contenu généré par intelligence artificielle",
           "text": [
-            "Les informations sur les saints proviennent de Nominis, site de la Conférence des évêques de France."
-          ],
-          "links": [{ "label": "Nominis – nominis.cef.fr", "url": "https://nominis.cef.fr" }]
+            "Par souci de transparence : les textes du Service (notamment les descriptions de saints, de fêtes et de fresques) sont générés par intelligence artificielle.",
+            "Ils peuvent contenir des erreurs ou des approximations et ne remplacent pas des sources officielles ou de référence. N’hésitez pas à nous signaler toute inexactitude via la page Contact."
+          ]
         }
       ]
     }

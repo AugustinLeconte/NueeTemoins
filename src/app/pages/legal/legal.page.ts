@@ -44,7 +44,8 @@ export class LegalPage {
   private t = inject(TranslocoService);
   private profiles = inject(ProfileService);
 
-  readonly key = this.route.snapshot.data['key'] as 'terms' | 'privacy' | 'dataSafety' | 'credits';
+  readonly key = this.route.snapshot.data['key'] as
+    'terms' | 'privacy' | 'dataSafety' | 'credits' | 'legalNotice' | 'contact';
 
   readonly sections = toSignal(this.t.selectTranslateObject<Section[]>(`legal.${this.key}.sections`), {
     initialValue: [] as Section[],

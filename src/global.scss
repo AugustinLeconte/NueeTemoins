@@ -147,3 +147,21 @@ ion-toolbar {
   border: 1px solid var(--nt-outline-gold);
   color: var(--nt-gold);
 }
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  // Tout ce qui n'est pas le footer : prend toute la largeur dispo
+  // (max-width + margin auto de la page continuent de centrer le contenu)
+  > :not(app-legal-footer) {
+    flex: 1 0 auto;
+    width: 100%;
+    padding-bottom: 40px; // espace minimum avant le footer
+  }
+
+  > app-legal-footer {
+    margin-top: auto;
+  }
+}

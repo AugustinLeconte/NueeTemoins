@@ -1,6 +1,6 @@
 <ion-header>
   <ion-toolbar>
-    <ion-buttons slot="start"><ion-back-button defaultHref="/profile"></ion-back-button></ion-buttons>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/"></ion-back-button></ion-buttons>
     <ion-title>{{ 'legal.' + key + '.title' | transloco }}</ion-title>
   </ion-toolbar>
 </ion-header>
@@ -23,7 +23,11 @@
       } @if (s.links?.length) {
       <ul>
         @for (l of s.links; track l.url) {
-        <li><a [href]="l.url" target="_blank" rel="noopener noreferrer">{{ l.label }}</a></li>
+        <li>
+          <a [href]="l.url" [attr.target]="l.url.startsWith('http') ? '_blank' : null" rel="noopener noreferrer"
+            >{{ l.label }}</a
+          >
+        </li>
         }
       </ul>
       }

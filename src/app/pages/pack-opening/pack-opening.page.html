@@ -7,162 +7,165 @@
 </ion-header>
 
 <ion-content class="ion-padding">
-  @if (phase() !== 'reveal') {
-  <section class="start">
-    <!-- Description -->
-    <div class="panel intro-card">
-      <h3 class="panel-title"><ion-icon name="book-outline"></ion-icon> {{ 'packs.dailyTitle' | transloco }}</h3>
-      <p class="intro">{{ 'packs.description.daily' | transloco }}</p>
-    </div>
-
-    <!-- Scène du pack -->
-    <div class="stage">
-      <div class="pack" [class.opening]="phase() === 'opening'" [class.burst]="phase() === 'burst'"></div>
-    </div>
-
-    <!-- Vos packs -->
-    <div class="panel actions">
-      <h3 class="panel-title">{{ 'packs.yourPacks' | transloco }}</h3>
-
-      @if (error()) {
-      <p class="error">{{ error() }}</p>
-      }
-
-      <ion-button
-        class="btn-daily"
-        expand="block"
-        [class.done]="!wallet()?.dailyPackAvailable"
-        [disabled]="phase() !== 'idle' || !wallet()?.dailyPackAvailable"
-        (click)="open('daily')"
-      >
-        @if (phase() !== 'idle') {
-        <ion-spinner name="dots"></ion-spinner>
-        } @else if (wallet()?.dailyPackAvailable) { {{ 'packs.actions.openDaily' | transloco }} } @else {
-        <ion-icon slot="start" name="checkmark-circle"></ion-icon>
-        {{ 'packs.actions.dailyOpened' | transloco }} }
-      </ion-button>
-
-      <ion-button
-        class="btn-stock"
-        expand="block"
-        fill="outline"
-        [disabled]="phase() !== 'idle' || (wallet()?.packs ?? 0) < 1"
-        (click)="open('stock')"
-      >
-        <ion-icon slot="start" name="custom-packs"></ion-icon>
-        ×1 · {{ 'packs.actions.openStock' | transloco }} ({{ wallet()?.packs ?? 0 }})
-      </ion-button>
-
-      @if (resetTime()) {
-      <small class="reset">
-        <ion-icon name="time-outline"></ion-icon>
-        {{ 'common.nextPackResetAt' | transloco: { time: resetTime() } }}
-      </small>
-      }
-    </div>
-
-    <!-- Garantie -->
-    @if (wallet(); as w) {
-    <div class="panel pity">
-      <div class="pity-head">
-        <small>{{ 'packs.pity' | transloco: { pity: PITY, current: w.packsSinceRare } }}</small>
-        <span class="pill">{{ w.packsSinceRare }}/{{ PITY }}</span>
+  <div class="page-shell">
+    @if (phase() !== 'reveal') {
+    <section class="start">
+      <!-- Description -->
+      <div class="panel intro-card">
+        <h3 class="panel-title"><ion-icon name="book-outline"></ion-icon> {{ 'packs.dailyTitle' | transloco }}</h3>
+        <p class="intro">{{ 'packs.description.daily' | transloco }}</p>
       </div>
-      <div class="bar"><span [style.width.%]="pityProgress() * 100"></span></div>
-    </div>
-    }
-  </section>
-  } @else if (result(); as r) {
-  <section class="reveal-area">
-    <p class="hint">{{ 'packs.reveal.hint' | transloco }}</p>
 
-    <div class="slots">
-      @for (d of r.draws; track $index; let i = $index) {
-      <div class="slot" [style.--i]="i">
-        @if (revealed()[i]) { @if (d.type === 'COINS') {
-        <div class="coin-face flip-in">
-          <span class="coin-disc"></span>
-          <strong>+{{ d.coinsGained }}</strong>
-          <small>{{ 'packs.reveal.coinsUnit' | transloco }}</small>
-        </div>
-        } @else if (d.art) {
-        <div class="face flip-in">
-          <app-card-view
-            [families]="cardOf(d)?.families ?? []"
-            [rarity]="d.art.rarity"
-            [title]="d.art.cardTitle ?? ''"
-            [subtitle]="cardOf(d)?.subtitle ?? ''"
-            [description]="cardOf(d)?.description ?? ''"
-            [imageUrl]="d.art.imageUrl"
-            [feastMonth]="cardOf(d)?.feastMonth"
-            [feastDay]="cardOf(d)?.feastDay"
-            [locale]="cardOf(d)?.locale ?? 'fr'"
-            [level]="d.cardLevel ?? 0"
-          />
-          <div class="tags">
-            @if (d.newCard) {
-            <ion-badge color="success">{{ 'packs.reveal.newSaint' | transloco }}</ion-badge>
-            } @else if (d.newArt) {
-            <ion-badge class="new-art">{{ 'packs.reveal.newArt' | transloco }}</ion-badge>
-            } @else {
-            <ion-badge color="medium"
-              >{{ 'packs.reveal.duplicate' | transloco: { count: d.fragmentsGained } }}</ion-badge
-            >
-            }
-          </div>
-          @if (!d.newCard && !d.newArt) {
-          <small class="frag">
-            @if (d.nextUpgradeCost !== null) { {{ 'packs.reveal.fragmentsProgress' | transloco: { current:
-            d.cardFragments, next: d.nextUpgradeCost, title: d.art.cardTitle } }} } @else { {{ 'packs.reveal.maxLevel' |
-            transloco }} }
-          </small>
-          @if (canUpgrade(d)) {
-          <ion-badge color="success">{{ 'packs.reveal.upgradeAvailable' | transloco }}</ion-badge>
-          } }
-        </div>
-        } } @else {
-        <button
-          class="back"
-          type="button"
-          [attr.aria-label]="'packs.actions.revealCard' | transloco"
-          (click)="reveal(i)"
+      <!-- Scène du pack -->
+      <div class="stage">
+        <div class="pack" [class.opening]="phase() === 'opening'" [class.burst]="phase() === 'burst'"></div>
+      </div>
+
+      <!-- Vos packs -->
+      <div class="panel actions">
+        <h3 class="panel-title">{{ 'packs.yourPacks' | transloco }}</h3>
+
+        @if (error()) {
+        <p class="error">{{ error() }}</p>
+        }
+
+        <ion-button
+          class="btn-daily"
+          expand="block"
+          [class.done]="!wallet()?.dailyPackAvailable"
+          [disabled]="phase() !== 'idle' || !wallet()?.dailyPackAvailable"
+          (click)="open('daily')"
         >
-          <span>✦</span>
-        </button>
+          @if (phase() !== 'idle') {
+          <ion-spinner name="dots"></ion-spinner>
+          } @else if (wallet()?.dailyPackAvailable) { {{ 'packs.actions.openDaily' | transloco }} } @else {
+          <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+          {{ 'packs.actions.dailyOpened' | transloco }} }
+        </ion-button>
+
+        <ion-button
+          class="btn-stock"
+          expand="block"
+          fill="outline"
+          [disabled]="phase() !== 'idle' || (wallet()?.packs ?? 0) < 1"
+          (click)="open('stock')"
+        >
+          <ion-icon slot="start" name="custom-packs"></ion-icon>
+          ×1 · {{ 'packs.actions.openStock' | transloco }} ({{ wallet()?.packs ?? 0 }})
+        </ion-button>
+
+        @if (resetTime()) {
+        <small class="reset">
+          <ion-icon name="time-outline"></ion-icon>
+          {{ 'common.nextPackResetAt' | transloco: { time: resetTime() } }}
+        </small>
+        }
+      </div>
+
+      <!-- Garantie -->
+      @if (wallet(); as w) {
+      <div class="panel pity">
+        <div class="pity-head">
+          <small>{{ 'packs.pity' | transloco: { pity: PITY, current: w.packsSinceRare } }}</small>
+          <span class="pill">{{ w.packsSinceRare }}/{{ PITY }}</span>
+        </div>
+        <div class="bar"><span [style.width.%]="pityProgress() * 100"></span></div>
+      </div>
+      }
+    </section>
+    } @else if (result(); as r) {
+    <section class="reveal-area">
+      <p class="hint">{{ 'packs.reveal.hint' | transloco }}</p>
+
+      <div class="slots">
+        @for (d of r.draws; track $index; let i = $index) {
+        <div class="slot" [style.--i]="i">
+          @if (revealed()[i]) { @if (d.type === 'COINS') {
+          <div class="coin-face flip-in">
+            <span class="coin-disc"></span>
+            <strong>+{{ d.coinsGained }}</strong>
+            <small>{{ 'packs.reveal.coinsUnit' | transloco }}</small>
+          </div>
+          } @else if (d.art) {
+          <div class="face flip-in">
+            <app-card-view
+              [families]="cardOf(d)?.families ?? []"
+              [rarity]="d.art.rarity"
+              [title]="d.art.cardTitle ?? ''"
+              [subtitle]="cardOf(d)?.subtitle ?? ''"
+              [description]="cardOf(d)?.description ?? ''"
+              [imageUrl]="d.art.imageUrl"
+              [feastMonth]="cardOf(d)?.feastMonth"
+              [feastDay]="cardOf(d)?.feastDay"
+              [locale]="cardOf(d)?.locale ?? 'fr'"
+              [level]="d.cardLevel ?? 0"
+            />
+            <div class="tags">
+              @if (d.newCard) {
+              <ion-badge color="success">{{ 'packs.reveal.newSaint' | transloco }}</ion-badge>
+              } @else if (d.newArt) {
+              <ion-badge class="new-art">{{ 'packs.reveal.newArt' | transloco }}</ion-badge>
+              } @else {
+              <ion-badge color="medium"
+                >{{ 'packs.reveal.duplicate' | transloco: { count: d.fragmentsGained } }}</ion-badge
+              >
+              }
+            </div>
+            @if (!d.newCard && !d.newArt) {
+            <small class="frag">
+              @if (d.nextUpgradeCost !== null) { {{ 'packs.reveal.fragmentsProgress' | transloco: { current:
+              d.cardFragments, next: d.nextUpgradeCost, title: d.art.cardTitle } }} } @else { {{ 'packs.reveal.maxLevel'
+              | transloco }} }
+            </small>
+            @if (canUpgrade(d)) {
+            <ion-badge color="success">{{ 'packs.reveal.upgradeAvailable' | transloco }}</ion-badge>
+            } }
+          </div>
+          } } @else {
+          <button
+            class="back"
+            type="button"
+            [attr.aria-label]="'packs.actions.revealCard' | transloco"
+            (click)="reveal(i)"
+          >
+            <span>✦</span>
+          </button>
+          }
+        </div>
+        }
+      </div>
+
+      @if (!allRevealed()) {
+      <ion-button class="btn-reveal" fill="outline" expand="block" (click)="revealAll()">
+        {{ 'packs.actions.revealAll' | transloco }}
+      </ion-button>
+      } @else {
+      <div class="panel summary">
+        @if (r.coinsGained > 0) {
+        <p>{{ 'packs.summary.coinsGained' | transloco: { count: r.coinsGained } }}</p>
+        }
+        <p class="xp">{{ 'packs.summary.xpGained' | transloco: { count: r.xpGained } }}</p>
+
+        @if (leveledUp()) {
+        <div class="levelup">
+          {{ 'packs.summary.levelReached' | transloco: { level: r.progress.level } }}
+          <small>{{ 'packs.summary.newPackInShop' | transloco }}</small>
+        </div>
+        }
+
+        <ion-button expand="block" (click)="finish()">{{ 'packs.actions.continue' | transloco }}</ion-button>
+
+        @if (r.progress.unclaimedPacks > 0) {
+        <ion-button expand="block" fill="outline" color="success" routerLink="/shop">
+          {{ 'packs.actions.unclaimedPacks' | transloco: { count: r.progress.unclaimedPacks } }}
+        </ion-button>
         }
       </div>
       }
-    </div>
-
-    @if (!allRevealed()) {
-    <ion-button class="btn-reveal" fill="outline" expand="block" (click)="revealAll()">
-      {{ 'packs.actions.revealAll' | transloco }}
-    </ion-button>
-    } @else {
-    <div class="panel summary">
-      @if (r.coinsGained > 0) {
-      <p>{{ 'packs.summary.coinsGained' | transloco: { count: r.coinsGained } }}</p>
-      }
-      <p class="xp">{{ 'packs.summary.xpGained' | transloco: { count: r.xpGained } }}</p>
-
-      @if (leveledUp()) {
-      <div class="levelup">
-        {{ 'packs.summary.levelReached' | transloco: { level: r.progress.level } }}
-        <small>{{ 'packs.summary.newPackInShop' | transloco }}</small>
-      </div>
-      }
-
-      <ion-button expand="block" (click)="finish()">{{ 'packs.actions.continue' | transloco }}</ion-button>
-
-      @if (r.progress.unclaimedPacks > 0) {
-      <ion-button expand="block" fill="outline" color="success" routerLink="/shop">
-        {{ 'packs.actions.unclaimedPacks' | transloco: { count: r.progress.unclaimedPacks } }}
-      </ion-button>
-      }
-    </div>
+    </section>
     }
-  </section>
-  }
+    <app-legal-footer />
+  </div>
 </ion-content>
 
 <app-navbar></app-navbar>
