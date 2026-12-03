@@ -4,9 +4,24 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonInput, IonTextarea,
-    IonSelect, IonSelectOption, IonItem, IonButtons, IonBackButton, IonSpinner,
-    IonSegment, IonSegmentButton } from '@ionic/angular';
+import {
+  IonHeader,
+  IonToolbar,
+  IonTitle,
+  IonContent,
+  IonButton,
+  IonInput,
+  IonTextarea,
+  IonSelect,
+  IonSelectOption,
+  IonItem,
+  IonButtons,
+  IonBackButton,
+  IonSpinner,
+  IonSegment,
+  IonSegmentButton,
+  IonToggle,
+} from '@ionic/angular';
 import { CardViewComponent } from '../../../cards/card-view/card-view.component';
 import { UserAvatarComponent } from '../../../shared/user-avatar/user-avatar.component';
 import { CardService } from '../../../cards/card.service';
@@ -21,10 +36,27 @@ import { CardRequest } from '../../../cards/card.model';
   templateUrl: './card-create.page.html',
   styleUrls: ['./card-create.page.scss'],
   imports: [
-    CommonModule, FormsModule, ReactiveFormsModule,
-    IonHeader, IonToolbar, IonTitle, IonContent, IonButton, IonInput, IonTextarea,
-    IonSelect, IonSelectOption, IonItem, IonButtons, IonBackButton, IonSpinner,
-    IonSegment, IonSegmentButton, CardViewComponent, UserAvatarComponent
+    CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    IonHeader,
+    IonToolbar,
+    IonTitle,
+    IonContent,
+    IonButton,
+    IonInput,
+    IonTextarea,
+    IonSelect,
+    IonSelectOption,
+    IonItem,
+    IonButtons,
+    IonBackButton,
+    IonSpinner,
+    IonSegment,
+    IonSegmentButton,
+    CardViewComponent,
+    UserAvatarComponent,
+    IonToggle,
   ],
 })
 export class CardCreatePage {
@@ -52,27 +84,37 @@ export class CardCreatePage {
 
   form = this.fb.nonNullable.group({
     families: [[] as string[], Validators.required],
+    guessCardEnabled: [false],
     translations: this.fb.array([this.translationGroup('fr', true)]),
     feastDates: this.fb.array([] as ReturnType<CardCreatePage['feastGroup']>[]),
   });
 
   constructor() {
-    this.familyService.getAll().subscribe(f => this.families = f);
+    this.familyService.getAll().subscribe((f) => (this.families = f));
     if (this.editId) this.loadForEdit(this.editId);
   }
 
-  get translations() { return this.form.controls.translations; }
-  get feastDates() { return this.form.controls.feastDates; }
-  get active() { return this.translations.at(this.activeIdx); }
+  get translations() {
+    return this.form.controls.translations;
+  }
+  get feastDates() {
+    return this.form.controls.feastDates;
+  }
+  get active() {
+    return this.translations.at(this.activeIdx);
+  }
 
   get previewFeast(): { month: number | null; day: number | null } | null {
-    const valid = this.feastDates.controls.filter(f => f.valid);
-    const g = valid.find(f => f.controls.countryCode.value === this.previewCountry) ?? valid[0];
+    const valid = this.feastDates.controls.filter((f) => f.valid);
+    const g = valid.find((f) => f.controls.countryCode.value === this.previewCountry) ?? valid[0];
     return g ? { month: g.controls.month.value, day: g.controls.day.value } : null;
   }
 
-  private translationGroup(locale = '', locked = false,
-        v: { title: string; subtitle: string; description: string } = { title: '', subtitle: '', description: '' }) {
+  private translationGroup(
+    locale = '',
+    locked = false,
+    v: { title: string; subtitle: string; description: string } = { title: '', subtitle: '', description: '' },
+  ) {
     const g = this.fb.nonNullable.group({
       locale: [locale, Validators.required],
       title: [v.title, Validators.required],
@@ -92,8 +134,8 @@ export class CardCreatePage {
   }
 
   public availableLanguages(idx: number) {
-    const used = this.translations.controls.filter((_, i) => i !== idx).map(t => t.getRawValue().locale);
-    return this.languages.filter(l => !used.includes(l.code));
+    const used = this.translations.controls.filter((_, i) => i !== idx).map((t) => t.getRawValue().locale);
+    return this.languages.filter((l) => !used.includes(l.code));
   }
 
   public addTranslation() {
@@ -107,35 +149,47 @@ export class CardCreatePage {
     this.activeIdx = Math.min(this.activeIdx, this.translations.length - 1);
   }
 
-  public onSegmentChange(ev: CustomEvent) { this.activeIdx = Number(ev.detail.value); }
+  public onSegmentChange(ev: CustomEvent) {
+    this.activeIdx = Number(ev.detail.value);
+  }
 
   get selectedFamilies() {
     const ids = this.form.controls.families.value;
-    return this.families.filter(f => ids.includes(f.publicId));
+    return this.families.filter((f) => ids.includes(f.publicId));
   }
 
   public availableCountries(idx: number) {
-    const used = this.feastDates.controls.filter((_, i) => i !== idx).map(f => f.controls.countryCode.value);
-    return this.countries.filter(c => !used.includes(c.code));
+    const used = this.feastDates.controls.filter((_, i) => i !== idx).map((f) => f.controls.countryCode.value);
+    return this.countries.filter((c) => !used.includes(c.code));
   }
 
-  public addFeastDate() { this.feastDates.push(this.feastGroup()); }
-  public removeFeastDate(idx: number) { this.feastDates.removeAt(idx); }
+  public addFeastDate() {
+    this.feastDates.push(this.feastGroup());
+  }
+  public removeFeastDate(idx: number) {
+    this.feastDates.removeAt(idx);
+  }
 
   private loadForEdit(id: string) {
     forkJoin({ admin: this.cards.getAdmin(id), card: this.cards.getOne(id) }).subscribe({
       next: ({ admin: c, card }) => {
-        this.form.patchValue({ families: c.families });
+        this.form.patchValue({ families: c.families, guessCardEnabled: c.guessCardEnabled ?? false });
 
         this.translations.clear();
         [...c.translations]
           .sort((a, b) => (a.locale === 'fr' ? -1 : b.locale === 'fr' ? 1 : 0))
-          .forEach(t => this.translations.push(this.translationGroup(t.locale, t.locale === 'fr', {
-            title: t.title, subtitle: t.subtitle ?? '', description: t.description ?? '',
-          })));
+          .forEach((t) =>
+            this.translations.push(
+              this.translationGroup(t.locale, t.locale === 'fr', {
+                title: t.title,
+                subtitle: t.subtitle ?? '',
+                description: t.description ?? '',
+              }),
+            ),
+          );
 
         this.feastDates.clear();
-        c.feastDates.forEach(f => {
+        c.feastDates.forEach((f) => {
           const g = this.feastGroup();
           g.patchValue(f);
           this.feastDates.push(g);
@@ -144,7 +198,7 @@ export class CardCreatePage {
         this.previewImage = card.defaultArt?.imageUrl ?? null;
         this.previewRarity = card.defaultArt?.rarity ?? 'COMMON';
       },
-      error: () => this.error = 'Impossible de charger la carte.',
+      error: () => (this.error = 'Impossible de charger la carte.'),
     });
   }
 
@@ -158,13 +212,14 @@ export class CardCreatePage {
 
     const req: CardRequest = {
       families: v.families,
-      translations: v.translations.map(t => ({
+      guessCardEnabled: v.guessCardEnabled,
+      translations: v.translations.map((t) => ({
         locale: t.locale,
         title: t.title,
         subtitle: t.subtitle || undefined,
         description: t.description || undefined,
       })),
-      feastDates: v.feastDates.map(f => ({
+      feastDates: v.feastDates.map((f) => ({
         countryCode: f.countryCode,
         month: Number(f.month),
         day: Number(f.day),
@@ -177,13 +232,14 @@ export class CardCreatePage {
     const call$ = this.editId ? this.cards.update(this.editId, req) : this.cards.create(req);
     call$.subscribe({
       // création : on enchaîne directement sur l'ajout de l'illustration par défaut
-      next: card => this.router.navigateByUrl(
-        this.editId ? '/admin/cards' : `/admin/cards/${card.publicId}/arts/new`),
+      next: (card) =>
+        this.router.navigateByUrl(this.editId ? '/admin/cards' : `/admin/cards/${card.publicId}/arts/new`),
       error: (err: HttpErrorResponse) => {
         this.saving = false;
-        this.error = err.status === 400
-          ? 'Données refusées par le serveur (date invalide, famille inconnue ou traduction FR manquante).'
-          : 'Erreur lors de l’enregistrement.';
+        this.error =
+          err.status === 400
+            ? 'Données refusées par le serveur (date invalide, famille inconnue ou traduction FR manquante).'
+            : 'Erreur lors de l’enregistrement.';
       },
     });
   }

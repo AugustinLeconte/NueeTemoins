@@ -1,21 +1,46 @@
-.url-row { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
-.error { color: var(--ion-color-danger); }
-h2 { font-size: 1rem; margin: 20px 0 8px; }
+.url-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.error {
+  color: var(--ion-color-danger);
+}
+h2 {
+  font-size: 1rem;
+  margin: 20px 0 8px;
+}
 
-.layout { display: flex; flex-direction: column; }
+.layout {
+  display: flex;
+  flex-direction: column;
+}
 
 .preview-pane {
-  display: flex; justify-content: center;
+  display: flex;
+  justify-content: center;
   padding: 16px;
-  app-card-view { max-width: 220px; }
+  app-card-view {
+    max-width: 220px;
+  }
   flex-direction: column;
   gap: 12px;
 }
-.preview-country { max-width: 220px; }
-.config-pane { padding: 0 16px 24px; }
+.preview-country {
+  max-width: 220px;
+}
+.config-pane {
+  padding: 0 16px 24px;
+}
 
-.translation-fields { margin-top: 8px; }
-.hint { font-size: 0.8rem; opacity: 0.7; }
+.translation-fields {
+  margin-top: 8px;
+}
+.hint {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
 
 .feast-row {
   display: grid;
@@ -25,26 +50,48 @@ h2 { font-size: 1rem; margin: 20px 0 8px; }
   margin-bottom: 8px;
 }
 
-.submit { margin-top: 24px; }
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 24px;
+  padding: 12px 0;
+  background: var(--ion-background-color, #0b1021);
+  border-top: 1px solid #2b3654;
+
+  .error {
+    margin: 0 0 8px;
+  }
+  .submit {
+    margin: 0;
+  }
+}
 
 @media (min-width: 768px) {
-  ion-content { --overflow: hidden; }
+  ion-content {
+    --overflow: hidden;
+  }
 
   .layout {
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     flex-direction: row;
   }
 
   .preview-pane {
     flex: 0 0 40%;
     align-items: center;
-    background: var(--ion-color-light);
-    app-card-view { max-width: 340px; }
+    justify-content: center;
+    background: #0e152b; // surface-container-low (charte) au lieu du blanc
+    border-right: 1px solid #2b3654; // outline
+    app-card-view {
+      max-width: 340px;
+    }
   }
 
   .config-pane {
     flex: 1;
     overflow-y: auto;
-    padding: 16px 24px 32px;
+    padding: 16px 24px 0; // plus de padding bas : le sticky colle au bord
   }
 }

@@ -21,6 +21,7 @@ export interface CardRequest {
   families: string[];
   translations: TranslationRequest[];
   feastDates: FeastDateRequest[];
+  guessCardEnabled: boolean;
 }
 
 export interface Artist {
@@ -78,4 +79,5 @@ export interface CardAdmin {
   families: string[];
   translations: { locale: string; title: string; subtitle: string | null; description: string | null }[];
   feastDates: { countryCode: string; month: number; day: number }[];
+  guessCardEnabled: boolean;
 }
