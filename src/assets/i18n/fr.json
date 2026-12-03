@@ -591,6 +591,16 @@
     "comingSoon": "Prochainement : {{title}} dès le {{date}}",
     "ended": "Terminé",
     "markDone": "Marquer comme terminé",
-    "fresco": "Fresque"
+    "fresco": "Fresque",
+    "dayAvailable": "Jour {{day}} disponible",
+    "open": "Ouvrir"
+  },
+  "home": {
+    "title": "Nuée de Témoins",
+    "login": "Se connecter",
+    "cta": {
+      "title": "Rejoins la nuée",
+      "text": "Connecte-toi pour collectionner les saints, ouvrir des packs et suivre le calendrier de l'Avent."
+    }
   }
 }

@@ -1,168 +1,223 @@
 :host {
   display: block;
-  padding: 16px 16px 0;
 }
 
 .coming-soon {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  border-radius: 12px;
-  background: var(--ion-color-step-100, #1e1e1e);
-  border: 1px dashed var(--ion-color-medium);
-  font-size: 14px;
-
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--nt-surface-container);
+  border: 1px dashed var(--nt-outline-gold);
+  border-radius: 14px;
+  color: var(--nt-muted);
+  font-size: 0.8rem;
   ion-icon {
-    font-size: 20px;
-    color: var(--ion-color-primary);
-    flex-shrink: 0;
+    color: var(--nt-gold);
   }
 }
 
 .event {
-  margin-bottom: 16px;
-  padding: 14px;
+  padding: 16px;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline);
   border-radius: 16px;
-  background: var(--ion-color-step-50, #1a1a1a);
-  border: 1px solid var(--ion-color-step-150, #333);
 
   header {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: baseline;
     gap: 12px;
     margin-bottom: 10px;
   }
   .titles {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
+    min-width: 0;
   }
   h2 {
     margin: 0;
-    font-size: 18px;
-    font-weight: 700;
+    font-size: 1.25rem;
+    color: var(--nt-gold);
   }
   .count {
-    font-size: 13px;
-    color: var(--ion-color-medium);
-    white-space: nowrap;
-  }
-  .badge {
-    font-size: 11px;
-    padding: 2px 8px;
-    border-radius: 10px;
-    background: var(--ion-color-medium);
-    color: #000;
-  }
-  ion-progress-bar {
-    border-radius: 4px;
-    height: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 }
 
+.badge {
+  padding: 2px 10px;
+  border-radius: 9999px;
+  background: #162a54;
+  border: 1px solid var(--nt-blue);
+  color: #d8e2ff;
+  font-size: 0.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 8px;
+  margin-bottom: 14px;
+  border-radius: 9999px;
+  background: var(--nt-surface);
+  border: 1px solid var(--nt-outline);
+  overflow: hidden;
+  span {
+    display: block;
+    height: 100%;
+    min-width: 6px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #1d4ed8, var(--nt-blue));
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+    transition: width 400ms ease-out;
+  }
+}
+
+/* ---------- Calendrier ---------- */
 .calendar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
-  margin-top: 14px;
-
-  @media (min-width: 576px) {
-    grid-template-columns: repeat(7, 1fr);
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
   }
 }
 
 .day {
   position: relative;
-  aspect-ratio: 1;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 0;
-  border-radius: 12px;
-  border: 1px solid var(--ion-color-step-200, #444);
-  background: var(--ion-color-step-100, #222);
-  color: var(--ion-text-color);
+  gap: 4px;
+  min-height: 38px;
+  padding: 4px;
+  background: var(--nt-surface-low);
+  border: 1px solid var(--nt-outline);
+  border-radius: 10px;
+  color: #a5b4fc;
+  font-family: var(--nt-font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
   cursor: pointer;
+  transition:
+    border-color 150ms ease-out,
+    background 150ms ease-out;
 
-  .num {
-    font-size: 16px;
-    font-weight: 600;
-    line-height: 1;
-  }
   .status {
-    height: 18px;
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    ion-icon {
-      font-size: 16px;
+    font-size: 0.7rem;
+  }
+
+  &.locked {
+    color: var(--nt-muted);
+    cursor: default;
+    opacity: 0.75;
+  }
+
+  &.done {
+    background: #102a24;
+    border-color: rgba(34, 197, 94, 0.6);
+    color: #86efac;
+  }
+
+  &.available {
+    flex-direction: column;
+    gap: 0;
+    border-color: var(--nt-gold);
+    color: var(--nt-on-surface);
+    box-shadow: 0 0 12px rgba(229, 181, 75, 0.25);
+    .open {
+      font-family: var(--ion-font-family);
+      font-size: 0.55rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--nt-gold);
     }
+  }
+
+  &.today:not(.available) {
+    border-color: var(--nt-outline-gold);
+  }
+  &:hover:not(.locked) {
+    border-color: var(--nt-gold);
   }
 
   .fresco-badge {
     position: absolute;
-    top: 4px;
-    right: 4px;
-    font-size: 13px;
-    color: var(--ion-color-warning);
-  }
-
-  &.available {
-    border-color: var(--ion-color-primary);
-    background: color-mix(in srgb, var(--ion-color-primary) 15%, transparent);
-    .num {
-      font-weight: 800;
-    }
-  }
-  &.done {
-    border-color: var(--ion-color-success);
-    background: color-mix(in srgb, var(--ion-color-success) 22%, transparent);
-    .status ion-icon {
-      color: var(--ion-color-success);
-    }
-  }
-  &.locked {
-    cursor: default;
-    opacity: 0.4;
-  }
-  &.today {
-    box-shadow: 0 0 0 2px var(--ion-color-primary);
+    top: 2px;
+    right: 3px;
+    font-size: 0.6rem;
+    color: var(--nt-blue);
   }
 }
 
-.frescos-btn {
-  margin: 0 0 8px;
+/* ---------- Pied : fresques + tutoriel ---------- */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+
+  .frescos-btn {
+    margin: 0;
+    --border-radius: 6px;
+    --border-color: var(--nt-blue);
+    --color: #d8e2ff;
+    --background: rgba(59, 130, 246, 0.1);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 599px) {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    .frescos-btn {
+      width: 100%;
+    }
+    ::ng-deep .replay {
+      justify-content: center;
+    }
+  }
 }
 
+/* ---------- Détail d'un jour (modale) ---------- */
 .day-detail {
-  padding: 20px 20px 28px;
-
+  padding: 20px 16px;
   h3 {
-    margin: 0 0 12px;
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+    color: var(--nt-gold);
     text-transform: capitalize;
   }
   .challenge {
-    font-size: 16px;
+    margin: 0 0 12px;
+    font-size: 0.9rem;
     line-height: 1.5;
-    margin: 0 0 16px;
   }
   .reward {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 0 0 20px;
+    gap: 6px;
+    margin: 0 0 16px;
   }
   .chip {
-    padding: 4px 12px;
-    border-radius: 16px;
-    font-size: 14px;
-    font-weight: 600;
-    background: var(--ion-color-step-100, #222);
-    border: 1px solid var(--ion-color-step-200, #444);
+    padding: 3px 12px;
+    border-radius: 9999px;
+    background: var(--nt-gold-container);
+    border: 1px solid var(--nt-outline-gold);
+    color: var(--nt-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
   }
 }

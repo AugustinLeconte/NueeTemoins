@@ -34,6 +34,7 @@ import {
   timeOutline,
   sparklesOutline,
   personAddOutline,
+  sparkles,
 } from 'ionicons/icons';
 
 import { AppComponent } from './app/app.component';
@@ -75,6 +76,7 @@ addIcons({
   timeOutline,
   sparklesOutline,
   personAddOutline,
+  sparkles,
   // Icônes custom
   'custom-collection': 'assets/icons/mi-collection.svg',
   'custom-packs': 'assets/icons/mi-packs.svg',

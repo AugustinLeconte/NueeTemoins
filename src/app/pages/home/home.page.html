@@ -1,21 +1,42 @@
-<ion-header>
+<ion-header [class.has-nav]="loggedIn() === true">
   <ion-toolbar>
-    <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
+    <span slot="start" class="title-badge"><ion-icon name="sparkles"></ion-icon></span>
+    <ion-title class="app-title">{{ 'home.title' | transloco }}</ion-title>
+    <ion-buttons slot="end">
+      @if (loggedIn() === true) {
+      <app-user-avatar />
+      } @else if (loggedIn() === false) {
+      <ion-button class="login-btn" size="small" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
+      }
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
-  <app-saint-banner />
+<ion-content class="ion-padding" [class.has-nav]="loggedIn() === true">
+  <div class="home">
+    <!-- Public -->
+    <app-saint-banner />
 
-  <app-events-section />
-
-  <div class="replay-wrapper">
-    <ion-button fill="clear" size="small" (click)="tutorial.replay()">
-      <ion-icon slot="start" name="help-circle-outline"></ion-icon>
-      {{ 'tutorial.replay' | transloco }}
-    </ion-button>
+    @if (loggedIn() === true) {
+    <!-- Connecté : calendrier + fresques + tutoriel -->
+    <app-events-section>
+      <button type="button" class="replay" (click)="tutorial.replay()">
+        <ion-icon name="help-circle-outline"></ion-icon>
+        {{ 'tutorial.replay' | transloco }}
+      </button>
+    </app-events-section>
+    } @else if (loggedIn() === false) {
+    <!-- Visiteur : invitation à se connecter -->
+    <section class="cta">
+      <h3>{{ 'home.cta.title' | transloco }}</h3>
+      <p>{{ 'home.cta.text' | transloco }}</p>
+      <ion-button expand="block" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
+    </section>
+    }
   </div>
 </ion-content>
 
-<app-navbar></app-navbar>
+@if (loggedIn() === true) {
+<app-navbar />
 <app-tutorial-overlay />
+}

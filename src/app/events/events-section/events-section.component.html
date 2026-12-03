@@ -11,12 +11,14 @@
           <h2>{{ ev.title }}</h2>
           @if (ev.status === 'ENDED') {
             <span class="badge">{{ 'events.ended' | transloco }}</span>
+          } @else if (availableDay(ev); as n) {
+            <span class="badge">{{ 'events.dayAvailable' | transloco: { day: n } }}</span>
           }
         </div>
         <span class="count">{{ doneCount(ev) }} / {{ ev.days.length }}</span>
       </header>
 
-      <ion-progress-bar [value]="ev.days.length ? doneCount(ev) / ev.days.length : 0"></ion-progress-bar>
+      <div class="bar"><span [style.width.%]="progress(ev)"></span></div>
 
       <div class="calendar">
         @for (d of ev.days; track d.day) {
@@ -35,6 +37,9 @@
                 @case ('LOCKED') {
                   <ion-icon name="lock-closed-outline"></ion-icon>
                 }
+                @case ('AVAILABLE') {
+                  <span class="open">{{ 'events.open' | transloco }}</span>
+                }
               }
             </span>
             @if (d.reward?.frescoId) {
@@ -47,12 +52,15 @@
   }
 }
 
-@if (showFrescos()) {
-  <ion-button class="frescos-btn" fill="outline" size="small" routerLink="/frescos">
-    <ion-icon slot="start" name="extension-puzzle-outline"></ion-icon>
-    {{ 'frescos.title' | transloco }}
-  </ion-button>
-}
+<div class="footer">
+  @if (showFrescos()) {
+    <ion-button class="frescos-btn" fill="outline" size="small" routerLink="/frescos">
+      <ion-icon slot="start" name="extension-puzzle-outline"></ion-icon>
+      {{ 'frescos.title' | transloco }}
+    </ion-button>
+  }
+  <ng-content />
+</div>
 
 <ion-modal [isOpen]="!!selected()" (didDismiss)="selected.set(null)" [initialBreakpoint]="0.5" [breakpoints]="[0, 0.5]">
   <ng-template>

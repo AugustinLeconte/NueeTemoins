@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-events-section',
   standalone: true,
-  imports: [IonButton, IonModal, IonIcon, TranslocoPipe, DatePipe, RouterLink, IonProgressBar],
+  imports: [IonButton, IonModal, IonIcon, TranslocoPipe, DatePipe, RouterLink],
   templateUrl: './events-section.component.html',
   styleUrl: './events-section.component.scss',
 })
@@ -41,5 +41,13 @@ export class EventsSectionComponent implements OnInit {
   done() {
     const s = this.selected()!;
     this.svc.complete(s.event.id, s.day.day).subscribe(() => this.selected.set(null));
+  }
+
+  availableDay(ev: GameEvent): number | null {
+    return ev.days.find((d) => d.state === 'AVAILABLE')?.day ?? null;
+  }
+
+  progress(ev: GameEvent): number {
+    return ev.days.length ? (this.doneCount(ev) / ev.days.length) * 100 : 0;
   }
 }

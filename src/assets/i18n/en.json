@@ -546,6 +546,16 @@
     "comingSoon": "Coming soon: {{title}} starting {{date}}",
     "ended": "Ended",
     "markDone": "Mark as done",
-    "fresco": "Fresco"
+    "fresco": "Fresco",
+    "dayAvailable": "Day {{day}} available",
+    "open": "Open"
+  },
+  "home": {
+    "title": "Cloud of Witnesses",
+    "login": "Log in",
+    "cta": {
+      "title": "Join the cloud",
+      "text": "Log in to collect saints, open packs, and follow the Advent calendar."
+    }
   }
 }

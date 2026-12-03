@@ -39,7 +39,6 @@ type PackSource = 'daily' | 'stock';
     IonButton,
     IonBadge,
     IonSpinner,
-    IonProgressBar,
     CardViewComponent,
     NavbarComponent,
     TranslocoPipe,

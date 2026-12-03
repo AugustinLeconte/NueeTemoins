@@ -71,7 +71,6 @@ export const routes: Routes = [
   },
   {
     path: 'home',
-    canActivate: [authGuard],
     loadComponent: () => import('./pages/home/home.page').then((m) => m.HomePage),
   },
   { path: 'legal/terms', loadComponent: legal, data: { key: 'terms' } },

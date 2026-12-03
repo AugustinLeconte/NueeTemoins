@@ -1,13 +1,80 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.login-btn {
+  --border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cta {
+  padding: 16px;
+  text-align: center;
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 16px;
+  box-shadow: 0 0 24px rgba(229, 181, 75, 0.08);
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 1.05rem;
+    color: var(--nt-gold);
+  }
+  p {
+    margin: 0 0 14px;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--nt-muted);
+  }
+  ion-button {
+    margin: 0;
+    max-width: 280px;
+    margin-inline: auto;
+    --border-radius: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.75rem;
+  }
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  color: var(--nt-blue);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ESPACE POUR LA NAVBAR */
 ion-content {
   --padding-bottom: 80px;
 }
+
+/* Le décalage de la navbar latérale ne s'applique qu'aux connectés */
 @media (min-width: 992px) {
-  :host {
-    display: block;
+  ion-header.has-nav {
     padding-left: 220px;
   }
-  .intro {
-    font-size: 1rem;
-    margin-bottom: 20px;
-  }
+  ion-content.has-nav {
+    --padding-start: 236px;
+  } // 220px de navbar + 16px de marge habituelle
 }

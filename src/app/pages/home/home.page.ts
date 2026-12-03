@@ -1,7 +1,7 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonToolbar } from '@ionic/angular';
+import { IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonTitle, IonToolbar } from '@ionic/angular';
 import { SaintBannerComponent } from '../../saint/saint-banner/saint-banner.component';
 import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.component';
@@ -9,6 +9,9 @@ import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutori
 import { TutorialService } from '../../tutorial/tutorial.service';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { EventsSectionComponent } from '../../events/events-section/events-section.component';
+import { AuthService } from '../../auth/auth.service';
+import { ProfileService } from '../profile/profile.service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -28,12 +31,25 @@ import { EventsSectionComponent } from '../../events/events-section/events-secti
     IonButton,
     IonIcon,
     TranslocoPipe,
+    IonTitle,
     EventsSectionComponent,
+    RouterLink,
   ],
 })
-export class HomePage implements OnInit {
+export class HomePage {
+  private auth = inject(AuthService);
+  private profiles = inject(ProfileService);
   protected tutorial = inject(TutorialService);
+
+  protected loggedIn = signal<boolean | null>(this.profiles.current() ? true : null);
+
   constructor() {}
 
-  ngOnInit() {}
+  async ionViewWillEnter() {
+    try {
+      this.loggedIn.set(await this.auth.isLoggedIn());
+    } catch {
+      this.loggedIn.set(false);
+    }
+  }
 }

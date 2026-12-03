@@ -544,6 +544,16 @@
     "comingSoon": "Próximamente: {{title}} a partir del {{date}}",
     "ended": "Finalizado",
     "markDone": "Marcar como completado",
-    "fresco": "Mural"
+    "fresco": "Mural",
+    "dayAvailable": "Día {{day}} disponible",
+    "open": "Abrir"
+  },
+  "home": {
+    "title": "Nube de Testigos",
+    "login": "Iniciar sesión",
+    "cta": {
+      "title": "Únete a la nube",
+      "text": "Inicia sesión para coleccionar santos, abrir sobres y seguir el calendario de Adviento."
+    }
   }
 }
