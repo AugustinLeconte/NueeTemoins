@@ -2,7 +2,8 @@
   "app-name": "Nuée de Témoins",
   "nav": {
     "home": "Accueil",
-    "more": "Plus"
+    "more": "Plus",
+    "games": "Jeux"
   },
   "home": {
     "title": "Nuée de Témoins",

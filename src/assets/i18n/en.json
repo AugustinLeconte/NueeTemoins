@@ -2,7 +2,8 @@
   "app-name": "Nuée de Témoins",
   "nav": {
     "home": "Home",
-    "more": "More"
+    "more": "More",
+    "games": "Games"
   },
   "home": {
     "title": "Cloud of Witnesses",

@@ -1,99 +1,122 @@
 <nav class="responsive-nav">
-  <a class="desktop-logo" routerLink="/home" (click)="closeMore()" aria-label="Accueil">
+  <a class="desktop-logo" routerLink="/home" (click)="closeMenus()" aria-label="Accueil">
     <img src="assets/images/banner.png" alt="App Logo" class="logo-img" />
   </a>
 
   <div class="nav-links">
-    <!-- Entrées principales (toujours visibles) -->
-    <a routerLink="/home" routerLinkActive="active" class="nav-item home-btn" (click)="closeMore()">
+    <!-- Entrées principales -->
+    <a routerLink="/home" routerLinkActive="active" class="nav-item home-btn" (click)="closeMenus()">
       <ion-icon name="custom-home"></ion-icon>
       <ion-label>{{ 'nav.home' | transloco }}</ion-label>
     </a>
 
-    <a routerLink="/cards" data-tour="collection" routerLinkActive="active" class="nav-item" (click)="closeMore()">
+    <a routerLink="/cards" data-tour="collection" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
       <ion-icon name="custom-collection"></ion-icon>
       <ion-label>{{ 'card-list.collection' | transloco }}</ion-label>
     </a>
 
-    <a routerLink="/packs" data-tour="packs" routerLinkActive="active" class="nav-item" (click)="closeMore()">
+    <a routerLink="/packs" data-tour="packs" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
       <ion-icon name="custom-packs"></ion-icon>
       <ion-label>{{ 'packs.title.default' | transloco }}</ion-label>
     </a>
 
-    <a routerLink="/friends" data-tour="friends" routerLinkActive="active" class="nav-item" (click)="closeMore()">
-      <ion-icon name="custom-friends"></ion-icon>
-      <ion-label>{{ 'friends.title' | transloco }}</ion-label>
-      @if (notifs.friendRequests() > 0) {
-        <ion-badge color="danger">{{ notifs.friendRequests() }}</ion-badge>
-      }
-    </a>
+    <span class="nav-divider primary-divider" aria-hidden="true"></span>
+
+    <!-- Groupe "Jeux" -->
+    <div class="nav-group">
+      <button
+        type="button"
+        class="nav-item group-btn games-btn"
+        data-tour="games"
+        [class.active]="openMenu() === 'games' || isGamesActive()"
+        (click)="toggleMenu('games')"
+      >
+        <ion-icon name="custom-games"></ion-icon>
+        <ion-label>{{ 'nav.games' | transloco }}</ion-label>
+      </button>
+
+      <div class="secondary-links" [class.open]="openMenu() === 'games'">
+        <a
+          routerLink="/minigames/wordle"
+          data-tour="wordle"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeMenus()"
+        >
+          <ion-icon name="custom-wordle"></ion-icon>
+          <ion-label>{{ 'minigames.wordle.title' | transloco }}</ion-label>
+        </a>
+
+        <a
+          routerLink="/minigames/memory"
+          data-tour="memory"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeMenus()"
+        >
+          <ion-icon name="custom-memory"></ion-icon>
+          <ion-label>{{ 'minigames.memory.title' | transloco }}</ion-label>
+        </a>
+
+        <a
+          routerLink="/minigames/guess-card"
+          data-tour="guess-card"
+          routerLinkActive="active"
+          class="nav-item"
+          (click)="closeMenus()"
+        >
+          <ion-icon name="custom-guess-card"></ion-icon>
+          <ion-label>{{ 'minigames.guessCard.title' | transloco }}</ion-label>
+        </a>
+      </div>
+    </div>
 
     <span class="nav-divider primary-divider" aria-hidden="true"></span>
 
-    <!-- Bouton "Plus" (mobile uniquement) -->
-    <button
-      type="button"
-      class="nav-item more-btn"
-      [class.active]="moreOpen() || isSecondaryActive()"
-      (click)="toggleMore()"
-    >
-      <ion-icon name="ellipsis-horizontal"></ion-icon>
-      <ion-label>{{ 'nav.more' | transloco }}</ion-label>
-    </button>
-
-    <!-- Entrées secondaires : popup sur mobile, liste normale sur desktop -->
-    <div class="secondary-links" [class.open]="moreOpen()">
-      <a
-        routerLink="/minigames/wordle"
-        data-tour="wordle"
-        routerLinkActive="active"
-        class="nav-item"
-        (click)="closeMore()"
+    <!-- Groupe "Plus" -->
+    <div class="nav-group">
+      <button
+        type="button"
+        class="nav-item group-btn more-btn"
+        [class.active]="openMenu() === 'more' || isMoreActive()"
+        (click)="toggleMenu('more')"
       >
-        <ion-icon name="custom-wordle"></ion-icon>
-        <ion-label>{{ 'minigames.wordle.title' | transloco }}</ion-label>
-      </a>
+        <ion-icon name="ellipsis-horizontal"></ion-icon>
+        <ion-label>{{ 'nav.more' | transloco }}</ion-label>
+        <!-- Les demandes d'amis sont maintenant cachées dans "Plus" -->
+        @if (notifs.friendRequests() > 0) {
+          <ion-badge color="danger">{{ notifs.friendRequests() }}</ion-badge>
+        }
+      </button>
 
-      <a
-        routerLink="/minigames/memory"
-        data-tour="memory"
-        routerLinkActive="active"
-        class="nav-item"
-        (click)="closeMore()"
-      >
-        <ion-icon name="custom-memory"></ion-icon>
-        <ion-label>{{ 'minigames.memory.title' | transloco }}</ion-label>
-      </a>
-
-      <a
-        routerLink="/minigames/guess-card"
-        routerLinkActive="active"
-        data-tour="guess-card"
-        class="nav-item"
-        (click)="closeMore()"
-      >
-        <ion-icon name="custom-guess-card"></ion-icon>
-        <ion-label>{{ 'minigames.guessCard.title' | transloco }}</ion-label>
-      </a>
-
-      <span class="nav-divider" aria-hidden="true"></span>
-
-      <a routerLink="/shop" data-tour="shop" routerLinkActive="active" class="nav-item" (click)="closeMore()">
-        <ion-icon name="custom-shop"></ion-icon>
-        <ion-label>{{ 'shop.title' | transloco }}</ion-label>
-      </a>
-
-      @if (profiles.hasRole('ADMIN') || profiles.hasRole('TRANSLATOR')) {
-        <a routerLink="/admin" data-tour="admin" routerLinkActive="active" class="nav-item" (click)="closeMore()">
-          <ion-icon name="custom-admin"></ion-icon>
-          <ion-label>Admin</ion-label>
+      <div class="secondary-links" [class.open]="openMenu() === 'more'">
+        <a routerLink="/friends" data-tour="friends" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
+          <ion-icon name="custom-friends"></ion-icon>
+          <ion-label>{{ 'friends.title' | transloco }}</ion-label>
+          @if (notifs.friendRequests() > 0) {
+            <ion-badge color="danger">{{ notifs.friendRequests() }}</ion-badge>
+          }
         </a>
-      }
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <a routerLink="/shop" data-tour="shop" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
+          <ion-icon name="custom-shop"></ion-icon>
+          <ion-label>{{ 'shop.title' | transloco }}</ion-label>
+        </a>
+
+        @if (profiles.hasRole('ADMIN') || profiles.hasRole('TRANSLATOR')) {
+          <a routerLink="/admin" data-tour="admin" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
+            <ion-icon name="custom-admin"></ion-icon>
+            <ion-label>Admin</ion-label>
+          </a>
+        }
+      </div>
     </div>
   </div>
 
-  <!-- Fond cliquable pour fermer le popup (mobile) -->
-  @if (moreOpen()) {
-    <div class="more-backdrop" (click)="closeMore()"></div>
+  <!-- Fond cliquable pour fermer les popups (mobile) -->
+  @if (openMenu()) {
+    <div class="more-backdrop" (click)="closeMenus()"></div>
   }
 </nav>

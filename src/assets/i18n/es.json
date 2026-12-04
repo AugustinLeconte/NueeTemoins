@@ -2,7 +2,8 @@
   "app-name": "Nube de Testigos",
   "nav": {
     "home": "Inicio",
-    "more": "Más"
+    "more": "Más",
+    "games": "Juegos"
   },
   "home": {
     "title": "Nube de Testigos",

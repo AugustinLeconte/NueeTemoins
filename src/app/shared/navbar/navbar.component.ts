@@ -3,10 +3,12 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { IonIcon, IonLabel, IonBadge } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { addIcons } from 'ionicons';
-import { ellipsisHorizontal } from 'ionicons/icons';
+import { ellipsisHorizontal, gameControllerOutline } from 'ionicons/icons';
 import { NotificationsService } from '../../notifications/notifications.service';
 import { TutorialService } from '../../tutorial/tutorial.service';
 import { ProfileService } from '../../pages/profile/profile.service';
+
+type NavMenu = 'games' | 'more' | null;
 
 @Component({
   selector: 'app-navbar',
@@ -20,33 +22,45 @@ export class NavbarComponent {
   private tutorial = inject(TutorialService);
   protected profiles = inject(ProfileService);
 
-  moreOpen = signal(false);
+  openMenu = signal<NavMenu>(null);
 
-  private secondaryRoutes = ['/minigames/wordle', '/minigames/memory', '/minigames/guess-card', '/shop'];
+  private gamesRoutes = ['/minigames'];
+  private moreRoutes = ['/friends', '/shop', '/admin'];
 
   constructor() {
+    addIcons({ ellipsisHorizontal, gameControllerOutline });
     this.notifs.start();
 
     effect(() => {
       const force = this.tutorial.forceMore();
-      untracked(() => this.moreOpen.set(force));
+      untracked(() => {
+        if (force) {
+          this.openMenu.set('more');
+        } else if (this.openMenu() === 'more') {
+          this.openMenu.set(null);
+        }
+      });
     });
   }
 
-  toggleMore() {
-    this.moreOpen.update((v) => !v);
+  toggleMenu(menu: Exclude<NavMenu, null>) {
+    this.openMenu.update((current) => (current === menu ? null : menu));
   }
 
-  closeMore() {
-    this.moreOpen.set(false);
+  closeMenus() {
+    this.openMenu.set(null);
   }
 
-  isSecondaryActive(): boolean {
-    return this.secondaryRoutes.some((r) => this.router.url.startsWith(r));
+  isGamesActive(): boolean {
+    return this.gamesRoutes.some((r) => this.router.url.startsWith(r));
+  }
+
+  isMoreActive(): boolean {
+    return this.moreRoutes.some((r) => this.router.url.startsWith(r));
   }
 
   @HostListener('document:keydown.escape')
   onEscape() {
-    this.closeMore();
+    this.closeMenus();
   }
 }

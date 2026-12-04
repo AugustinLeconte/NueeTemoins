@@ -37,6 +37,14 @@
     display: none;
   } // mobile : masqué
 
+  .nav-group {
+    display: contents;
+  }
+
+  .group-label {
+    display: none;
+  }
+
   /* ---------- Item ---------- */
   .nav-item {
     position: relative;
@@ -192,9 +200,26 @@
       margin: 8px 4px;
     }
 
-    .more-btn,
+    .group-btn,
     .more-backdrop {
       display: none;
+    }
+
+    .nav-group {
+      display: block;
+      flex: unset;
+      height: auto;
+    }
+
+    .group-label {
+      display: block;
+      padding: 4px 14px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--nt-muted);
     }
 
     .secondary-links {

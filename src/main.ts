@@ -87,6 +87,7 @@ addIcons({
   'custom-guess-card': 'assets/icons/mi-guess-card.svg',
   'custom-admin': 'assets/icons/mi-admin.svg',
   'custom-home': 'assets/icons/mi-home.svg',
+  'custom-games': 'assets/icons/mi-games.svg',
 });
 
 const ref = new URLSearchParams(location.search).get('ref');
