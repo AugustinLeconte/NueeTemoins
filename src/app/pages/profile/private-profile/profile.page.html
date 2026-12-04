@@ -32,7 +32,7 @@
 
         <div class="level">@if (progress(); as p) { <app-level-bar [progress]="p" /> }</div>
 
-        <div class="patron">
+        <div class="patron-slot">
           <app-patron-picker [current]="profile()?.patronCardId ?? null" (changed)="onPatronChanged($event)" />
         </div>
 

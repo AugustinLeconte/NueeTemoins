@@ -1,45 +1,48 @@
 <h3 class="label">{{ 'profile.patron.title' | transloco }}</h3>
 
 @if (current()) {
-  <div class="current">
-    <strong>{{ currentName() }}</strong>
-    <button
-      type="button"
-      class="remove"
-      [disabled]="saving()"
-      [attr.aria-label]="'profile.patron.remove' | transloco"
-      (click)="clear()"
-    >
-      ✕
-    </button>
-  </div>
-} @else {
-  <p class="none">{{ 'profile.patron.none' | transloco }}</p>
-
-  <div class="answer">
-    <input
-      class="input"
-      type="text"
-      autocomplete="off"
-      [value]="query()"
-      [placeholder]="'profile.patron.placeholder' | transloco"
-      (input)="onInput($any($event.target).value)"
-      (keydown.enter)="save()"
-    />
-    @if (suggestions().length) {
-      <ul class="suggest">
-        @for (n of suggestions(); track n.id) {
-          <li>
-            <button type="button" (click)="pick(n)">{{ n.name }}</button>
-          </li>
-        }
-      </ul>
+  <div class="patron-card" [class.busy]="saving()">
+    @if (patron(); as p) {
+      @if (p.imageUrl) {
+        <img class="art" [src]="p.imageUrl" [alt]="p.name" />
+      }
+      <div class="info">
+        <strong class="name">{{ p.name }}</strong>
+        <button type="button" class="ghost" [disabled]="saving()" (click)="clear()">
+          {{ 'profile.patron.remove' | transloco }}
+        </button>
+      </div>
+    } @else {
+      <div class="art skeleton"></div>
+      <div class="info"><div class="skeleton line"></div></div>
     }
   </div>
-
-  <div class="actions">
-    <button class="submit" [disabled]="saving() || !selected()" (click)="save()">
-      {{ 'profile.patron.save' | transloco }}
-    </button>
+} @else {
+  <div class="empty">
+    <div class="frame" aria-hidden="true">✦</div>
+    <div class="search">
+      <p class="none">{{ 'profile.patron.none' | transloco }}</p>
+      <div class="field">
+        <input
+          class="input"
+          type="text"
+          autocomplete="off"
+          [disabled]="saving()"
+          [value]="query()"
+          [placeholder]="'profile.patron.placeholder' | transloco"
+          (input)="onInput($any($event.target).value)"
+          (keydown.enter)="pickFirst()"
+        />
+        @if (suggestions().length) {
+          <ul class="suggest">
+            @for (n of suggestions(); track n.id) {
+              <li>
+                <button type="button" (click)="pick(n)">{{ n.name }}</button>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
   </div>
 }

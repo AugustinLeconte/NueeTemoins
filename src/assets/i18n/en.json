@@ -119,7 +119,16 @@
       "experience": "XP",
       "max": "Max level"
     },
-    "logout": "Log out"
+    "logout": "Log out",
+    "rank": {
+      "0": "Pilgrim",
+      "1": "Disciple",
+      "2": "Witness",
+      "3": "Apostle",
+      "4": "Doctor",
+      "5": "Saint",
+      "next": "Next title:"
+    }
   },
   "saints": "saints",
   "saint": {

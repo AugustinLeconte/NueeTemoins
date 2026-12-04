@@ -1,8 +1,8 @@
 import { firstValueFrom } from 'rxjs';
 import { CardName, GuessCardService } from '../../minigames/guess-card/guess-card.service';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
-import { Component, computed, inject, input, OnInit, output, signal } from '@angular/core';
-import { ProfileService } from '../profile.service';
+import { Component, computed, effect, inject, input, OnInit, output, signal } from '@angular/core';
+import { PatronSummary, ProfileService } from '../profile.service';
 import { norm } from '../../minigames/minigame.model';
 
 @Component({
@@ -23,19 +23,28 @@ export class PatronPickerComponent implements OnInit {
 
   names = signal<CardName[]>([]);
   query = signal('');
-  selected = signal<CardName | null>(null);
+  patron = signal<PatronSummary | null>(null);
   saving = signal(false);
-
-  currentName = computed(() => this.names().find((n) => n.id === this.current())?.name ?? null);
 
   suggestions = computed(() => {
     const q = norm(this.query());
-    if (!q || this.selected()) return [];
+    if (!q) return [];
     return this.names()
       .filter((n) => norm(n.name).includes(q))
       .sort((a, b) => +norm(b.name).startsWith(q) - +norm(a.name).startsWith(q))
       .slice(0, 6);
   });
+
+  constructor() {
+    // Recharge le résumé (nom + image) quand le saint patron change
+    effect(() => {
+      if (!this.current()) {
+        this.patron.set(null);
+        return;
+      }
+      this.profiles.getPatron(this.lang).subscribe((p) => this.patron.set(p));
+    });
+  }
 
   ngOnInit() {
     this.cards.cards(this.lang).subscribe((n) => this.names.set(n));
@@ -43,28 +52,25 @@ export class PatronPickerComponent implements OnInit {
 
   onInput(v: string) {
     this.query.set(v);
-    this.selected.set(null);
+  }
+  pickFirst() {
+    const s = this.suggestions()[0];
+    if (s) this.pick(s);
   }
   pick(n: CardName) {
-    this.selected.set(n);
-    this.query.set(n.name);
-  }
-
-  save() {
-    const n = this.selected();
-    if (n) this.apply(n.id);
+    this.apply(n.id);
   }
   clear() {
     this.apply(null);
   }
 
   private async apply(id: string | null) {
+    if (this.saving()) return;
     this.saving.set(true);
     try {
       await firstValueFrom(this.profiles.setPatron(id));
       this.changed.emit(id);
       this.query.set('');
-      this.selected.set(null);
     } finally {
       this.saving.set(false);
     }

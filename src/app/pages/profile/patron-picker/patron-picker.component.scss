@@ -1,78 +1,168 @@
-.suggest {
-  position: absolute;
-  top: 46px;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  margin: 0;
-  padding: 4px 0;
-  list-style: none;
-  background: var(--nt-surface-high);
-  border: 1px solid var(--nt-outline-gold);
-  border-radius: 8px;
-  max-height: 220px;
-  overflow-y: auto;
-  button {
-    width: 100%;
-    text-align: left;
-    padding: 8px 12px;
-    background: transparent;
-    border: 0;
-    color: var(--ion-text-color);
-    font-size: 0.95rem;
-  }
-  button:hover {
-    background: rgba(229, 181, 75, 0.12);
-  }
+:host {
+  display: block;
 }
 
 .label {
-  margin: 0 0 4px;
+  margin: 0 0 8px;
   font-family: 'Inter', sans-serif;
   font-size: 0.65rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--nt-muted);
-}
-.current strong {
-  font-family: var(--nt-font-display);
-  font-size: 1.1rem;
   color: var(--nt-gold);
+}
+
+/* ---------- Saint choisi ---------- */
+.patron-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: opacity 150ms ease-out;
+  &.busy {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+.art {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 63 / 88;
+  object-fit: cover;
+  border: 2px solid var(--nt-gold);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(229, 181, 75, 0.3);
+}
+.info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.name {
+  font-family: var(--nt-font-display);
+  font-size: 1.15rem;
+  line-height: 1.2;
+  color: var(--nt-on-surface);
+}
+.ghost {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: transparent;
+  border: 1px solid var(--nt-outline-gold);
+  color: var(--nt-muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 150ms ease-out;
+  &:hover:not(:disabled) {
+    color: var(--nt-gold);
+    border-color: var(--nt-gold);
+    background: rgba(229, 181, 75, 0.08);
+  }
+}
+.skeleton {
+  background: var(--nt-outline);
+  opacity: 0.5;
+  animation: pulse 1.2s ease-in-out infinite;
+  &.line {
+    width: 120px;
+    height: 14px;
+    border-radius: 6px;
+  }
+}
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------- Aucun saint ---------- */
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.frame {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  aspect-ratio: 63 / 88;
+  border: 2px dashed var(--nt-outline-gold);
+  border-radius: 10px;
+  color: var(--nt-gold);
+  font-size: 1.2rem;
+  opacity: 0.7;
+  background: radial-gradient(circle at 50% 35%, rgba(229, 181, 75, 0.15), transparent 70%);
+}
+.search {
+  flex: 1;
+  min-width: 0;
 }
 .none {
   margin: 0 0 8px;
   color: var(--nt-muted);
   font-size: 0.85rem;
 }
-
-.submit {
-  padding: 10px 16px;
-  border: 0;
-  border-radius: 8px;
-  font-weight: 700;
-  background: var(--nt-gold);
-  color: #261900;
-  &:disabled {
-    opacity: 0.5;
-  }
-}
-
-.answer {
+.field {
   position: relative;
-} // nécessaire pour que .suggest (position: absolute) s'ancre sur l'input
-.actions {
-  margin-top: 0.75rem;
 }
-
 .input {
-  border: 1px solid var(--nt-outline);
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
   background: var(--nt-surface-low);
+  border: 1px solid var(--nt-outline);
+  border-radius: 10px;
+  color: var(--nt-on-surface);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+  transition:
+    border-color 150ms ease-out,
+    box-shadow 150ms ease-out;
+  &::placeholder {
+    color: var(--nt-muted);
+    opacity: 0.8;
+  }
   &:focus {
     border-color: var(--nt-gold);
+    box-shadow: 0 0 0 3px rgba(229, 181, 75, 0.18);
   }
 }
-.remove {
-  margin-left: auto;
-  color: var(--nt-muted);
+
+.suggest {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--nt-surface-high);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  max-height: 240px;
+  overflow-y: auto;
+  button {
+    width: 100%;
+    text-align: left;
+    padding: 9px 12px;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    color: var(--nt-on-surface);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    transition: background 150ms ease-out;
+    &:hover {
+      background: rgba(229, 181, 75, 0.14);
+      color: var(--nt-gold);
+    }
+  }
 }

@@ -6,6 +6,12 @@ import { LanguageService } from '../../i18n/language.service';
 
 export type Role = 'USER' | 'TRANSLATOR' | 'ADMIN';
 
+export interface PatronSummary {
+  id: string;
+  name: string;
+  imageUrl: string | null;
+}
+
 export interface Profile {
   pseudo: string;
   country: string;
@@ -38,6 +44,10 @@ export class ProfileService {
     return this.http
       .put<void>(`${environment.api}profile/terms`, {})
       .pipe(tap(() => this._current.update((p) => p && { ...p, termsAccepted: true })));
+  }
+
+  getPatron(lang: string) {
+    return this.http.get<PatronSummary | null>(`${environment.api}profile/patron`, { params: { lang } });
   }
 
   get() {

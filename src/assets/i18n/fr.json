@@ -119,6 +119,15 @@
       "experience": "XP",
       "max": "Niveau maximum"
     },
+    "rank": {
+      "0": "Pèlerin",
+      "1": "Disciple",
+      "2": "Témoin",
+      "3": "Apôtre",
+      "4": "Docteur",
+      "5": "Saint",
+      "next": "Prochain titre :"
+    },
     "logout": "Se déconnecter"
   },
   "saints": "saints",

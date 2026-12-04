@@ -121,7 +121,8 @@ h2 {
 }
 
 .level,
-.patron {
+.patron,
+.patron-slot {
   align-self: stretch;
   margin-top: 12px;
 }
@@ -136,6 +137,13 @@ h2 {
   background: var(--nt-gold-container);
   border: 1px solid var(--nt-outline-gold);
   border-radius: 12px;
+}
+.patron-slot {
+  padding: 12px;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), transparent 60%), var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-gold);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(229, 181, 75, 0.08);
 }
 
 dl {
