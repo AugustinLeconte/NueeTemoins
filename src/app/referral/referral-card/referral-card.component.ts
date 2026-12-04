@@ -21,7 +21,14 @@ export class ReferralCardComponent implements OnInit {
   data = signal<ReferralOverview | null>(null);
   failed = signal(false);
   copied = signal<'code' | 'link' | null>(null);
-  link = computed(() => (this.data() ? `${location.origin}/?ref=${this.data()!.code}` : ''));
+  link = computed(() =>
+    this.data() ? `${location.origin}/?ref=${this.data()!.code}&lang=${this.i18n.getActiveLang()}` : '',
+  );
+
+  shareMessage = computed(() => {
+    const text = this.i18n.translate('referral.share-text');
+    return `${text} ${this.link()}`;
+  });
 
   constructor() {
     addIcons({ copyOutline, checkmark, shareSocialOutline });
@@ -36,7 +43,7 @@ export class ReferralCardComponent implements OnInit {
   }
 
   async copy(kind: 'code' | 'link') {
-    const text = kind === 'code' ? this.data()!.code : this.link();
+    const text = kind === 'code' ? this.data()!.code : this.shareMessage();
     try {
       await navigator.clipboard.writeText(text);
       this.copied.set(kind);

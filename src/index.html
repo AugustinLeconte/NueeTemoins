@@ -1,10 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
     <title>Nuée de Témoins</title>
 
+    <script>
+      try {
+        var m = localStorage.getItem('theme-mode');
+        var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('ion-palette-dark', dark);
+      } catch (e) {}
+    </script>
+
     <base href="/" />
+
+    <meta
+      name="description"
+      content="Collectionne des cartes de saints, apprends à mieux les connaître et progresse grâce à des mini-jeux. Rejoins la Nuée de Témoins !"
+    />
+    <meta name="theme-color" content="#0B1021" />
+    <link rel="canonical" href="https://nuee-de-temoins.fr/" />
 
     <meta name="color-scheme" content="light dark" />
     <meta
@@ -14,7 +29,28 @@
     <meta name="format-detection" content="telephone=no" />
     <meta name="msapplication-tap-highlight" content="no" />
 
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nuée de Témoins" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Nuée de Témoins : collectionne les saints" />
+    <meta
+      property="og:description"
+      content="Collectionne des cartes de saints, apprends à mieux les connaître et progresse grâce à des mini-jeux."
+    />
+    <meta property="og:url" content="https://nuee-de-temoins.fr/" />
+    <meta property="og:image" content="https://nuee-de-temoins.fr/assets/images/logo.png" />
+    <meta property="og:image:alt" content="Logo de Nuée de Témoins" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Nuée de Témoins : collectionne les saints" />
+    <meta
+      name="twitter:description"
+      content="Collectionne des cartes de saints, apprends à mieux les connaître et progresse grâce à des mini-jeux."
+    />
+    <meta name="twitter:image" content="https://nuee-de-temoins.fr/assets/images/logo.png" />
+
     <link rel="icon" type="image/png" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
     <link rel="preload" as="image" href="assets/images/saints-bg.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,11 +74,3 @@
     <app-root></app-root>
   </body>
 </html>
-
-<script>
-  try {
-    var m = localStorage.getItem('theme-mode');
-    var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-    document.documentElement.classList.toggle('ion-palette-dark', dark);
-  } catch (e) {}
-</script>

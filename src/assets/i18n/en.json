@@ -277,10 +277,10 @@
     "pack": "pack",
     "packs": "packs",
     "copy-code": "Copy code",
-    "copy-link": "Copy link",
+    "copy-link": "Copy invitation",
     "copied": "Copied!",
     "share": "Share",
-    "share-text": "Join me on Nuée de Témoins and collect the saints!",
+    "share-text": "Join me on Nuée de Témoins to collect saints and get to know them better!",
     "invited": "Invited friends",
     "none": "No invited friends yet.",
     "error": "Unable to load referrals."
