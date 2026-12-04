@@ -435,6 +435,24 @@
       "won": "Well done!",
       "wonDetail": "Completed in {{moves}} moves",
       "movesShort": "moves"
+    },
+    "ranking": {
+      "title": "Leaderboard",
+      "notRankedGame": "{{count}} more game(s) to be ranked here.",
+      "plays": "{{count}} games",
+      "totalPlays": "{{count}} games in total",
+      "attempts": "{{n}} moves",
+      "top": "Top {{n}}",
+      "you": "You",
+      "byGame": "Ranking by game",
+      "empty": "Nobody is ranked yet.",
+      "descriptionOverall": "Overall ranking across all minigames. Each game carries equal weight. Minimum {{min}} games in each game to be ranked.",
+      "notRanked": "{{count}} more game(s) to play to appear in the overall ranking.",
+      "games": {
+        "WORDLE": "Wordle",
+        "MEMORY": "Memory",
+        "GUESS_CARD": "Guess the card"
+      }
     }
   },
   "frescos": {

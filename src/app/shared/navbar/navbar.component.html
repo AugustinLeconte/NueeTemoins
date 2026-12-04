@@ -69,6 +69,10 @@
           <ion-label>{{ 'minigames.guessCard.title' | transloco }}</ion-label>
         </a>
       </div>
+      <a routerLink="/ranking" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
+        <ion-icon name="custom-ranking"></ion-icon>
+        <ion-label>{{ 'minigames.ranking.title' | transloco }}</ion-label>
+      </a>
     </div>
 
     <span class="nav-divider primary-divider" aria-hidden="true"></span>

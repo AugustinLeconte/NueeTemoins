@@ -92,6 +92,7 @@ addIcons({
   'custom-admin': 'assets/icons/mi-admin.svg',
   'custom-home': 'assets/icons/mi-home.svg',
   'custom-games': 'assets/icons/mi-games.svg',
+  'custom-ranking': 'assets/icons/mi-leaderboard.svg',
 });
 
 const ref = new URLSearchParams(location.search).get('ref');

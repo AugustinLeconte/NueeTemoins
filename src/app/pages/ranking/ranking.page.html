@@ -1,0 +1,133 @@
+<ion-header>
+  <ion-toolbar>
+    <span slot="start" class="title-badge"><ion-icon name="custom-ranking"></ion-icon></span>
+    <ion-title class="app-title">{{ 'minigames.ranking.title' | transloco }}</ion-title>
+    <ion-buttons slot="end"><app-user-avatar /></ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (data(); as d) {
+  <section class="panel ranking">
+    <p class="intro">{{ 'minigames.ranking.descriptionOverall' | transloco: { min: d.overall.minPlays } }}</p>
+
+    <!-- ===== Podium général ===== -->
+    @if (d.overall.top.length) {
+    <div class="podium">
+      @if (d.overall.top[0]; as e) {
+      <ng-container *ngTemplateOutlet="pcard; context: { $implicit: e, area: 'first' }"></ng-container>
+      } @if (d.overall.top[1]; as e) {
+      <ng-container *ngTemplateOutlet="pcard; context: { $implicit: e, area: 'second' }"></ng-container>
+      } @if (d.overall.top[2]; as e) {
+      <ng-container *ngTemplateOutlet="pcard; context: { $implicit: e, area: 'third' }"></ng-container>
+      }
+    </div>
+    } @else {
+    <p class="empty">{{ 'minigames.ranking.empty' | transloco }}</p>
+    }
+
+    <!-- ===== Ma position générale (si hors podium) ===== -->
+    @if (d.overall.me; as me) { @if (me.rank > 3) {
+    <div class="me-row">
+      <span class="rank" [attr.data-rank]="me.rank">{{ me.rank }}</span>
+      <span class="avatar">{{ initial(me.player) }}</span>
+      <span class="player link" [routerLink]="['/profile']">{{ me.player }}</span>
+      <span class="badge-you">{{ 'minigames.ranking.you' | transloco }}</span>
+      <span class="me-chips">
+        @for (g of games; track g) {
+        <span class="chip">
+          <ion-icon [name]="icon[g]"></ion-icon>
+          {{ me.gameRanks[g] ? ordinal(me.gameRanks[g]) : '–' }}
+        </span>
+        }
+      </span>
+      <span class="me-plays">{{ 'minigames.ranking.plays' | transloco: { count: me.plays } }}</span>
+    </div>
+    } } @else {
+    <p class="notice">{{ 'minigames.ranking.notRanked' | transloco: { count: d.overall.remaining } }}</p>
+    }
+
+    <!-- ===== Classement par jeu ===== -->
+    <h3 class="section-title">{{ 'minigames.ranking.byGame' | transloco }}</h3>
+    <div class="games">
+      @for (g of games; track g) { @if (d.byGame[g]; as r) {
+      <section class="leaderboard">
+        <header class="lb-head">
+          <h3>
+            <ion-icon [name]="icon[g]"></ion-icon>
+            {{ 'minigames.ranking.games.' + g | transloco }}
+          </h3>
+        </header>
+
+        <ul>
+          @for (e of r.top; track e.rank) {
+          <li [class.mine]="isMine(e)">
+            <ng-container *ngTemplateOutlet="gline; context: { $implicit: e }"></ng-container>
+          </li>
+          } @empty {
+          <li class="empty">{{ 'minigames.ranking.empty' | transloco }}</li>
+          } @if (r.me; as me) { @if (me.rank > 3) {
+          <li class="mine gap">
+            <ng-container *ngTemplateOutlet="gline; context: { $implicit: me }"></ng-container>
+          </li>
+          } }
+        </ul>
+
+        @if (!r.me) {
+        <p class="lb-note">
+          {{ 'minigames.ranking.notRankedGame' | transloco: { count: remaining(r.minPlays, r.myPlays) } }}
+        </p>
+        }
+      </section>
+      } }
+    </div>
+  </section>
+  } @else if (!loading()) {
+  <p class="empty">{{ 'minigames.errors.ERROR' | transloco }}</p>
+  }
+
+  <!-- Espace pour que la navbar flottante ne cache pas le bas de page -->
+  <div class="nav-spacer"></div>
+</ion-content>
+
+<app-navbar></app-navbar>
+
+<!-- Carte du podium -->
+<ng-template #pcard let-e let-area="area">
+  <article class="pcard" [attr.data-area]="area" [class.mine]="isMine(e)">
+    @if (area === 'first') {
+    <ion-icon name="trophy" class="crown"></ion-icon>
+    }
+    <div class="phead">
+      <span class="rank-badge">{{ e.rank }}</span>
+      <span class="avatar big">{{ initial(e.player) }}</span>
+    </div>
+    <span class="pname link" [routerLink]="link(e.player)">{{ e.player }}</span>
+    <small class="pmeta">
+      {{ 'minigames.ranking.totalPlays' | transloco: { count: e.plays } }} · {{ e.score }} XP
+    </small>
+
+    <div class="tiles">
+      @for (g of games; track g) {
+      <div class="tile" [attr.title]="'minigames.ranking.games.' + g | transloco">
+        <ion-icon [name]="icon[g]"></ion-icon>
+        <strong>{{ e.gameRanks[g] ? ordinal(e.gameRanks[g]) : '–' }}</strong>
+      </div>
+      }
+    </div>
+  </article>
+</ng-template>
+
+<!-- Ligne d'un classement par jeu -->
+<ng-template #gline let-e>
+  <span class="rank" [attr.data-rank]="e.rank">{{ e.rank }}</span>
+  <span class="avatar">{{ initial(e.player) }}</span>
+  <span class="player link" [routerLink]="link(e.player)">{{ e.player }}</span>
+  <span class="gstats">
+    <strong>{{ 'minigames.ranking.attempts' | transloco: { n: e.avgAttempts ?? '–' } }}</strong>
+    <small>
+      {{ e.avgDurationMs != null ? time(e.avgDurationMs) : '–' }} · {{ 'minigames.ranking.plays' | transloco: { count:
+      e.plays } }}
+    </small>
+  </span>
+</ng-template>

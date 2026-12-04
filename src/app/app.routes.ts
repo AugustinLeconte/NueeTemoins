@@ -63,6 +63,7 @@ export const routes: Routes = [
   },
   {
     path: 'friends',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/friends/friends.page').then((m) => m.FriendsPage),
   },
   {
@@ -81,6 +82,12 @@ export const routes: Routes = [
   { path: 'contact', loadComponent: legal, data: { key: 'contact' } },
   {
     path: 'frescos',
+    canActivate: [authGuard],
     loadComponent: () => import('./pages/frescos/frescos.page').then((m) => m.FrescosPage),
+  },
+  {
+    path: 'ranking',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/ranking/ranking.page').then((m) => m.RankingPage),
   },
 ];

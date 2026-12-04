@@ -435,6 +435,24 @@
       "won": "Bravo !",
       "wonDetail": "Terminé en {{moves}} coups",
       "movesShort": "coups"
+    },
+    "ranking": {
+      "title": "Classement",
+      "notRankedGame": "Encore {{count}} partie(s) pour être classé ici.",
+      "plays": "{{count}} parties",
+      "totalPlays": "{{count}} parties au total",
+      "attempts": "{{n}} coups",
+      "top": "Top {{n}}",
+      "you": "Vous",
+      "byGame": "Classement par jeu",
+      "empty": "Personne n'est encore classé.",
+      "descriptionOverall": "Classement général sur l'ensemble des mini-jeux. Chaque jeu compte autant. Minimum {{min}} parties dans chaque jeu pour être classé.",
+      "notRanked": "Encore {{count}} partie(s) à jouer pour apparaître au classement général.",
+      "games": {
+        "WORDLE": "Wordle",
+        "MEMORY": "Memory",
+        "GUESS_CARD": "Devine la carte"
+      }
     }
   },
   "frescos": {

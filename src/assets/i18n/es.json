@@ -435,6 +435,24 @@
       "won": "¡Bravo!",
       "wonDetail": "Terminado en {{moves}} movimientos",
       "movesShort": "movimientos"
+    },
+    "ranking": {
+      "title": "Tabla",
+      "notRankedGame": "{{count}} partida(s) más para entrar en esta tabla.",
+      "plays": "{{count}} partidas",
+      "totalPlays": "{{count}} partidas en total",
+      "attempts": "{{n}} movimientos",
+      "top": "Top {{n}}",
+      "you": "Tú",
+      "byGame": "Tabla por juego",
+      "empty": "Aún no hay nadie en la tabla.",
+      "descriptionOverall": "Tabla general de todos los minijuegos. Cada juego vale lo mismo. Mínimo {{min}} partidas en cada juego para entrar en la tabla.",
+      "notRanked": "{{count}} partida(s) más por jugar para aparecer en la tabla general.",
+      "games": {
+        "WORDLE": "Wordle",
+        "MEMORY": "Memory",
+        "GUESS_CARD": "Adivina la carta"
+      }
     }
   },
   "frescos": {
