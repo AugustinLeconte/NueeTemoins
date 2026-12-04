@@ -1,9 +1,10 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { EventDay, EventsService, GameEvent } from '../events.service';
 import { IonButton, IonIcon, IonModal, IonProgressBar } from '@ionic/angular';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-events-section',
@@ -13,6 +14,8 @@ import { RouterLink } from '@angular/router';
   styleUrl: './events-section.component.scss',
 })
 export class EventsSectionComponent implements OnInit {
+  private transloco = inject(TranslocoService);
+  lang = toSignal(this.transloco.langChanges$, { initialValue: this.transloco.getActiveLang() });
   svc = inject(EventsService);
   selected = signal<{ event: GameEvent; day: EventDay } | null>(null);
 

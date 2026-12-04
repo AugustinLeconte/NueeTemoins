@@ -49,6 +49,10 @@ import { WebAdProvider } from './app/ads/web-ad.provider';
 import { Capacitor } from '@capacitor/core';
 import { ThemeService } from './app/pages/profile/theme.service';
 import { LanguageService } from './app/i18n/language.service';
+import { registerLocaleData } from '@angular/common';
+import localeFr from '@angular/common/locales/fr';
+import localeEs from '@angular/common/locales/es';
+import localeEn from '@angular/common/locales/en';
 
 addIcons({
   // Icônes Ionicons
@@ -96,6 +100,10 @@ if (ref && /^[A-Za-z0-9]{4,12}$/.test(ref)) {
     localStorage.setItem('nt_ref', ref.toUpperCase());
   } catch {}
 }
+
+registerLocaleData(localeFr);
+registerLocaleData(localeEs);
+registerLocaleData(localeEn);
 
 bootstrapApplication(AppComponent, {
   providers: [

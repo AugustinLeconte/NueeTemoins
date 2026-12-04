@@ -7,7 +7,9 @@
 </ion-segment>
 
 <div class="panel">
-  <ng-container *ngTemplateOutlet="tpl; context: { $implicit: current() }"></ng-container>
+  @for (code of [current()]; track code) {
+    <ng-container *ngTemplateOutlet="tpl; context: { $implicit: code }"></ng-container>
+  }
 </div>
 
 @if (current() === 'fr') {

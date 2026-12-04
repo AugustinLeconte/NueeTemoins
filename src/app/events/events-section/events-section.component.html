@@ -2,7 +2,9 @@
   @if (ev.status === 'UPCOMING') {
     <div class="coming-soon">
       <ion-icon name="calendar-outline"></ion-icon>
-      <span>{{ 'events.comingSoon' | transloco: { title: ev.title, date: (ev.startDate | date: 'd MMM') } }}</span>
+      <span>{{
+        'events.comingSoon' | transloco: { title: ev.title, date: (ev.startDate | date: 'd MMM' : undefined : lang()) }
+      }}</span>
     </div>
   } @else {
     <section class="event">
@@ -66,7 +68,7 @@
   <ng-template>
     @if (selected(); as s) {
       <div class="day-detail">
-        <h3>{{ s.day.date | date: 'fullDate' }}</h3>
+        <h3>{{ s.day.date | date: 'fullDate' : undefined : lang() }}</h3>
         <p class="challenge">{{ s.day.challenge }}</p>
         <p class="reward">
           @if (s.day.reward?.xp) {
