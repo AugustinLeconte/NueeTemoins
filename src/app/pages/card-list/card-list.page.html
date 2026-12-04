@@ -43,7 +43,7 @@
       </ion-segment>
 
       <!-- ===== Recherche + filtres ===== -->
-      <div class="search-row">
+      <div class="search-row" data-tour="collection-filters">
         <ion-searchbar
           [value]="search()"
           [debounce]="200"
@@ -78,7 +78,7 @@
       }
 
       <!-- ===== Grille ===== -->
-      <div class="grid">
+      <div class="grid" data-tour="collection-grid">
         @for (c of filteredCards(); track c.publicId) {
         <div class="cell" (click)="openDetail(c)">
           <app-card-view
@@ -107,3 +107,4 @@
 </ion-content>
 
 <app-navbar></app-navbar>
+<app-tutorial-overlay />

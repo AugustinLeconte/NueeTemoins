@@ -13,7 +13,7 @@
     } @if (error()) {
     <p class="error">{{ error() }}</p>
     }
-    <div class="shop">
+    <div class="shop" data-tour="minigames-list">
       <!-- ===== GRATUIT ===== -->
       <section class="category cat-free">
         <header class="cat-header">
@@ -141,3 +141,4 @@
 </ion-content>
 
 <app-navbar></app-navbar>
+<app-tutorial-overlay />

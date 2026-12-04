@@ -1,88 +1,94 @@
-// src/app/tutorial/tutorial.service.ts
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { ProfileService } from '../pages/profile/profile.service';
 
 export interface TutorialStep {
   id: string;
-  target?: string; // sélecteur CSS de l'élément à mettre en lumière
-  openMore?: boolean; // ouvre le popup "Plus" (mobile) pendant cette étape
+  route?: string;
+  target?: string;
+  menu?: 'games' | 'more'; // ouvre ce popup de la navbar pendant l'étape
 }
 
-const ALL_STEPS: TutorialStep[] = [
-  { id: 'welcome' },
-  { id: 'collection', target: '[data-tour="collection"]' },
-  { id: 'packs', target: '[data-tour="packs"]' },
-  { id: 'friends', target: '[data-tour="friends"]' },
-  { id: 'shop', target: '[data-tour="shop"]', openMore: true },
-  {
-    id: 'minigames',
-    target: '[data-tour="wordle"], [data-tour="memory"], [data-tour="guess-card"]',
-    openMore: true,
-  },
-  { id: 'outro' },
-];
+const GAME_LINKS = '[data-tour="wordle"], [data-tour="memory"], [data-tour="guess-card"]';
 
-const KEY = 'tutorial:pending';
+export const TUTORIAL_STEPS: TutorialStep[] = [
+  { id: 'welcome', route: '/home' },
+  { id: 'saintOfDay', route: '/home', target: '[data-tour="saint-of-day"]' },
+  { id: 'events', route: '/home', target: '[data-tour="events"]' },
+  { id: 'dailyPack', route: '/packs', target: '[data-tour="daily-pack"]' },
+  { id: 'collection', route: '/cards', target: '[data-tour="collection-grid"]' },
+  { id: 'filters', route: '/cards', target: '[data-tour="collection-filters"]' },
+  { id: 'levels', route: '/cards', target: '[data-tour="card-level"]' },
+  { id: 'games', route: '/home', menu: 'games', target: GAME_LINKS },
+  { id: 'wordle', route: '/home', menu: 'games', target: '[data-tour="wordle"]' },
+  { id: 'memory', route: '/home', menu: 'games', target: '[data-tour="memory"]' },
+  { id: 'guessCard', route: '/home', menu: 'games', target: '[data-tour="guess-card"]' },
+  { id: 'shop', route: '/shop', target: '[data-tour="shop-content"]' },
+  { id: 'profile', route: '/profile', target: '[data-tour="profile-card"]' },
+  { id: 'friends', route: '/friends', target: '[data-tour="friends-page"]' },
+  { id: 'end', route: '/home' },
+];
 
 @Injectable({ providedIn: 'root' })
 export class TutorialService {
-  private steps = signal<TutorialStep[]>([]);
+  private profiles = inject(ProfileService);
+  private router = inject(Router);
 
-  readonly active = signal(false);
   readonly index = signal(0);
+  private active = signal(false);
 
-  readonly current = computed(() => (this.active() ? (this.steps()[this.index()] ?? null) : null));
-  readonly total = computed(() => this.steps().length);
+  readonly total = computed(() => TUTORIAL_STEPS.length);
+  readonly current = computed(() => (this.active() ? (TUTORIAL_STEPS[this.index()] ?? null) : null));
   readonly isFirst = computed(() => this.index() === 0);
-  readonly isLast = computed(() => this.index() === this.steps().length - 1);
-  readonly forceMore = computed(() => !!this.current()?.openMore);
+  readonly isLast = computed(() => this.index() === TUTORIAL_STEPS.length - 1);
 
-  /** À appeler à la fin de l'onboarding. */
-  markPending() {
+  /** Lu par la navbar pour ouvrir le popup "Plus". */
+  readonly forceMenu = computed(() => this.current()?.menu ?? null);
+
+  /** À appeler quand le joueur est connecté et son profil créé. */
+  async startIfPending() {
+    if (this.active()) return;
     try {
-      localStorage.setItem(KEY, '1');
+      const profile = await this.profiles.load();
+      if (!profile.tutorialCompleted) this.start();
     } catch {
-      /* ignore */
+      /* pas de tuto si le profil est injoignable */
     }
   }
 
-  /** Relancer le tuto à la demande (ex. depuis le profil). */
+  /** Bouton "Revoir le tutoriel". */
   replay() {
-    this.active.set(false);
-    this.markPending();
-    this.startIfPending();
+    this.start();
   }
 
-  startIfPending() {
-    let pending = false;
-    try {
-      pending = localStorage.getItem(KEY) === '1';
-    } catch {
-      /* ignore */
-    }
-    if (this.active() || !pending) return;
-
-    // Petit délai : laisse la navbar se rendre avant de chercher les cibles.
-    setTimeout(() => {
-      // On ignore les étapes dont l'élément n'existe pas dans le DOM.
-      this.steps.set(ALL_STEPS.filter((s) => !s.target || document.querySelector(s.target)));
-      this.index.set(0);
-      this.active.set(true);
-    }, 600);
+  start() {
+    this.index.set(0);
+    this.active.set(true);
+    this.go(0);
   }
 
   next() {
-    if (this.isLast()) this.finish();
-    else this.index.update((i) => i + 1);
+    this.isLast() ? this.finish() : this.go(this.index() + 1);
   }
-
   prev() {
-    this.index.update((i) => Math.max(0, i - 1));
+    if (!this.isFirst()) this.go(this.index() - 1);
   }
 
-  finish() {
+  async finish() {
     this.active.set(false);
+    await this.router.navigateByUrl('/home');
+    if (this.profiles.current()?.tutorialCompleted) return; // déjà enregistré (cas replay)
     try {
-      localStorage.removeItem(KEY);
-    } catch {}
+      await firstValueFrom(this.profiles.setTutorialCompleted(true));
+    } catch {
+      /* il sera simplement reproposé à la prochaine session */
+    }
+  }
+
+  private go(i: number) {
+    this.index.set(i);
+    const route = TUTORIAL_STEPS[i].route;
+    if (route && !this.router.url.startsWith(route)) this.router.navigateByUrl(route);
   }
 }

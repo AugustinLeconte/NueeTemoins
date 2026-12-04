@@ -458,13 +458,21 @@
     "done": "Let's go!",
     "replay": "Replay the tutorial",
     "steps": {
-      "welcome": "Peace be with you! I am Saint Peter, keeper of the keys. Let me show you around.",
-      "collection": "This is your collection: all the cards you have obtained.",
-      "packs": "Open packs to discover new cards.",
-      "shop": "Head to the shop to enrich your collection.",
-      "friends": "Add friends to share the adventure.",
-      "minigames": "And to unwind, minigames are waiting for you here.",
-      "outro": "There you go, you know it all! Safe travels, and good luck."
+      "welcome": "Peace be with you, traveler! I am Peter, keeper of the keys to Heaven. I know every saint and every feast in our calendar. Let me guide you through the Cloud of Witnesses!",
+      "saintOfDay": "Every day, the Church celebrates a saint. Find today's saint right here: I know them personally, trust me!",
+      "events": "From time to time, special events appear here. Don't miss them, they offer great rewards.",
+      "dailyPack": "Every day, I offer you a free pack. Open it to bring new saints into your collection. Come back every day!",
+      "collection": "Here is your collection. The goal: gather all the saints and feasts of the Catholic calendar, one by one. Grayed-out cards are still waiting to be discovered.",
+      "filters": "Looking for someone in particular? Filter by type (apostles, martyrs, feasts…) to quickly find the saints you're interested in.",
+      "levels": "Each card can level up to level 5. To level up, you need to collect duplicates of the same card.",
+      "games": "The \"Games\" menu! Three challenges await you, each earning you experience and unlocking achievements. Let me introduce them one by one.",
+      "wordle": "Word of the day: guess a word in a limited number of tries. Letters in the right spot light up. A timer runs during the game, and your time counts toward the leaderboard.",
+      "memory": "Find all the pairs of saints by flipping the cards two by two. The fewer moves you make, the higher your rank.",
+      "guessCard": "A hidden, zoomed-in, or flipped artwork: guess which saint it is. You have three lives per level, and the higher the level, the harder it gets!",
+      "shop": "The shop! Claim free rewards, or spend your coins to buy packs and artworks. You earn coins from achievements and inside packs.",
+      "profile": "Your profile: your level, your achievements, your account. You can customize it and choose your patron saint.",
+      "friends": "Find your in-game friends here, and invite new ones to join the Cloud!",
+      "end": "You know everything! Start by claiming your daily pack, then complete your collection. May the saints be with you!"
     }
   },
   "settings": {

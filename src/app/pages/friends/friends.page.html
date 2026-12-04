@@ -43,7 +43,7 @@
         </section>
       </div>
 
-      <div class="col col-lists">
+      <div class="col col-lists" data-tour="friends-page">
         @if (loading()) {
         <div class="center"><ion-spinner></ion-spinner></div>
         } @else if (error()) {
@@ -143,3 +143,4 @@
 </ion-content>
 
 <app-navbar></app-navbar>
+<app-tutorial-overlay />

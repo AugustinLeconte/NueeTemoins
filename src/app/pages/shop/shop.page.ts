@@ -25,6 +25,7 @@ import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.component';
 import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.component';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
+import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 
 @Component({
   selector: 'app-shop',
@@ -45,6 +46,7 @@ import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.com
     CurrencyBarComponent,
     IonIcon,
     LegalFooterComponent,
+    TutorialOverlayComponent,
   ],
   templateUrl: './shop.page.html',
   styleUrls: ['./shop.page.scss'],

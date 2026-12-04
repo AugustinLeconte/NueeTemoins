@@ -35,7 +35,7 @@
         <ion-label>{{ 'nav.games' | transloco }}</ion-label>
       </button>
 
-      <div class="secondary-links" [class.open]="openMenu() === 'games'">
+      <div class="secondary-links" [class.open]="openMenu() === 'games'" data-tour="minigames-list">
         <a
           routerLink="/minigames/wordle"
           data-tour="wordle"

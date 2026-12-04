@@ -24,6 +24,7 @@ import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.compon
 import { injectCountdown, injectResetLocalTime } from '../../shared/countdown';
 import { CurrencyBarComponent } from '../../shared/currency-bar/currency-bar.component';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
+import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 
 type PackSource = 'daily' | 'stock';
 
@@ -47,6 +48,7 @@ type PackSource = 'daily' | 'stock';
     UserAvatarComponent,
     CurrencyBarComponent,
     LegalFooterComponent,
+    TutorialOverlayComponent,
   ],
   templateUrl: './pack-opening.page.html',
   styleUrls: ['./pack-opening.page.scss'],

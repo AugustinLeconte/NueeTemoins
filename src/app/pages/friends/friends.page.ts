@@ -25,6 +25,7 @@ import { NotificationsService } from '../../notifications/notifications.service'
 import { RouterLink } from '@angular/router';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
 import { ReferralCardComponent } from '../../referral/referral-card/referral-card.component';
+import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 
 @Component({
   selector: 'app-friends',
@@ -47,6 +48,7 @@ import { ReferralCardComponent } from '../../referral/referral-card/referral-car
     RouterLink,
     LegalFooterComponent,
     ReferralCardComponent,
+    TutorialOverlayComponent,
   ],
 })
 export class FriendsPage {

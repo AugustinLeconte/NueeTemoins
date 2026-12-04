@@ -33,6 +33,7 @@ import { closeCircle, optionsOutline } from 'ionicons/icons';
 import { ProfileService } from '../profile/profile.service';
 import { DecimalPipe } from '@angular/common';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
+import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 
 const norm = (s: string | null | undefined) =>
   (s ?? '')
@@ -66,6 +67,7 @@ type Ownership = 'all' | 'owned' | 'missing';
     IonIcon,
     DecimalPipe,
     LegalFooterComponent,
+    TutorialOverlayComponent,
   ],
   templateUrl: './card-list.page.html',
   styleUrls: ['./card-list.page.scss'],

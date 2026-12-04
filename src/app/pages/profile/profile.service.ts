@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { LanguageService } from '../../i18n/language.service';
-import { AchievementClaim } from '../../player/player.model';
 
 export type Role = 'USER' | 'TRANSLATOR' | 'ADMIN';
 
@@ -14,6 +13,7 @@ export interface Profile {
   patronCardId?: string | null;
   termsAccepted: boolean;
   role: Role;
+  tutorialCompleted: boolean;
 }
 
 export type ProfileCreate = Pick<Profile, 'pseudo' | 'country' | 'language'> & {
@@ -83,5 +83,11 @@ export class ProfileService {
         this.lang.set(language);
       }),
     );
+  }
+
+  setTutorialCompleted(completed: boolean) {
+    return this.http
+      .put<void>(`${environment.api}profile/tutorial`, { completed })
+      .pipe(tap(() => this._current.update((p) => p && { ...p, tutorialCompleted: completed })));
   }
 }

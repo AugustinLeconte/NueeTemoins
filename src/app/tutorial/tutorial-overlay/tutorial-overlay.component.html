@@ -9,21 +9,21 @@
         <div class="content">
           <strong class="speaker">{{ 'tutorial.speaker' | transloco }}</strong>
           <p class="text">{{ 'tutorial.steps.' + s.id | transloco }}</p>
+        </div>
 
-          <div class="footer">
-            <button type="button" class="skip" (click)="tutorial.finish()">
-              {{ 'tutorial.skip' | transloco }}
+        <div class="footer">
+          <button type="button" class="skip" (click)="tutorial.finish()">
+            {{ 'tutorial.skip' | transloco }}
+          </button>
+          <span class="progress">{{ tutorial.index() + 1 }}/{{ tutorial.total() }}</span>
+          @if (!tutorial.isFirst()) {
+            <button type="button" class="ghost" (click)="tutorial.prev()">
+              {{ 'tutorial.prev' | transloco }}
             </button>
-            <span class="progress">{{ tutorial.index() + 1 }}/{{ tutorial.total() }}</span>
-            @if (!tutorial.isFirst()) {
-              <button type="button" class="ghost" (click)="tutorial.prev()">
-                {{ 'tutorial.prev' | transloco }}
-              </button>
-            }
-            <button type="button" class="primary" (click)="tutorial.next()">
-              {{ (tutorial.isLast() ? 'tutorial.done' : 'tutorial.next') | transloco }}
-            </button>
-          </div>
+          }
+          <button type="button" class="primary" (click)="tutorial.next()">
+            {{ (tutorial.isLast() ? 'tutorial.done' : 'tutorial.next') | transloco }}
+          </button>
         </div>
       </div>
     }

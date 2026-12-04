@@ -458,13 +458,21 @@
     "done": "¡Vamos!",
     "replay": "Volver a ver el tutorial",
     "steps": {
-      "welcome": "¡La paz sea contigo! Soy san Pedro, guardián de las llaves. Déjame mostrarte el lugar.",
-      "collection": "Aquí está tu colección: todas las cartas que has conseguido.",
-      "packs": "Abre sobres para descubrir nuevas cartas.",
-      "shop": "Pasa por la tienda para enriquecer tu colección.",
-      "friends": "Agrega amigos para compartir la aventura.",
-      "minigames": "Y para relajarte, aquí te esperan los minijuegos.",
-      "outro": "¡Ya lo sabes todo! Buen camino, y que la suerte te acompañe."
+      "welcome": "¡La paz sea contigo, viajero! Soy Pedro, guardián de las llaves del Paraíso. Conozco cada santo y cada fiesta de nuestro calendario. ¡Déjame acompañarte en la Nube de Testigos!",
+      "saintOfDay": "Cada día, la Iglesia celebra a un santo. Encuentra aquí al de hoy: ¡lo conozco personalmente, créeme!",
+      "events": "De vez en cuando aparecen eventos especiales aquí. No te los pierdas, ofrecen muy buenas recompensas.",
+      "dailyPack": "Cada día te regalo un sobre gratis. Ábrelo para sumar nuevos santos a tu colección. ¡Vuelve todos los días!",
+      "collection": "Aquí está tu colección. El objetivo: reunir todos los santos y todas las fiestas del calendario católico, uno por uno. Las cartas en gris aún están por descubrir.",
+      "filters": "¿Buscas a alguien en particular? Filtra por tipo (apóstoles, mártires, fiestas…) para encontrar rápido a los santos que te interesan.",
+      "levels": "Cada carta puede subir hasta el nivel 5. Para subir de nivel, tienes que conseguir repetidos de una misma carta.",
+      "games": "¡El menú «Juegos»! Te esperan tres desafíos; cada uno te da experiencia y desbloquea logros. Te los presento uno por uno.",
+      "wordle": "La palabra del día: adivina una palabra en un número limitado de intentos. Las letras bien ubicadas se iluminan. Corre un cronómetro durante la partida y tu tiempo cuenta para la tabla.",
+      "memory": "Encuentra todas las parejas de santos dando vuelta las cartas de dos en dos. Mientras menos movimientos hagas, mejor será tu posición.",
+      "guessCard": "Una ilustración oculta, con zoom o dada vuelta: adivina de qué santo se trata. Tienes tres vidas por nivel y, mientras más avanzas, ¡más difícil se pone!",
+      "shop": "¡La tienda! Recoge recompensas gratis o gasta tus monedas para comprar sobres e ilustraciones. Ganas monedas con los logros y dentro de los sobres.",
+      "profile": "Tu perfil: tu nivel, tus logros, tu cuenta. Puedes personalizarlo y elegir a tu santo patrón.",
+      "friends": "Encuentra aquí a tus amigos del juego, ¡e invita a nuevos a unirse a la Nube!",
+      "end": "¡Ya lo sabes todo! Empieza por recoger tu sobre del día y luego completa tu colección. ¡Que los santos te acompañen!"
     }
   },
   "settings": {

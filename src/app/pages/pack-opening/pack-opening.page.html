@@ -30,6 +30,7 @@
         }
 
         <ion-button
+          data-tour="daily-pack"
           class="btn-daily"
           expand="block"
           [class.done]="!wallet()?.dailyPackAvailable"
@@ -127,9 +128,7 @@
             type="button"
             [attr.aria-label]="'packs.actions.revealCard' | transloco"
             (click)="reveal(i)"
-          >
-            <span>✦</span>
-          </button>
+          ></button>
           }
         </div>
         }
@@ -169,3 +168,4 @@
 </ion-content>
 
 <app-navbar></app-navbar>
+<app-tutorial-overlay />

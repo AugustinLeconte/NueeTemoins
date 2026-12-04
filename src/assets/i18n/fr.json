@@ -458,13 +458,21 @@
     "done": "C'est parti !",
     "replay": "Revoir le tutoriel",
     "steps": {
-      "welcome": "Que la paix soit avec toi ! Je suis saint Pierre, gardien des clés. Laisse-moi te faire visiter les lieux.",
-      "collection": "Ici, c'est ta collection : toutes les cartes que tu as obtenues.",
-      "packs": "Ouvre des paquets pour découvrir de nouvelles cartes.",
-      "shop": "Passe à la boutique pour enrichir ta collection.",
-      "friends": "Ajoute des amis pour partager l'aventure.",
-      "minigames": "Et pour te détendre, des mini-jeux t'attendent ici.",
-      "outro": "Voilà, tu sais tout ! Bonne route, et que la chance soit avec toi."
+      "welcome": "Paix à toi, voyageur ! Je suis Pierre, gardien des clefs du Paradis. Je connais chaque saint et chaque fête de notre calendrier. Laisse-moi t'accompagner dans la Nuée de Témoins !",
+      "saintOfDay": "Chaque jour, l'Église fête un saint. Retrouve ici celui d'aujourd'hui : je le connais personnellement, crois-moi !",
+      "events": "De temps en temps, des événements spéciaux apparaissent ici. Ne les manque pas, ils offrent de belles récompenses.",
+      "dailyPack": "Chaque jour, je t'offre un pack gratuit. Ouvre-le pour faire entrer de nouveaux saints dans ta collection. Reviens chaque jour !",
+      "collection": "Voici ta collection. Le but : réunir tous les saints et toutes les fêtes du calendrier catholique, un par un. Les cartes grisées restent à découvrir.",
+      "filters": "Tu cherches quelqu'un en particulier ? Filtre par type (apôtres, martyrs, fêtes…) pour retrouver rapidement les saints qui t'intéressent.",
+      "levels": "Chaque carte peut monter jusqu'au niveau 5. Pour monter des niveaux il faut récupérer des doublons d'une même carte.",
+      "games": "Le menu « Jeux » ! Trois défis t'attendent, chacun te rapporte de l'expérience et débloque des succès. Je te les présente un par un.",
+      "wordle": "Le mot du jour : devine un mot en un nombre limité d'essais. Les lettres bien placées s'illuminent. Un chrono tourne pendant la partie, et ton temps compte au classement.",
+      "memory": "Retrouve toutes les paires de saints en retournant les cartes deux par deux. Moins tu fais de coups, meilleur est ton classement.",
+      "guessCard": "Une illustration cachée, zoomée ou tournée : devine de quel saint il s'agit. Tu as trois vies par niveau, et plus le niveau avance, plus c'est difficile !",
+      "shop": "La boutique ! Récupère des récompenses gratuites, ou dépense ta monnaie pour acheter des packs et des illustrations. Tu en gagnes avec les succès et dans les packs.",
+      "profile": "Ton profil : ton niveau, tes succès, ton compte. Tu peux le personnaliser et choisir ton saint patron.",
+      "friends": "Retrouve ici tes amis du jeu, et invite-en de nouveaux à rejoindre la Nuée !",
+      "end": "Tu sais tout ! Commence par récupérer ton pack du jour, puis complète ta collection. Que les saints t'accompagnent !"
     }
   },
   "settings": {

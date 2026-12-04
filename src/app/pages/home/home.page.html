@@ -16,11 +16,11 @@
   <div class="page-shell">
     <div class="home page-main">
       <!-- Public -->
-      <app-saint-banner />
+      <app-saint-banner data-tour="saint-of-day" />
 
       @if (loggedIn() === true) {
       <!-- Connecté : calendrier + fresques + tutoriel -->
-      <app-events-section>
+      <app-events-section data-tour="events">
         <button type="button" class="replay" (click)="tutorial.replay()">
           <ion-icon name="help-circle-outline"></ion-icon>
           {{ 'tutorial.replay' | transloco }}

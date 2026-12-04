@@ -31,6 +31,7 @@ import { Profile, ProfileService } from '../profile.service';
 import { PatronPickerComponent } from '../patron-picker/patron-picker.component';
 import { ThemeService } from '../theme.service';
 import { LanguageService } from '../../../i18n/language.service';
+import { TutorialOverlayComponent } from '../../../tutorial/tutorial-overlay/tutorial-overlay.component';
 
 @Component({
   selector: 'app-profile',
@@ -57,6 +58,7 @@ import { LanguageService } from '../../../i18n/language.service';
     IonSelectOption,
     IonBadge,
     RouterLink,
+    TutorialOverlayComponent,
   ],
 })
 export class ProfilePage {

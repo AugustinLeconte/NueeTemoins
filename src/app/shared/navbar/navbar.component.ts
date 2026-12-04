@@ -32,14 +32,8 @@ export class NavbarComponent {
     this.notifs.start();
 
     effect(() => {
-      const force = this.tutorial.forceMore();
-      untracked(() => {
-        if (force) {
-          this.openMenu.set('more');
-        } else if (this.openMenu() === 'more') {
-          this.openMenu.set(null);
-        }
-      });
+      const menu = this.tutorial.forceMenu();
+      untracked(() => this.openMenu.set(menu));
     });
   }
 
