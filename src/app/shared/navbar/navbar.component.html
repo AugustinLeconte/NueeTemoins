@@ -69,10 +69,6 @@
           <ion-label>{{ 'minigames.guessCard.title' | transloco }}</ion-label>
         </a>
       </div>
-      <a routerLink="/ranking" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
-        <ion-icon name="custom-ranking"></ion-icon>
-        <ion-label>{{ 'minigames.ranking.title' | transloco }}</ion-label>
-      </a>
     </div>
 
     <span class="nav-divider primary-divider" aria-hidden="true"></span>
@@ -94,6 +90,11 @@
       </button>
 
       <div class="secondary-links" [class.open]="openMenu() === 'more'">
+        <a routerLink="/ranking" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
+          <ion-icon name="custom-ranking"></ion-icon>
+          <ion-label>{{ 'minigames.ranking.title' | transloco }}</ion-label>
+        </a>
+
         <a routerLink="/friends" data-tour="friends" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
           <ion-icon name="custom-friends"></ion-icon>
           <ion-label>{{ 'friends.title' | transloco }}</ion-label>
@@ -101,8 +102,6 @@
             <ion-badge color="danger">{{ notifs.friendRequests() }}</ion-badge>
           }
         </a>
-
-        <span class="nav-divider" aria-hidden="true"></span>
 
         <a routerLink="/shop" data-tour="shop" routerLinkActive="active" class="nav-item" (click)="closeMenus()">
           <ion-icon name="custom-shop"></ion-icon>
