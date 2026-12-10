@@ -13,6 +13,7 @@ import { AuthService } from '../../auth/auth.service';
 import { ProfileService } from '../profile/profile.service';
 import { RouterLink } from '@angular/router';
 import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.component';
+import { MaintenanceComponent } from '../../maintenance/maintenance/maintenance.component';
 
 @Component({
   selector: 'app-home',
@@ -36,6 +37,7 @@ import { LegalFooterComponent } from '../../shared/legal-footer/legal-footer.com
     EventsSectionComponent,
     RouterLink,
     LegalFooterComponent,
+    MaintenanceComponent,
   ],
 })
 export class HomePage {

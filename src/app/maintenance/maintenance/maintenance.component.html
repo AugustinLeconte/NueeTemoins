@@ -1,0 +1,25 @@
+<ion-content class="maintenance-content">
+  <main class="maintenance" *transloco="let t; read: 'maintenance'">
+    <section class="maintenance__panel" aria-labelledby="maintenance-title">
+      <h1 id="maintenance-title" class="maintenance__title">{{ t('title') }}</h1>
+      <p class="maintenance__text">{{ t('message') }}</p>
+
+      <ng-container *ngIf="countdown$ | async as c">
+        <ng-container *ngIf="!c.finished; else finished">
+          <p class="maintenance__label" id="countdown-label">{{ t('endsIn') }}</p>
+
+          <div class="countdown" role="timer" aria-labelledby="countdown-label">
+            <div class="countdown__unit" *ngFor="let part of c.parts">
+              <span class="countdown__value">{{ part.value }}</span>
+              <span class="countdown__caption">{{ t('units.' + part.unit) }}</span>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #finished>
+          <p class="maintenance__done">{{ t('finished') }}</p>
+        </ng-template>
+      </ng-container>
+    </section>
+  </main>
+</ion-content>

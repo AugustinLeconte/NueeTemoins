@@ -788,5 +788,17 @@
     "credits": "Crédits",
     "contact": "Contact & bugs",
     "copyright": "© 2026 Nuée de Témoins"
+  },
+  "maintenance": {
+    "title": "Maintenance en cours",
+    "message": "Nuée de Témoins est en maintenance jusqu'au 1er janvier 2027 à 00h00 (UTC). Merci de votre patience, nous revenons très vite.",
+    "endsIn": "Retour dans",
+    "finished": "La maintenance est terminée. Rechargez la page pour revenir.",
+    "units": {
+      "days": "Jours",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "seconds": "Secondes"
+    }
   }
 }

@@ -1,0 +1,148 @@
+// Charte « Stained Glass & Sacred Light »
+// Polices : ajouter dans index.html
+// <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+:host {
+  --surface: #0b1021;
+  --surface-container: #131c33;
+  --surface-container-high: #1b2644;
+  --on-surface: #eff0ff;
+  --on-surface-muted: #a6aac1;
+  --sacred-gold: #e5b54b;
+  --outline-gold: #7a5e21;
+}
+
+.maintenance-content {
+  --background: var(--surface);
+}
+
+.maintenance {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+}
+
+// Panneau en forme de vitrail : arche en haut, bordure or
+.maintenance__panel {
+  width: 100%;
+  max-width: 560px;
+  box-sizing: border-box;
+  padding: 40px 24px 32px;
+  text-align: center;
+  background: var(--surface-container);
+  border: 1px solid var(--outline-gold);
+  border-radius: 160px 160px 16px 16px / 90px 90px 16px 16px;
+  box-shadow: 0 0 40px rgba(229, 181, 75, 0.12);
+  animation: panel-enter 250ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.maintenance__title {
+  margin: 24px 0 12px;
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  letter-spacing: 0.25px;
+  color: var(--sacred-gold);
+}
+
+.maintenance__text {
+  margin: 0 auto 28px;
+  max-width: 42ch;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--on-surface);
+}
+
+.maintenance__label {
+  margin: 0 0 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.4px;
+  color: var(--on-surface-muted);
+}
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 4px;
+  background: var(--surface-container-high);
+  border: 1px solid var(--outline-gold);
+  border-radius: 12px;
+}
+
+.countdown__value {
+  font-family: 'Cinzel', serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 34px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sacred-gold);
+}
+
+.countdown__caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--on-surface-muted);
+}
+
+.maintenance__done {
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: var(--sacred-gold);
+}
+
+@media (min-width: 768px) {
+  .maintenance__panel {
+    padding: 56px 40px 40px;
+  }
+
+  .maintenance__title {
+    font-size: 36px;
+    line-height: 44px;
+  }
+
+  .countdown {
+    gap: 16px;
+  }
+
+  .countdown__value {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maintenance__panel {
+    animation: none;
+  }
+}
