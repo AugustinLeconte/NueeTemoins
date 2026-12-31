@@ -7,7 +7,7 @@ import { NavbarComponent } from '../../shared/navbar/navbar.component';
 import { UserAvatarComponent } from '../../shared/user-avatar/user-avatar.component';
 import { TutorialOverlayComponent } from '../../tutorial/tutorial-overlay/tutorial-overlay.component';
 import { TutorialService } from '../../tutorial/tutorial.service';
-import { TranslocoPipe } from '@jsverse/transloco';
+import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { EventsSectionComponent } from '../../events/events-section/events-section.component';
 import { AuthService } from '../../auth/auth.service';
 import { ProfileService } from '../profile/profile.service';
@@ -44,6 +44,7 @@ export class HomePage {
   private auth = inject(AuthService);
   private profiles = inject(ProfileService);
   protected tutorial = inject(TutorialService);
+  private transloco = inject(TranslocoService);
 
   protected loggedIn = signal<boolean | null>(this.profiles.current() ? true : null);
 
@@ -55,5 +56,10 @@ export class HomePage {
     } catch {
       this.loggedIn.set(false);
     }
+  }
+
+  protected articlesUrl() {
+    const lang = this.transloco.getActiveLang().slice(0, 2);
+    return lang === 'en' || lang === 'es' ? `/articles/${lang}/` : '/articles/';
   }
 }

@@ -13,11 +13,15 @@
 </ion-header>
 
 <ion-content class="ion-padding" [class.has-nav]="loggedIn() === true">
-  <!--<div class="page-shell">
+  <div class="page-shell">
     <div class="home page-main">
-      <app-saint-banner data-tour="saint-of-day" />
+      <!--<app-saint-banner data-tour="saint-of-day" />-->
 
-      @if (loggedIn() === true) {
+      <a class="articles-card" [href]="articlesUrl()">
+        <span>{{ 'home.articles' | transloco }}</span>
+      </a>
+
+      <!--@if (loggedIn() === true) {
       <app-events-section data-tour="events">
         <button type="button" class="replay" (click)="tutorial.replay()">
           <ion-icon name="help-circle-outline"></ion-icon>
@@ -30,13 +34,11 @@
         <p>{{ 'home.cta.text' | transloco }}</p>
         <ion-button expand="block" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
       </section>
-      }
+      }-->
     </div>
 
     <app-legal-footer />
-  </div>-->
-  <app-maintenance />
-  <app-legal-footer />
+  </div>
 </ion-content>
 
 @if (loggedIn() === true) {
