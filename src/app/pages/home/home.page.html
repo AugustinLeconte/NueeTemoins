@@ -2,26 +2,26 @@
   <ion-toolbar>
     <span slot="start" class="title-badge"><ion-icon name="sparkles"></ion-icon></span>
     <ion-title class="app-title">{{ 'home.title' | transloco }}</ion-title>
-    <!-- <ion-buttons slot="end">
+    <ion-buttons slot="end">
       @if (loggedIn() === true) {
       <app-user-avatar />
       } @else if (loggedIn() === false) {
       <ion-button class="login-btn" size="small" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
       }
-    </ion-buttons>-->
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding" [class.has-nav]="loggedIn() === true">
   <div class="page-shell">
     <div class="home page-main">
-      <!--<app-saint-banner data-tour="saint-of-day" />-->
+      <app-saint-banner data-tour="saint-of-day" />
 
       <a class="articles-card" [href]="articlesUrl()">
         <span>{{ 'home.articles' | transloco }}</span>
       </a>
 
-      <!--@if (loggedIn() === true) {
+      @if (loggedIn() === true) {
       <app-events-section data-tour="events">
         <button type="button" class="replay" (click)="tutorial.replay()">
           <ion-icon name="help-circle-outline"></ion-icon>
@@ -34,7 +34,7 @@
         <p>{{ 'home.cta.text' | transloco }}</p>
         <ion-button expand="block" routerLink="/login">{{ 'home.login' | transloco }}</ion-button>
       </section>
-      }-->
+      }
     </div>
 
     <app-legal-footer />
