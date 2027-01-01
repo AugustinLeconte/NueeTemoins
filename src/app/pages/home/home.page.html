@@ -20,14 +20,14 @@
       <a class="articles-card" [href]="articlesUrl()">
         <span>{{ 'home.articles' | transloco }}</span>
       </a>
-
       @if (loggedIn() === true) {
-      <app-events-section data-tour="events">
+      <!--<app-events-section data-tour="events">
         <button type="button" class="replay" (click)="tutorial.replay()">
           <ion-icon name="help-circle-outline"></ion-icon>
           {{ 'tutorial.replay' | transloco }}
         </button>
-      </app-events-section>
+      </app-events-section>-->
+
       } @else if (loggedIn() === false) {
       <section class="cta">
         <h3>{{ 'home.cta.title' | transloco }}</h3>
